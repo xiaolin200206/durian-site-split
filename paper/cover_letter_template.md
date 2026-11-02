@@ -1,6 +1,6 @@
 Dear Editor,
 
-I am pleased to submit the manuscript "What a new orchard costs: farm-level generalisation, data budgets and prospective validation for durian disease and pest detection" for consideration as an original research article in *Plant Phenomics*.
+I am pleased to submit the manuscript "The farm, not the detector, sets the score: leave-one-farm-out and prospective evaluation of durian disease and pest detectors" for consideration as an original research article in *Plant Phenomics*.
 
 Detectors for crop diseases and pests are usually evaluated on a random split of images from the farms they were trained on, while the growers who use them farm elsewhere. Using {{farms/images}} lesion-annotated images from {{farms/n_farms:w}} commercial durian farms in Peninsular Malaysia, each tagged with its farm, and {{sabah_images}} from two orchards in Sabah, the manuscript measures what that difference costs, how a data-collection budget should be spent to reduce it, and how a few labelled images from a new farm should be used. It then tests the farm-level figures prospectively on two farms photographed after the analyses were complete. Its main findings are:
 

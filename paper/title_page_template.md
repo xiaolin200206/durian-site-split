@@ -1,4 +1,4 @@
-# What a new orchard costs: farm-level generalisation, data budgets and prospective validation for durian disease and pest detection
+# The farm, not the detector, sets the score: leave-one-farm-out and prospective evaluation of durian disease and pest detectors
 
 **Lin Ding Shan**^a,\*^
 

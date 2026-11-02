@@ -1,6 +1,6 @@
-# What a new orchard costs
+# The farm, not the detector, sets the score
 
-Code, result tables, prospective-test data and manuscript for **"What a new orchard costs: farm-level generalisation, data budgets and prospective validation for durian disease and pest detection"** (Lin Ding Shan).
+Code, result tables, prospective-test data and manuscript for **"The farm, not the detector, sets the score: leave-one-farm-out and prospective evaluation of durian disease and pest detectors"** (Lin Ding Shan).
 
 A handheld durian disease-and-pest detector is used on farms it was never
 trained on. This repository measures what that costs, and how a limited

@@ -134,7 +134,7 @@ encode the orchard and tree (`p1t1`–`p1t15`) and the PWA photo id.
 - **Trees.** Fifteen trees were photographed in walking order; under the prelocked rule the odd-numbered
   trees (t1, t3, …, t15) form this test set: t1 31 images, t3 35, t5 26, t7 18, t9 24, t11 9, t13 16, t15 10.
   The even-numbered trees belong to a separate model-update study and are never scored here.
-- **Capture.** Photographed by the author through the SnapDurian PWA:
+- **Capture.** Same person and phone (iPhone 16 Pro Max) as the main collection, through the SnapDurian PWA:
   each photograph is resized in the browser to 1600 px on the long side and re-encoded as JPEG, which removes
   EXIF, and stored by the server; `prepare` stretched it to 640 × 640. Location sharing was on; coordinates
   are kept in the server database and are not released. The prelock asked for difficult views (small targets,

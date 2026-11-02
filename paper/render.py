@@ -23,6 +23,7 @@ LABEL = {"Algal": "Algal spot", "Leaf_rot": "Leaf rot", "Phomopsis": "*Phomopsis
          "Psyllid": "Psyllid", "Psyllid_damage": "Psyllid damage",
          "leaf_hopper_damage": "Leafhopper damage"}
 NAMES = list(LABEL)
+SITE_NAME = {"seremban": "Seremban", "pahang": "Bentong", "penang": "Penang", "malacca": "Malacca", "johor": "Johor"}
 DET = {"yolo11n": "YOLO11n (deployed)", "yolo11s": "YOLO11s", "yolo11m": "YOLO11m",
        "yolo11l": "YOLO11l", "rtdetr-l": "RT-DETR-L", "frcnn-r50": "Faster R-CNN R50-FPN"}
 
@@ -32,16 +33,36 @@ def minus(s):
 
 
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
-         8: "eight", 9: "nine", 10: "ten"}
+         8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen",
+         14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen",
+         19: "nineteen", 20: "twenty"}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
 
 
 def fmt(v, spec):
     if spec and spec.startswith("|"):     # magnitude, for "fell by" / "below" phrasing
         v, spec = abs(float(v)), spec[1:]
+    if spec == "date":                   # "2026-10-11[ 13:57]" -> "11 October 2026"
+        y, m, d = str(v)[:10].split("-")
+        return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
     if spec == "w":
         return WORDS.get(int(v), str(v))
     if spec == "W":
         return WORDS.get(int(v), str(v)).capitalize()
+    if spec == "D":                        # detector display name
+        return DET.get(v, str(v)).replace(" (deployed)", "")
+    if spec == "C":                        # class display name, sentence case
+        return LABEL.get(v, str(v))
+    if spec == "c":                        # class display name, lower case (keeps *Phomopsis*)
+        lab = LABEL.get(v, str(v))
+        return lab if lab.startswith("*") else lab[0].lower() + lab[1:]
+    if spec == "S":                        # site display name
+        return SITE_NAME.get(v, str(v))
+    if spec == "held":
+        return "held" if v else "not held"
+    if spec == "Held":
+        return "Yes" if v else "No"
     if spec:
         if spec.endswith("f") or spec.endswith("d") or "," in spec:
             v = format(float(v) if "f" in spec else int(v), spec)
@@ -187,6 +208,63 @@ def table6(N):
             "seed's uncalibrated model, shown in the second row.\n\n" + "\n".join([head, sep] + rows))
 
 
+def prospective_sites(N):
+    return N["prospective"]["_all"]["sites"]
+
+
+def table7(N):
+    P = N["prospective"]
+    sites = prospective_sites(N)
+    head = ("| Detector | Random split, pooled | Unseen farm (eight held-out farms) | " +
+            " | ".join(f"{SITE_NAME[s]} (range over the eight model sets)" for s in sites) + " |")
+    sep = "|" + "---|" * (3 + len(sites))
+    rows = []
+    for m in ("yolo11n", "yolo11s", "yolo11m", "yolo11l", "rtdetr-l"):
+        h = N["headline"][m]
+        cells = []
+        for s in sites:
+            d = P[s]["detectors"][m]
+            cells.append(f"{f3(d['mean'])} ({f3(d['fold_min'])}–{f3(d['fold_max'])})")
+        rows.append(f"| {DET[m]} | {f3(h['random_split'])} | {f3(h['unseen_farm'])} | " + " | ".join(cells) + " |")
+    desc = "; ".join(f"{SITE_NAME[s]} {P[s]['test_set']['images']} images, {P[s]['test_set']['boxes']:,} boxes"
+                     for s in sites)
+    return ("**Table 7.** Prospective tests: mAP50 of each detector on the farms photographed after the "
+            f"analysis ({desc}). Each site's figure averages the five seeds within each of the eight "
+            "held-out-farm model sets and then the eight sets; the range in brackets is over the eight "
+            "sets. The random-split and unseen-farm columns repeat Table 2.\n\n" + "\n".join([head, sep] + rows))
+
+
+def table8(N):
+    P = N["prospective"]
+    sites = prospective_sites(N)
+    first = P[sites[0]]["predictions"]
+    head = "| Prediction (locked before scoring) | Threshold | " + " | ".join(SITE_NAME[s] for s in sites) + " |"
+    sep = "|" + "---|" * (2 + len(sites))
+    names = {"P1": "P1. YOLO11n nearer its unseen-farm figure than its random-split figure",
+             "P2": "P2. YOLO11n within the range of the eight held-out farms",
+             "P3": "P3. Spread of the five detectors' means",
+             "P4": "P4. A psyllid class among the two lowest classes for YOLO11n"}
+    thr = {"P1": f"< {first['P1']['threshold'].lstrip('< ')}",
+           "P2": first["P2"]["threshold"].replace("-", "–"), "P3": "≤ 0.05", "P4": "–"}
+    rows = []
+    for k in ("P1", "P2", "P3", "P4"):
+        cells = []
+        for s in sites:
+            v = P[s]["predictions"][k]
+            if k == "P4":
+                low = P[s]["derived"]["primary_class_order"][:2]
+                ap = P[s]["derived"]["primary_class_ap"]
+                psy = [c for c in low if c in ("Psyllid", "Psyllid_damage")]
+                obs = " and ".join(f"{fmt(c, 'c')} ({f3(ap[c])})" for c in psy) + (" lowest" if len(psy) > 1 else " among the two lowest")
+            else:
+                obs = f3(v["observed"])
+            cells.append(f"{obs}; {'held' if v['held'] else 'not held'}")
+        rows.append(f"| {names[k]} | {thr[k]} | " + " | ".join(cells) + " |")
+    return ("**Table 8.** The four predictions, as locked before scoring, and the observed value on each "
+            "prospective farm. The thresholds were written against Table 2 and Section 3.2 and are the "
+            "same at every site.\n\n" + "\n".join([head, sep] + rows))
+
+
 def prose_blocks():
     """Result-dependent paragraphs live in prose_blocks.md, one per <!-- block: name -->."""
     p = os.path.join(PAPER, "prose_blocks.md")
@@ -197,11 +275,20 @@ def prose_blocks():
     return {parts[i]: parts[i + 1].strip() for i in range(1, len(parts), 2)}
 
 
-def render():
+def load_numbers():
+    """paper_numbers.json + metadata.json + the prospective-site summary (under 'prospective')."""
     N = json.load(open(os.path.join(RES, "paper_numbers.json")))
     meta = os.path.join(PAPER, "metadata.json")
     if os.path.isfile(meta):
         N.update(json.load(open(meta)))
+    pro = os.path.join(RES, "prospective_sites_summary.json")
+    if os.path.isfile(pro):
+        N["prospective"] = json.load(open(pro, encoding="utf-8"))
+    return N
+
+
+def render():
+    N = load_numbers()
     s = open(os.path.join(PAPER, "manuscript_template.md"), encoding="utf-8").read()
     blocks = prose_blocks()
     for _ in range(2):
@@ -219,6 +306,8 @@ def render():
     tables = {"table1": table1(), "table2": table2(N), "table3": table3(N),
               "table4": table4(), "table5": table5(), "table6": table6(N) if N.get("rq3") else
               "**Table 6.** [MISSING calibration results]"}
+    if "prospective" in N:
+        tables["table7"], tables["table8"] = table7(N), table8(N)
     s = re.sub(r"\[\[TABLE:(\w+)\]\]", lambda m: tables[m.group(1)], s)
     if missing:
         sys.exit(f"unresolved placeholders: {missing}")
@@ -261,6 +350,10 @@ def postprocess(path):
             st = d.styles[name]
             st.font.size = docx.shared.Pt(12 if name != "Compact" else 10)
             st.paragraph_format.line_spacing = 1.5 if name != "Compact" else 1.0
+    for st in d.styles:                      # black, bold headings instead of pandoc's blue
+        if st.type == 1 and (st.name.startswith("Heading") or st.name == "Title"):
+            st.font.color.rgb = docx.shared.RGBColor(0, 0, 0)
+            st.font.bold = True
     for sec in d.sections:
         ln = OxmlElement("w:lnNumType")
         ln.set(qn("w:countBy"), "1"); ln.set(qn("w:restart"), "continuous")
@@ -278,10 +371,7 @@ def postprocess(path):
 
 
 def render_simple(template, outname, docx_name=None):
-    N = json.load(open(os.path.join(RES, "paper_numbers.json")))
-    meta = os.path.join(PAPER, "metadata.json")
-    if os.path.isfile(meta):
-        N.update(json.load(open(meta)))
+    N = load_numbers()
     s = open(os.path.join(PAPER, template), encoding="utf-8").read()
     blocks = prose_blocks()
     for _ in range(2):

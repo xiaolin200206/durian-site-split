@@ -106,8 +106,30 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
             img_cls[c] += 1
     order = sorted(trees, key=lambda t: int(t.split("t")[-1]))
 
+    paper = lock["paper_values"]
+    order_f = sorted(FAMILIES, key=lambda f: means[f], reverse=True)
+    pc_sorted = sorted(pc.items(), key=lambda kv: kv[1])
+    pf = fam[PRIMARY]["folds"]
+    derived = dict(
+        primary_mean=p,
+        primary_lofo=paper[PRIMARY]["lofo"], primary_random=paper[PRIMARY]["random_pooled"],
+        primary_minus_lofo=p - paper[PRIMARY]["lofo"],
+        random_minus_primary=paper[PRIMARY]["random_pooled"] - p,
+        random_over_primary=paper[PRIMARY]["random_pooled"] / p,
+        p1_threshold=pred["P1_threshold"], range_lo=lo, range_hi=hi,
+        in_upper_half=p >= (lo + hi) / 2,
+        family_means_min=min(means.values()), family_means_max=max(means.values()), spread=gap,
+        best_family=order_f[0], second_family=order_f[1], worst_family=order_f[-1],
+        spread_over_detector_gap=gap / paper["max_detector_gap"],
+        primary_class_order=[c for c, _ in pc_sorted], primary_class_ap={c: v for c, v in pc_sorted},
+        lowest_class=pc_sorted[0][0], second_lowest_class=pc_sorted[1][0],
+        primary_fold_min_set=min(pf, key=pf.get), primary_fold_max_set=max(pf, key=pf.get),
+    )
+    facts_p = P / "site_facts.json"
+    facts = json.loads(facts_p.read_text(encoding="utf-8")).get(site, {}) if facts_p.exists() else {}
+
     return dict(
-        site=site, visited=date, place=place,
+        site=site, visited=date, place=place, facts=facts, derived=derived,
         lock_file=f"prospective/{lock_f}", lock_sha256=sha256(P / lock_f),
         locked=lock["created"], prelock_sha256=lock.get("prelock_sha256"), prelock_created=lock.get("prelock_created"),
         test_set=dict(images=len(files), images_without_boxes=empty, boxes=sum(box_cls.values()),
@@ -124,7 +146,7 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
 
 def main():
     out = {}
-    for site, spec in SITES.items():
+    for site, spec in SITES.items():  # noqa: E501
         lock_f, csv_f, res_f = spec[:3]
         if not all((P / x).exists() for x in (lock_f, csv_f, res_f)):
             continue
@@ -140,6 +162,19 @@ def main():
         for k, v in s["predictions"].items():
             print(f"   {k}: {v['threshold']:<40} observed {v['observed']}  held={v['held']}")
         print(f"   verdicts agree with {SITES[site][2]}: {s['verdict_matches_result_file']}")
+    scored = list(out)
+    out["_all"] = dict(
+        sites_scored=len(scored), sites=scored,
+        all_primary_in_range=all(out[s]["predictions"]["P2"]["held"] for s in scored),
+        all_p1_held=all(out[s]["predictions"]["P1"]["held"] for s in scored),
+        held_counts={s: sum(1 for k in ("P1", "P2", "P3", "P4") if out[s]["predictions"][k]["held"]) for s in scored},
+        primary_means={s: out[s]["derived"]["primary_mean"] for s in scored},
+        primary_mean_min=min(out[s]["derived"]["primary_mean"] for s in scored),
+        primary_mean_max=max(out[s]["derived"]["primary_mean"] for s in scored),
+        primary_mean_difference=(max(out[s]["derived"]["primary_mean"] for s in scored)
+                                 - min(out[s]["derived"]["primary_mean"] for s in scored)),
+        max_spread=max(out[s]["derived"]["spread"] for s in scored),
+    )
     (ROOT / "results_applied" / "prospective_sites_summary.json").write_text(
         json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print("\n-> results_applied/prospective_sites_summary.json")

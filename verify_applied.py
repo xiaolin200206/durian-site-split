@@ -9,17 +9,24 @@ Three layers:
   B. the manuscript is exactly what paper/render.py produces from the template
      and the JSON (no hand edits, no unresolved placeholders)
   C. submission rules and internal consistency: abstract length, highlights,
-     keywords, citations <-> reference list, figure and table numbering
+     keywords, citations <-> reference list, figure, table and supplementary
+     numbering, README numbers
+  D. prospective tests: the per-site summary JSON is recomputed from the
+     per-model CSVs with independent code, and every claim the text makes
+     about the two farms is re-checked against it
 
 Usage:  python verify_applied.py [--full] [--verbose]
         --full first re-runs scripts/applied/paper_analysis.py (about a minute)
-        and checks that it reproduces results_applied/paper_numbers.json exactly.
+        and scripts/applied/prospective_sites_summary.py and checks that they
+        reproduce results_applied/paper_numbers.json and
+        prospective_sites_summary.json exactly.
 """
 import csv
 import json
 import math
 import os
 import re
+import statistics
 import subprocess
 import sys
 from collections import defaultdict
@@ -58,6 +65,11 @@ if "--full" in sys.argv:
                     "--root", ROOT], check=True, stdout=subprocess.DEVNULL)
     N2 = json.load(open(os.path.join(RES, "paper_numbers.json")))
     check("paper_numbers.json is reproduced exactly by paper_analysis.py", N2 == N)
+    PJ0 = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "prospective_sites_summary.py")],
+                   check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+    PJ1 = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+    check("prospective_sites_summary.json is reproduced exactly", PJ1 == PJ0)
     N = N2
 
 # ------------------------------------------------------------ A. recompute --
@@ -227,8 +239,11 @@ check(f"class coverage, one farm {k1cov:.3f}", close(k1cov, N["coverage"]["k1_me
 # ------------------------------------------------------------ B. rendering --
 print("B. manuscript is the rendered template")
 cur = {f: open(os.path.join(PAPER, f), encoding="utf-8").read()
-       for f in ("manuscript.md", "highlights.md", "cover_letter.md")}
+       for f in ("manuscript.md", "highlights.md", "cover_letter.md", "declaration_of_interest.md",
+                 "supplementary.md")}
 subprocess.run([sys.executable, os.path.join(PAPER, "render.py")], check=True,
+               stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, os.path.join(PAPER, "render_supp.py")], check=True,
                stdout=subprocess.DEVNULL)
 for f, old in cur.items():
     new = open(os.path.join(PAPER, f), encoding="utf-8").read()
@@ -243,7 +258,7 @@ abstract = ms.split("## Abstract", 1)[1].split("**Keywords", 1)[0]
 nw = len(abstract.split())
 check(f"abstract {nw} words <= 250", nw <= 250)
 kw = ms.split("**Keywords:**", 1)[1].split("\n", 1)[0].split(";")
-check(f"{len(kw)} keywords (1-7)", 1 <= len(kw) <= 7)
+check(f"{len(kw)} keywords (1-6)", 1 <= len(kw) <= 6)
 hl = [l[2:].strip() for l in cur["highlights.md"].splitlines() if l.startswith("- ")]
 check(f"{len(hl)} highlights (3-5)", 3 <= len(hl) <= 5)
 for h in hl:
@@ -291,7 +306,7 @@ for t in re.findall(r"Fig\. (\d)[a-z]?(?!\.\*\*)", body):
     if int(t) not in fm:
         fm.append(int(t))
 check("figures first cited in numerical order", fm == sorted(fm), fm)
-for f in ("fig1_data", "fig2_new_farm_cost", "fig3_budget", "fig4_class_by_k"):
+for f in ("fig1_data", "fig2_new_farm_cost", "fig3_budget", "fig4_class_by_k", "fig5_calibration"):
     check(f"{f}.png and .pdf exist", all(os.path.isfile(os.path.join(RES, f"{f}.{e}"))
                                          for e in ("png", "pdf")))
 check("no drafting markers", not re.search(r"TODO|TBD|XXX|\?\?", ms))
@@ -300,11 +315,38 @@ for f in ("prose_blocks.md", "highlights_template.md", "cover_letter_template.md
     check(f"{f} is final (no DRAFT marker)", "DRAFT" not in txt)
 meta = json.load(open(os.path.join(PAPER, "metadata.json")))
 check("metadata.json DOIs filled in", all("TODO" not in str(v) for v in meta.values()))
-for t in range(1, 8):
-    check(f"Table S{t} cited in the manuscript", f"Table S{t}" in ms)
-sup = open(os.path.join(PAPER, "supplementary.md"), encoding="utf-8").read()
-for t in range(1, 8):
-    check(f"Table S{t} exists in the supplementary", f"## Table S{t}." in sup)
+sup = cur["supplementary.md"]
+N_STAB, N_SNOTE = 11, 5
+
+
+def s_order(kind):
+    """Supplementary items in order of first citation; 'S7–S10' counts as citing 7, 8, 9 and 10."""
+    seen = []
+    for m in re.finditer(kind + r"s? S\d+(?:(?:,| and|–|-) ?S?\d+)*", body):
+        txt = m.group(0)
+        for a, b in re.findall(r"S?(\d+)[–-]S?(\d+)", txt):
+            for n in range(int(a), int(b) + 1):
+                if n not in seen:
+                    seen.append(n)
+        for n in re.findall(r"S(\d+)", re.sub(r"S?\d+[–-]S?\d+", "", txt)):
+            if int(n) not in seen:
+                seen.append(int(n))
+    return seen
+
+
+for kind, n_items in (("Table", N_STAB), ("Note", N_SNOTE)):
+    order = s_order(kind)
+    check(f"{kind}s S1–S{n_items} all cited in the manuscript", sorted(order) == list(range(1, n_items + 1)),
+          order)
+    check(f"{kind}s S first cited in numerical order", order == sorted(order), order)
+    have = [int(x) for x in re.findall(rf"^## {kind} S(\d+)\.", sup, re.M)]
+    check(f"{kind}s S1–S{n_items} exist in the supplementary, each once",
+          sorted(have) == list(range(1, n_items + 1)), have)
+check("supplementary line in the manuscript names the right counts",
+      f"Tables S1–S{N_STAB}, Notes S1–S{N_SNOTE}" in ms)
+check("supplementary has no unresolved placeholders", "{{" not in sup and "nan" not in sup.split("## Note S1")[0])
+for bad in ("ninth farm", "can only", "He had no role", "at Pahang", "Pahang farm", "Pahang protocol"):
+    check(f"manuscript does not say '{bad}'", bad not in ms)
 
 # qualitative claims written in prose_blocks.md; each must still hold for the current numbers
 rq3 = N["rq3"]; rg_ = N["regression"]; st = N["steps"]; eb = N["equal_budget"]
@@ -364,6 +406,116 @@ want = [f"{h['random_split']:.3f} → {h['unseen_farm']:.3f} mAP50 (−{h['drop_
         f"seed-{N['seed_list'].replace(' and ', '/')} data-budget run"]
 for w_ in want:
     check(f"README states '{w_}'", w_ in rd_)
+title = re.match(r"# (.+)", ms).group(1)
+check("README quotes the manuscript title", title in rd_, title)
+
+# ------------------------------------------------------------ D. prospective --
+print("D. prospective tests")
+PJ = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+sites = PJ["_all"]["sites"]
+PER_MODEL = {"seremban": "prospective_per_model.csv", "pahang": "pahang_per_model.csv"}
+FAMS = ["yolo11n", "yolo11s", "yolo11m", "yolo11l", "rtdetr-l"]
+P1_T, (RLO, RHI) = 0.3255, (N["per_farm"]["min"], N["per_farm"]["max"])
+check("P1 threshold is the midpoint of YOLO11n's unseen-farm and random-split figures",
+      close(P1_T, (N["headline"]["yolo11n"]["unseen_farm"] + N["headline"]["yolo11n"]["random_split"]) / 2, 5e-4))
+indep = {}
+for site in sites:
+    R_ = rows(os.path.join(ROOT, "prospective", PER_MODEL[site]))
+    check(f"{site}: 200 per-model rows, 40 per detector, 8 sets x 5 seeds",
+          len(R_) == 200 and all(sum(r["family"] == f for r in R_) == 40 for f in FAMS) and
+          all(len({(r["fold"], r["seed"]) for r in R_ if r["family"] == f}) == 40 for f in FAMS))
+    fam = {}
+    for f in FAMS:
+        by = defaultdict(list)
+        for r in R_:
+            if r["family"] == f:
+                by[r["fold"]].append(float(r["mAP50"]))
+        fold_means = [statistics.fmean(v) for _, v in sorted(by.items(), key=lambda t: int(t[0]))]
+        fam[f] = {"mean": statistics.fmean(fold_means), "min": min(fold_means), "max": max(fold_means),
+                  "sd": statistics.pstdev(fold_means), "min_set": min(by, key=lambda k: statistics.fmean(by[k]))}
+    y = {}
+    for c in ("Algal", "Leaf_rot", "Phomopsis", "Psyllid", "Psyllid_damage", "leaf_hopper_damage"):
+        by = defaultdict(list)
+        for r in R_:
+            if r["family"] == "yolo11n" and r.get(f"AP50::{c}") not in (None, ""):
+                by[r["fold"]].append(float(r[f"AP50::{c}"]))
+        if by:
+            y[c] = statistics.fmean(statistics.fmean(v) for v in by.values())
+    p = fam["yolo11n"]["mean"]
+    spread = max(v["mean"] for v in fam.values()) - min(v["mean"] for v in fam.values())
+    low2 = sorted(y, key=y.get)[:2]
+    held = {"P1": p < P1_T, "P2": RLO <= p <= RHI, "P3": spread <= 0.05,
+            "P4": any(c in low2 for c in ("Psyllid", "Psyllid_damage"))}
+    S_ = PJ[site]
+    for f in FAMS:
+        check(f"{site}: {f} mean {fam[f]['mean']:.4f} matches the summary JSON",
+              close(fam[f]["mean"], S_["detectors"][f]["mean"], 1e-6) and
+              close(fam[f]["sd"], S_["detectors"][f]["fold_sd"], 1e-6) and
+              close(fam[f]["min"], S_["detectors"][f]["fold_min"], 1e-6))
+    check(f"{site}: spread {spread:.4f} matches", close(spread, S_["derived"]["spread"], 1e-6))
+    check(f"{site}: verdicts match the summary JSON and the result file",
+          all(held[k] == S_["predictions"][k]["held"] for k in held) and S_["verdict_matches_result_file"])
+    check(f"{site}: YOLO11n per-class AP matches", all(close(y[c], S_["derived"]["primary_class_ap"][c], 1e-6) for c in y))
+    check(f"{site}: lowest-scoring model set is the one that never saw farm {fam['yolo11n']['min_set']}",
+          int(fam["yolo11n"]["min_set"]) == int(S_["derived"]["primary_fold_min_set"]))
+    indep[site] = dict(fam=fam, spread=spread, held=held, y=y, p=p)
+
+# claims in the text
+A = PJ["_all"]
+held_total = sum(sum(v.values()) for v in (indep[s_]["held"] for s_ in sites))
+check(f"claim: {held_total} of {4 * len(sites)} predictions held", held_total == 7 and len(sites) == 2)
+check("claim: all four held at Seremban, P3 the only failure, at Bentong",
+      all(indep["seremban"]["held"].values()) and [k for k, v in indep["pahang"]["held"].items() if not v] == ["P3"])
+check("claim: Bentong spread just over 0.05 (within 0.003)", 0.05 < indep["pahang"]["spread"] <= 0.053)
+check("claim: Seremban spread within 0.05", indep["seremban"]["spread"] <= 0.05)
+check("claim: both farms inside the held-out-farm range and below the P1 threshold",
+      all(RLO <= indep[s_]["p"] <= RHI and indep[s_]["p"] < P1_T for s_ in sites))
+check("claim: Seremban above and Bentong below YOLO11n's unseen-farm mean",
+      indep["seremban"]["p"] > N["headline"]["yolo11n"]["unseen_farm"] > indep["pahang"]["p"])
+mid = (RLO + RHI) / 2
+check("claim: Seremban in the upper half of the range, Bentong in the lower",
+      indep["seremban"]["p"] > mid > indep["pahang"]["p"])
+check("claim: YOLO11l best on both farms; RT-DETR-L second at Seremban and last at Bentong",
+      all(max(indep[s_]["fam"], key=lambda f: indep[s_]["fam"][f]["mean"]) == "yolo11l" for s_ in sites) and
+      sorted(indep["seremban"]["fam"], key=lambda f: -indep["seremban"]["fam"][f]["mean"])[1] == "rtdetr-l" and
+      min(indep["pahang"]["fam"], key=lambda f: indep["pahang"]["fam"][f]["mean"]) == "rtdetr-l")
+check("claim: psyllid damage lowest class at Seremban; both psyllid classes lowest at Bentong",
+      min(indep["seremban"]["y"], key=indep["seremban"]["y"].get) == "Psyllid_damage" and
+      set(sorted(indep["pahang"]["y"], key=indep["pahang"]["y"].get)[:2]) == {"Psyllid", "Psyllid_damage"})
+t2_ = {r["class"]: float(r["yolo11n_unseen"]) for r in rows(os.path.join(RES, "table2_per_class.csv"))}
+check("claim: Seremban psyllid AP higher than on the eight farms",
+      indep["seremban"]["y"]["Psyllid"] > t2_["Psyllid"])
+check("claim: the set that never saw farm 0 scored lowest on both farms",
+      all(int(indep[s_]["fam"]["yolo11n"]["min_set"]) == 0 for s_ in sites))
+check("claim: Bentong spread 2.4x the detector gap",
+      close(indep["pahang"]["spread"] / N["model_pairs"]["max_abs_mean_diff"], PJ["pahang"]["derived"]["spread_over_detector_gap"], 1e-6)
+      and f"{PJ['pahang']['derived']['spread_over_detector_gap']:.1f} times" in ms)
+check("claim: difference between the two farms exceeds every detector difference",
+      abs(indep["seremban"]["p"] - indep["pahang"]["p"]) > max(indep[s_]["spread"] for s_ in sites))
+sd8 = {s_: indep[s_]["fam"]["yolo11n"]["sd"] for s_ in sites}
+check("claim: SD over the eight sets about the size of the seed SD (within 0.012)",
+      all(abs(sd8[s_] - N["seed_sd_yolo11n_per_farm"]) <= 0.012 for s_ in sites), sd8)
+for site in sites:
+    ts = PJ[site]["test_set"]
+    lab_dir = os.path.join(ROOT, "prospective", {"seremban": "seremban_640", "pahang": "pahang_640"}[site], "labels", "test")
+    img_dir = os.path.join(ROOT, "prospective", {"seremban": "seremban_640", "pahang": "pahang_640"}[site], "images", "test")
+    n_lab = len([f for f in os.listdir(lab_dir) if f.endswith(".txt")])
+    n_img = len([f for f in os.listdir(img_dir) if not f.startswith(".")])
+    n_box = sum(sum(1 for ln in open(os.path.join(lab_dir, f)) if ln.strip()) for f in os.listdir(lab_dir) if f.endswith(".txt"))
+    check(f"{site}: released test set has {ts['images']} images and {ts['boxes']} boxes",
+          n_lab == n_img == ts["images"] and n_box == ts["boxes"])
+    for key in ("lock_sha256",):
+        lf = os.path.join(ROOT, PJ[site]["lock_file"])
+        import hashlib
+        check(f"{site}: lock file hash matches the summary", hashlib.sha256(open(lf, "rb").read()).hexdigest() == PJ[site][key])
+# table 7 / 8 values in the text
+for site in sites:
+    for f in FAMS:
+        check(f"Table 7 quotes {site} {f} = {indep[site]['fam'][f]['mean']:.3f}",
+              f"{indep[site]['fam'][f]['mean']:.3f} ({indep[site]['fam'][f]['min']:.3f}–{indep[site]['fam'][f]['max']:.3f})" in ms)
+check("README prospective numbers", all(x in rd_ for x in (
+    f"{indep['seremban']['p']:.3f}", f"{indep['pahang']['p']:.3f}",
+    f"{indep['seremban']['spread']:.3f}", f"{indep['pahang']['spread']:.3f}")))
 
 n_ok = sum(ok for _, ok, _ in results)
 print("-" * 60)

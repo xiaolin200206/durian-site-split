@@ -1,14 +1,14 @@
 # What a new orchard costs
 
-Code, result tables and manuscript for **"What a new orchard costs: farm-level
-generalisation and data budgets for on-device durian disease and pest
-detection"** (Lin Ding Shan).
+Code, result tables, prospective-test data and manuscript for **"What a new orchard costs: farm-level generalisation, data budgets and prospective validation for durian disease and pest detection"** (Lin Ding Shan).
 
 A handheld durian disease-and-pest detector is used on farms it was never
 trained on. This repository measures what that costs, and how a limited
 field-collection budget should be spent to reduce it, on 827 lesion-annotated
 photographs from eight commercial farms in Peninsular Malaysia and 281 from two
-orchards in Sabah, every image tagged with its farm.
+orchards in Sabah, every image tagged with its farm. It then tests the farm-level
+figures prospectively on two farms photographed after the analysis, against
+predictions locked before scoring (see *Prospective tests* below).
 
 ## Reproduce every number
 
@@ -20,15 +20,19 @@ python verify_applied.py --full
 `verify_applied.py` does three things and exits non-zero if any check fails:
 
 1. re-derives `results_applied/paper_numbers.json` from the raw per-run tables
-   with `scripts/applied/paper_analysis.py`, and recomputes the key numbers a
-   second time with independent code;
+   with `scripts/applied/paper_analysis.py` and
+   `results_applied/prospective_sites_summary.json` from the per-model scores
+   with `scripts/applied/prospective_sites_summary.py`, and recomputes the key
+   numbers a second time with independent code;
 2. re-renders `paper/manuscript.md` from `paper/manuscript_template.md` and
-   checks it is identical — every number in the text is a placeholder filled
-   from the JSON, and every table is built from a CSV, so nothing numeric is
-   typed by hand;
+   `paper/supplementary.md` from the result tables, and checks they are
+   identical — every number in the text is a placeholder filled from the JSON
+   files, and every table is built from a CSV, so nothing numeric is typed by
+   hand;
 3. checks the journal's rules and internal consistency: abstract length,
-   highlights, keywords, every citation against the reference list, figure and
-   table order.
+   highlights, keywords, every citation against the reference list, figure,
+   table and supplementary order, the README's numbers, and every claim the
+   text makes about the prospective farms.
 
 It runs on CPU in about a minute and reads no images or weights. CI runs it on
 every push.
@@ -49,10 +53,9 @@ every push.
 | Retraining with those images added (5 / ~50 images) | +0.004 / +0.053 mAP50 |
 
 The numbers above are the seed-1/42 data-budget run; `paper/manuscript.md` is
-always the current rendering.
-The manuscript as submitted on 15 October 2026, which adds the Seremban prospective test
-(Sections 2.9 and 3.8), is `paper/manuscript_submission_2026-10-15.docx`; its prospective-test
-numbers are recomputed by `scripts/applied/prospective_sites_summary.py`, not by the template pipeline.
+always the current rendering, and `paper/manuscript.docx` the current Word file.
+The version submitted to an earlier journal on 15 October 2026 (one prospective farm)
+is kept as `paper/manuscript_submission_2026-10-15.docx` for the record.
 
 ## Layout
 
@@ -60,20 +63,24 @@ numbers are recomputed by `scripts/applied/prospective_sites_summary.py`, not by
 paper/
   manuscript_template.md    text with {{placeholders}} and [[TABLE:…]] markers
   render.py                 template + JSON + CSVs -> manuscript.md/.docx, highlights, cover letter
-  render_supp.py            supplementary.md/.docx
+  render_supp.py            supplementary.md/.docx (Tables S1–S11, Notes S1–S5)
   manuscript.md / .docx     rendered manuscript
-  supplementary.md / .docx  Tables S1–S7, Notes S1–S2
+  supplementary.md / .docx  rendered supplementary material
   highlights.*, cover_letter.*, declaration_of_interest.*
 results_applied/
   farm_budget.csv           data-budget experiment, one row per run × evaluation set
-  paper_numbers.json        every number the text quotes
+  paper_numbers.json        every number the text quotes (main experiments)
+  prospective_sites_summary.json   every number the text quotes about the prospective farms
   table*.csv, fig*.png/.pdf tables and figures of the paper
 results_clean/              leave-one-farm-out and random-split runs (clean protocol)
 results_durian/split_assignment.csv   image -> farm, classes, split manifests
+prospective/                prospective tests: lock files, test sets, per-model scores, scripts
+  site_facts.json           recorded facts of each visit (dates, counts, deviations) quoted by the paper
 scripts/applied/
   farm_budget.py            data-budget experiment: build / train / eval (GPU)
   new_farm_calibration.py   new-farm calibration experiment: build / train / eval (GPU)
   paper_analysis.py         all tables, figures and paper_numbers.json
+  prospective_sites_summary.py   per-site aggregates and verdicts from the per-model scores
   per_class_transfer.py     per-class transfer table (no training)
 scripts/clean/              training scripts for the leave-one-farm-out runs
 verify_applied.py           the check above
@@ -98,8 +105,11 @@ and checkpoint selection.
 
 ## Data
 
-Images and annotations: https://doi.org/10.5281/zenodo.22030622 (CC BY-NC 4.0),
-640 × 640, location coordinates removed, with farm attribution and split manifests.
+Images and annotations: https://doi.org/10.5281/zenodo.22030623 (version 1.0.0, the
+version the paper cites; the concept DOI 10.5281/zenodo.22030622 resolves to the latest
+version), CC BY-NC 4.0, 640 × 640, location coordinates removed, with farm attribution and
+split manifests. The prospective test sets (Seremban, Bentong) are in `prospective/` under
+the same licence.
 
 ## The earlier manuscript
 
@@ -111,7 +121,7 @@ information, figures and README are in `archive/withdrawn_methods_paper/`, toget
 
 ## Licence
 
-Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit).
+Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit and the prospective test sets in `prospective/`).
 
 ## Prospective tests
 

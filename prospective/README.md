@@ -104,11 +104,12 @@ PyTorch 2.8.0, one RTX 3080 Ti).
 | P3 spread of the five detectors' means | ≤ 0.05 | 0.041 | yes |
 | P4 a psyllid class among the two lowest classes for YOLO11n | — | psyllid damage lowest (0.066) | yes |
 
-Reproduce the summary and Figure 2 from the repository root:
+Reproduce the per-site summary, Figure 2 and the supplementary tables from the repository root:
 
 ```bash
-python scripts/applied/prospective_summary.py     # -> results_applied/prospective_seremban_summary.json
-python scripts/applied/fig2_prospective.py        # -> results_applied/fig2_new_farm_cost.{png,pdf}
+python scripts/applied/prospective_sites_summary.py   # -> results_applied/prospective_sites_summary.json
+python scripts/applied/paper_analysis.py              # -> results_applied/fig2_new_farm_cost.{png,pdf} (both farms overlaid)
+python paper/render_supp.py                           # -> paper/supplementary.md/.docx (Tables S7–S10, Notes S4–S5)
 ```
 
 ---

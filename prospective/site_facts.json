@@ -1,0 +1,31 @@
+{
+ "_comment": "Recorded facts about each prospective site that are not computable from the released files: visit, capture, pre-labelling, QC and deviations. Sources: the lock files, prospective/README.md, prospective/pahang_lock_erratum.md and the audit of the PWA export (audit_pahang.py, outside this repository).",
+ "seremban": {
+  "visited": "2026-10-11", "place": "near Seremban, Negeri Sembilan", "state": "Negeri Sembilan",
+  "prelocked": false,
+  "photos_taken": 105, "set_aside_before_annotation": 23, "images_annotated": 82, "trees": 7,
+  "distance_km_nearest_pool_farm": 34, "distance_km_farthest_pool_farm": 136,
+  "capture": "camera originals (iPhone 16 Pro Max), exported through Roboflow, auto-orient and stretch to 640 x 640",
+  "prelabelled": false,
+  "locked": "2026-10-15 07:56", "scored": "2026-10-15 08:02",
+  "lock_sha256": "41060961225e046373774dbece48f1e74e97c4592394718df45bf670fad66869"
+ },
+ "pahang": {
+  "visited": "2026-10-30", "place": "Bentong district, Pahang", "state": "Pahang",
+  "prelocked": true, "prelock_created": "2026-10-26 13:57", "prelock_committed": "2026-10-27 13:51",
+  "prelock_sha256": "94f127b10f2374c2435dca96754b109db0bd7613389d4c6701fbe276a366cd4f",
+  "photos_received": 321, "photos_assigned_to_trees": 320, "photos_unassigned": 1,
+  "trees": 15, "odd_trees": 8, "odd_tree_photos": 170, "set_aside_before_scoring": 1, "images_annotated": 169,
+  "capture": "iPhone 16 Pro Max through the author's phone web app, which resizes to 1600 px on the long side and re-encodes as JPEG; stretched to 640 x 640 by the preparation step",
+  "prelabelled": true, "prelabel_model": "the deployed 11-class product detector v0",
+  "prelabel_conf": 0.25, "capture_long_side_px": 1600, "export_pixels": "1,200 × 1,600",
+  "qc_on_photos": 170, "qc_boxes_added": 1924, "qc_boxes_removed": 55, "qc_boxes_relabelled": 20, "qc_boxes_kept": 1691,
+  "merged_class_boxes_reviewed": 219, "merged_class_to_leaf_rot": 190, "merged_class_to_phomopsis": 6,
+  "merged_class_to_algal": 21, "merged_class_removed": 2,
+  "web_blight_boxes_removed": 5, "scale_insect_boxes_removed": 61, "weevil_damage_boxes_removed": 30,
+  "location_sharing_on": true, "separator_shots": false, "from_scratch_subset": false,
+  "locked": "2026-11-02 08:50", "scored": "2026-11-02 08:51-08:59",
+  "lock_sha256": "0386602fcf92104f2e6346cb122e41093e254a460d294a9750db0bfed373818a",
+  "lock_note_erratum": "prospective/pahang_lock_erratum.md"
+ }
+}

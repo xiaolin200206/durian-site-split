@@ -327,33 +327,60 @@ def fig1(t1, out):
     plt.close(fig)
 
 
+SITE_SHORT = {"seremban": "Ser.", "pahang": "Ben."}
+
+
+def prospective_sites(out):
+    """Per-site five-detector means from prospective_sites_summary.json, if present."""
+    path = os.path.join(out, "prospective_sites_summary.json")
+    if not os.path.isfile(path):
+        return []
+    J = json.load(open(path))
+    sites = []
+    for key in J.get("_all", {}).get("sites", []):
+        d = J[key]["detectors"]
+        sites.append((key, [d[m]["mean"] for m in d], J[key]["five_detector_mean"]))
+    return sites
+
+
 def fig2(w, per_farm, fm, t2, out, rfw=None):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"width_ratios": [1.1, 1]})
+    sites = prospective_sites(out)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 3.1), gridspec_kw={"width_ratios": [1.2, 1]})
     fig.patch.set_facecolor(SURF)
     style(a); style(b, ygrid=False)
     order = per_farm.sort_values().index
     x = np.arange(len(order))
     rs = fm.item.mean()
-    a.axhline(rs, color=INK2, lw=1, ls="--")
-    a.annotate(f"random split, pooled (mean of six detectors), {rs:.2f}", (-0.3, rs), xytext=(0, 4),
-               textcoords="offset points", ha="left", fontsize=6.8, color=INK2)
+    a.axhline(rs, color=INK2, lw=1, ls="--", label=f"random split, pooled ({rs:.2f})")
     if rfw is not None:
-        a.axhline(rfw, color=INK2, lw=1, ls=":")
-        a.annotate(f"random split, farm-weighted (mean of five detectors), {rfw:.2f}", (-0.3, rfw),
-                   xytext=(0, -9), textcoords="offset points", ha="left", fontsize=6.8, color=INK2)
+        a.axhline(rfw, color=INK2, lw=1, ls=":", label=f"random split, farm-weighted ({rfw:.2f})")
     for m in w.columns:
         a.plot(x, w.loc[order, m], "o", ms=3.5, color=MUTED, alpha=.8, mec="none", zorder=2)
     a.plot(x, per_farm[order], "D", ms=6.5, color=ACCENT, mec=SURF, mew=1.5, zorder=3,
-           label="mean of six detectors")
-    a.set_xticks(x, [f"F{f}" for f in order], fontsize=7.5)
-    a.set_ylim(0, 0.6)
-    a.set_ylabel("mAP50", fontsize=8, color=INK2)
-    a.set_xlabel("Held-out farm (ordered by difficulty)", fontsize=8, color=INK2)
+           label="held-out farm, mean of six detectors")
     a.plot([], [], "o", ms=3.5, color=MUTED, label="each detector")
-    a.legend(frameon=False, fontsize=7, loc="upper left", labelcolor=INK2,
-             bbox_to_anchor=(0, 0.8))
+    ticks, labels = list(x), [f"F{f}" for f in order]
+    if sites:
+        a.axvline(len(order) - 0.3, color=GRID, lw=0.8)
+        for j, (key, vals, mean) in enumerate(sites):
+            xs = len(order) + 0.5 + j
+            a.plot([xs] * len(vals), vals, "o", ms=3.5, color=MUTED, alpha=.8, mec="none", zorder=2)
+            a.plot([xs], [mean], "*", ms=11, color=ACCENT2, mec=SURF, mew=0.8, zorder=4,
+                   label="prospective farm, mean of five detectors" if j == 0 else None)
+            ticks.append(xs); labels.append(SITE_SHORT.get(key, key[:3].title() + "."))
+        a.set_xlim(-0.6, ticks[-1] + 0.6)
+        xlabel = "Held-out farm (ordered by difficulty); right of the line: farms collected afterwards"
+    else:
+        xlabel = "Held-out farm (ordered by difficulty)"
+    a.set_xticks(ticks, labels, fontsize=7.5)
+    a.set_ylim(0, 0.82)
+    a.set_yticks(np.arange(0, 0.81, 0.1))
+    a.set_ylabel("mAP50", fontsize=8, color=INK2)
+    a.set_xlabel(xlabel, fontsize=7.3, color=INK2)
+    a.legend(frameon=True, facecolor=SURF, edgecolor="none", framealpha=1.0, fontsize=6.6,
+             loc="upper left", labelcolor=INK2, handlelength=1.8, borderaxespad=0.2, labelspacing=0.35)
     panel(a, "a", "Each farm, scored by models that never saw it")
 
     t = t2.sort_values("retained_pct")
@@ -618,7 +645,7 @@ def rq2(root, out, N):
         g = so.groupby(["k", "m", "eval_on", "heldout"]).mAP50.mean().groupby(["k", "m", "eval_on"]).mean()
         N["grid_sabah_orchard"] = {f"k{k}_m{m}": {o: rd(v, 3) for (kk_, mm_, o), v in g.items()
                                                  if kk_ == k and mm_ == m}
-                                   for k, m in {(a, b) for a, b, _ in g.index}}
+                                   for k, m in sorted({(a, b) for a, b, _ in g.index}, key=str)}
 
     # per class by k (m = all)
     cols = [f"AP50::{c}" for c in NAMES]
@@ -806,6 +833,9 @@ def fig5(tab, R, out):
         ax.plot(g.images, g.gain, "-o", color=c, lw=2, ms=6, mec=SURF, mew=1.3, label=name)
     ax.set_xlabel("Images from the new farm used for calibration", fontsize=8, color=INK2)
     ax.set_ylabel("Change in mAP50 on that farm", fontsize=8, color=INK2)
+    xs = sorted(tab.images.unique())
+    ax.set_xticks(xs, [f"all (\u2248{int(round(v))})" if v == max(xs) else f"{int(round(v))}" for v in xs],
+                  fontsize=7.5)
     ax.legend(frameon=False, fontsize=7, labelcolor=INK2, loc="lower right")
     fig.tight_layout()
     save(fig, out, "fig5_calibration")

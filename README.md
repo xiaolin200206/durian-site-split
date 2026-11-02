@@ -63,7 +63,8 @@ is kept as `paper/manuscript_submission_2026-10-15.docx` for the record.
 paper/
   manuscript_template.md    text with {{placeholders}} and [[TABLE:…]] markers
   render.py                 template + JSON + CSVs -> manuscript.md/.docx, highlights, cover letter
-  render_supp.py            supplementary.md/.docx (Tables S1–S11, Notes S1–S5)
+  render_supp.py            supplementary.md/.docx (Tables S1–S13, Notes S1–S5)
+  title_page_template.md    title page with the declarations, rendered by render.py
   manuscript.md / .docx     rendered manuscript
   supplementary.md / .docx  rendered supplementary material
   highlights.*, cover_letter.*, declaration_of_interest.*

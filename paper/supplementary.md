@@ -2,9 +2,9 @@
 
 **What a new orchard costs: farm-level generalisation, data budgets and prospective validation for durian disease and pest detection**
 
-Lin Ding Shan
+Lin Ding Shan, independent researcher, Kuala Lumpur, Malaysia (lim20020725@gmail.com; ORCID 0009-0009-6031-8479)
 
-Tables S1–S11 and Notes S1–S5, in the order the main text cites them.
+Contents, in the order the main text cites them: Note S1 (farm attribution); Note S2 (training details); Table S1 (the eight peninsular farms); Note S3 and Table S2 (training schedule); Table S3 (step-wise contrasts); Table S4 (per-farm, per-detector results); Table S5 (per-class transfer); Tables S6–S8 (per-class and data-budget results); Tables S9–S12 (prospective tests on the Seremban and Bentong farms); Table S13 (farm draws); Notes S4–S5 (procedure, lock files and deviations of the prospective tests).
 
 ## Note S1. Farm attribution and the filename error
 
@@ -18,11 +18,27 @@ Farm identity was first joined to annotated images by filename. Two field visits
 
 **New-farm calibration (Section 2.7).** Fine-tuning: from the seven-farm data-budget model, backbone frozen (first 10 modules), AdamW, learning rate 5 × 10⁻⁴, no warm-up, batch 16 with nominal batch 16 (no gradient accumulation), calibration images repeated so that an epoch has at least 20 batches, about 300 optimiser steps (294–308 with the whole half), final weights. Retraining: the data-budget protocol applied to the other seven farms plus the calibration images. Capture order uses EXIF DateTimeOriginal where available and the camera counter otherwise.
 
-## Note S3. The earlier, epoch-capped schedule
+## Table S1. The eight peninsular farms
 
-The same farm draws and image subsets were first trained under an epoch-capped schedule (seed 42 in both). Capped: epochs = clamp(round(2000 × b / n), 100, 300) with batch b = min(32, n), the Ultralytics nominal batch of 64 (so gradients were accumulated over more batches, and fewer optimiser steps taken, for small n), the training list not repeated, and mosaic switched off for the last 10 epochs. Fixed iterations (the paper): batch 32, the list repeated so that an epoch has at least 20 batches, about 2,000 iterations, and mosaic switched off for the last 10% of epochs. Under the capped schedule small training sets received fewer optimiser steps, which favoured farms over images per farm. Regression slopes per doubling of farms and of images per farm: capped 0.039 and 0.026; fixed iterations 0.039 and 0.030 (seed 42; Table 5B gives the two-seed values). Difference between the two slopes: capped 0.013 [0.001, 0.027]; fixed iterations 0.009 [−0.003, 0.023] (90% intervals). Table S1 gives both schedules cell by cell.
+The eight peninsular farms: images, annotated boxes, and the number of images containing each class (a dash marks a class absent from the farm); the same counts are shown in Fig. 1 of the paper.
 
-## Table S1. Earlier, epoch-capped schedule versus fixed iterations
+| Farm | Images | Boxes | Algal spot | Leaf rot | *Phomopsis* | Psyllid | Psyllid damage | Leafhopper damage |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 141 | 938 | 54 | 26 | – | 4 | 4 | 18 |
+| 1 | 102 | 1,364 | 29 | 17 | – | 21 | 21 | 2 |
+| 2 | 147 | 4,094 | 50 | 22 | 108 | 48 | 26 | 7 |
+| 3 | 62 | 217 | 30 | 5 | – | 1 | – | 8 |
+| 4 | 101 | 2,036 | 8 | 33 | – | 50 | 26 | 14 |
+| 5 | 135 | 2,440 | 26 | 3 | 57 | 29 | 35 | 31 |
+| 6 | 82 | 1,576 | 7 | 16 | 80 | – | – | 2 |
+| 7 | 57 | 469 | – | 18 | – | 14 | 25 | 19 |
+| All | 827 | 13,134 | 204 | 140 | 245 | 167 | 137 | 101 |
+
+## Note S3. The training schedule and the farms-versus-images comparison
+
+The comparison between more farms and more images per farm (Section 4.2) depends on the training schedule. An earlier version of the data-budget experiment capped training at 300 epochs (epochs = clamp(round(2000 × b / n), 100, 300) with batch b = min(32, n), the Ultralytics nominal batch of 64, the training list not repeated, and mosaic switched off for the last 10 epochs), which gave the smallest budgets far fewer iterations than the largest (Table S2). The schedule reported in the paper fixes the number of iterations instead: batch 32, the list repeated so that an epoch has at least 20 batches, about 2,000 iterations, and mosaic switched off for the last 10% of epochs. For the same seed its farm slope was the same as with fixed iterations (0.039 mAP50 per doubling), but its slope for images per farm was 0.026 rather than 0.030, so the difference between the two, 0.013 (0.001 to 0.027), would have favoured farms, where the fixed schedule gave 0.009 (−0.003 to 0.023; seed 42 only, Table 3B of the paper gives the two-seed values). The capped schedule also scored higher in eleven of the twelve budget cells, including cells in which both schedules ran about the same number of iterations, so the two differ in more than training length. The paper reports the fixed-iteration schedule because it is the one under which budgets differ only in their data; the sign of the farms-versus-images difference should not be read as settled by either schedule.
+
+## Table S2. Earlier, epoch-capped schedule versus fixed iterations
 
 Mean unseen-farm mAP50 over held-out farms, YOLO11n, seed 42, the same farm draws and image subsets under the two schedules of Note S3.
 
@@ -41,7 +57,7 @@ Mean unseen-farm mAP50 over held-out farms, YOLO11n, seed 42, the same farm draw
 | 7 | 50 | 2013 | 0.206 | 0.181 |
 | 7 | all | 2200–2500 | 0.230 | 0.235 |
 
-## Table S2. Step-wise paired contrasts in the data-budget experiment
+## Table S3. Step-wise paired contrasts in the data-budget experiment
 
 Change in unseen-farm mAP50 for one step in the number of training farms (at fixed images per farm) or in images per farm (at fixed farms), paired by held-out farm; 90% bootstrap interval over held-out farms, and the number of farms on which the step helped.
 
@@ -65,7 +81,7 @@ Change in unseen-farm mAP50 for one step in the number of training farms (at fix
 | images per farm 15 → 50 | 7 farms | 0.056 [0.026, 0.086] | 7 of 8 |
 | images per farm 50 → all | 7 farms | 0.046 [0.011, 0.092] | 6 of 8 |
 
-## Table S3. Unseen-farm mAP50 of each farm under each detector
+## Table S4. Unseen-farm mAP50 of each farm under each detector
 
 Clean leave-one-farm-out protocol; mean over seeds.
 
@@ -80,7 +96,20 @@ Clean leave-one-farm-out protocol; mean over seeds.
 | Farm 6 | 0.093 | 0.058 | 0.097 | 0.079 | 0.100 | 0.134 | 0.094 |
 | Farm 7 | 0.235 | 0.196 | 0.234 | 0.237 | 0.220 | 0.200 | 0.220 |
 
-## Table S4. Per-class AP50 on each unseen farm
+## Table S5. Per-class AP50 on a random split and on unseen farms
+
+Per-class AP50 on a random split and on unseen farms, averaged over the five detectors that report per-class AP. Unseen-farm AP is averaged over the farms that carry the class; the range is over those farms. Retained is the mean over detectors of each detector's unseen-farm/random-split ratio, so it can differ slightly from the ratio of the column means; the last column repeats the calculation using only farms with at least 10 images of the class. The means of the random-split and unseen-farm columns are plotted in Fig. 2b of the paper.
+
+| Class | Farms carrying it | Random split | Unseen farm (range over farms) | Retained (%) | Retained, farms with ≥ 10 images (%) |
+|---|---|---|---|---|---|
+| Algal spot | 7 | 0.504 | 0.272 (0.000–0.646) | 54 | 75 (5 farms) |
+| Leaf rot | 8 | 0.488 | 0.236 (0.000–0.461) | 48 | 55 (6 farms) |
+| *Phomopsis* | 3 | 0.460 | 0.266 (0.205–0.366) | 58 | 58 (3 farms) |
+| Psyllid | 7 | 0.410 | 0.125 (0.032–0.266) | 30 | 37 (5 farms) |
+| Psyllid damage | 6 | 0.337 | 0.087 (0.018–0.286) | 25 | 29 (5 farms) |
+| Leafhopper damage | 8 | 0.592 | 0.349 (0.137–0.689) | 59 | 61 (4 farms) |
+
+## Table S6. Per-class AP50 on each unseen farm
 
 Mean of the five detectors that report per-class AP (clean protocol). A dash marks a class absent from that farm.
 
@@ -93,7 +122,7 @@ Mean of the five detectors that report per-class AP (clean protocol). A dash mar
 | Psyllid damage | 0.018 | 0.286 | 0.021 | – | 0.083 | 0.054 | – | 0.058 |
 | Leafhopper damage | 0.191 | 0.689 | 0.188 | 0.340 | 0.555 | 0.365 | 0.137 | 0.324 |
 
-## Table S5. Data-budget experiment, per held-out farm
+## Table S7. Data-budget experiment, per held-out farm
 
 YOLO11n unseen-farm mAP50; mean over the two farm draws (one for seven farms) and the seeds.
 
@@ -112,7 +141,7 @@ YOLO11n unseen-farm mAP50; mean over the two farm draws (one for seven farms) an
 | 7 | 50 | 0.210 | 0.216 | 0.106 | 0.245 | 0.216 | 0.228 | 0.022 | 0.216 |
 | 7 | all | 0.207 | 0.435 | 0.136 | 0.315 | 0.190 | 0.240 | 0.076 | 0.226 |
 
-## Table S6. Per-class unseen-farm AP50 by number of training farms
+## Table S8. Per-class unseen-farm AP50 by number of training farms
 
 Data-budget experiment, all images per farm, YOLO11n; held-out farms weighted equally.
 
@@ -125,7 +154,7 @@ Data-budget experiment, all images per farm, YOLO11n; held-out farms weighted eq
 | Psyllid damage | 0.006 | 0.040 | 0.039 | 0.058 |
 | Leafhopper damage | 0.158 | 0.232 | 0.209 | 0.388 |
 
-## Table S7. Prospective test on the Seremban farm: mAP50 of each detector by held-out-farm model set
+## Table S9. Prospective test on the Seremban farm: mAP50 of each detector by held-out-farm model set
 
 Each cell is the mean over the five seeds of the leave-one-farm-out models trained without the farm named in the first column (Section 2.5), evaluated on the 82 Seremban images (810 boxes). The last rows give the mean and standard deviation over the eight model sets, the mean within-set standard deviation over seeds, and mAP50-95 aggregated the same way. Per-model scores (200 rows, with mAP50-95 and per-class AP50) are in the code repository (prospective/prospective_per_model.csv).
 
@@ -144,9 +173,9 @@ Each cell is the mean over the five seeds of the leave-one-farm-out models train
 | Mean within-set SD over five seeds | 0.020 | 0.015 | 0.016 | 0.018 | 0.020 |
 | Mean mAP50-95 over the eight sets | 0.168 | 0.171 | 0.180 | 0.193 | 0.193 |
 
-## Table S8. Prospective test: per-class AP50 of YOLO11n on the Seremban farm
+## Table S10. Prospective test: per-class AP50 of YOLO11n on the Seremban farm
 
-Averaged over seeds within each model set and then over the eight model sets. The unseen-farm column is the YOLO11n value behind Table 2 (mean over the held-out farms that carry the class).
+Averaged over seeds within each model set and then over the eight model sets. The unseen-farm column is the YOLO11n value behind Table 1 of the paper (mean over the held-out farms that carry the class).
 
 | Class | Images on Seremban | Boxes | Seremban AP50 | Unseen-farm AP50 (eight farms) |
 |---|---|---|---|---|
@@ -157,7 +186,7 @@ Averaged over seeds within each model set and then over the eight model sets. Th
 | Psyllid damage | 18 | 178 | 0.066 | 0.055 |
 | Leafhopper damage | 13 | 13 | 0.387 | 0.371 |
 
-## Table S9. Prospective test on the Bentong farm: mAP50 of each detector by held-out-farm model set
+## Table S11. Prospective test on the Bentong farm: mAP50 of each detector by held-out-farm model set
 
 Each cell is the mean over the five seeds of the leave-one-farm-out models trained without the farm named in the first column (Section 2.5), evaluated on the 169 Bentong images (3,537 boxes). The last rows give the mean and standard deviation over the eight model sets, the mean within-set standard deviation over seeds, and mAP50-95 aggregated the same way. Per-model scores (200 rows, with mAP50-95 and per-class AP50) are in the code repository (prospective/pahang_per_model.csv).
 
@@ -176,9 +205,9 @@ Each cell is the mean over the five seeds of the leave-one-farm-out models train
 | Mean within-set SD over five seeds | 0.012 | 0.017 | 0.014 | 0.015 | 0.018 |
 | Mean mAP50-95 over the eight sets | 0.068 | 0.079 | 0.087 | 0.094 | 0.064 |
 
-## Table S10. Prospective test: per-class AP50 of YOLO11n on the Bentong farm
+## Table S12. Prospective test: per-class AP50 of YOLO11n on the Bentong farm
 
-Averaged over seeds within each model set and then over the eight model sets. The unseen-farm column is the YOLO11n value behind Table 2 (mean over the held-out farms that carry the class).
+Averaged over seeds within each model set and then over the eight model sets. The unseen-farm column is the YOLO11n value behind Table 1 of the paper (mean over the held-out farms that carry the class).
 
 | Class | Images on Bentong | Boxes | Bentong AP50 | Unseen-farm AP50 (eight farms) |
 |---|---|---|---|---|
@@ -189,7 +218,7 @@ Averaged over seeds within each model set and then over the eight model sets. Th
 | Psyllid damage | 43 | 227 | 0.032 | 0.055 |
 | Leafhopper damage | 8 | 13 | 0.190 | 0.371 |
 
-## Table S11. Difference between the two farm draws
+## Table S13. Difference between the two farm draws
 
 Absolute difference in unseen-farm mAP50 between the two farm combinations drawn for the same held-out farm and budget (k < 7).
 
@@ -210,11 +239,11 @@ Absolute difference in unseen-farm mAP50 between the two farm combinations drawn
 
 The test was run in three steps by one script (prospective/prospective_seremban.py in the code repository): *prepare*, which merged the per-class annotation exports of the Seremban farm into one six-class test set, mapping class names to the training classes and dropping boxes of any class outside the six (one such class, scale insect, occurred; its boxes were removed and the images kept); *lock*; and *score*.
 
-The lock step wrote prospective_lock.json on 15 October 2026 at 07:56 local time. It records: the SHA-256 hash, path and modification time of each of the 200 weight files (best.pt of the clean-protocol leave-one-farm-out runs of YOLO11n, YOLO11s, YOLO11m, YOLO11l and RT-DETR-L, eight held-out farms × five seeds; the newest weight file is dated 14 September 2026, four weeks before the visit); a SHA-256 fingerprint over the names and contents of the 82 images and 82 label files (1f512a53e3dab72205c8390d242bc07afc5d5000d73ff5045f2d86511c2dd1aa); the class list; the metric definition; the paper values the predictions refer to (Table 2 and the per-farm range of Section 3.2); the four predictions and the P1 threshold (0.3255, the midpoint of 0.223 and 0.428); and a note stating that photographs whose symptoms were too ambiguous to label confidently had been set aside by the author before annotation, 82 being retained, by visual judgement only, that this favours a higher mAP50 and therefore works against P1 (the number taken, 105, is from the camera roll and is not in the lock file). The photographs were taken during a field test of the handheld device, by the same person and phone as the main collection. The lock file's SHA-256 (41060961225e046373774dbece48f1e74e97c4592394718df45bf670fad66869) was recorded outside the analysis machine before scoring.
+The lock step wrote prospective_lock.json on 15 October 2026 at 07:56 local time. It records: the SHA-256 hash, path and modification time of each of the 200 weight files (best.pt of the clean-protocol leave-one-farm-out runs of YOLO11n, YOLO11s, YOLO11m, YOLO11l and RT-DETR-L, eight held-out farms × five seeds; the newest weight file is dated 14 September 2026, four weeks before the visit); a SHA-256 fingerprint over the names and contents of the 82 images and 82 label files (1f512a53e3dab72205c8390d242bc07afc5d5000d73ff5045f2d86511c2dd1aa); the class list; the metric definition; the paper values the predictions refer to (Table 1 of the paper and the per-farm range of Section 3.2); the four predictions and the P1 threshold (0.3255, the midpoint of 0.223 and 0.428); and a note stating that photographs whose symptoms were too ambiguous to label confidently had been set aside by the author before annotation, 82 being retained, by visual judgement only, that this favours a higher mAP50 and therefore works against P1 (the number taken, 105, is from the camera roll and is not in the lock file). The photographs were taken during a field test of the handheld device, by the same person and phone as the main collection. The lock file's SHA-256 (41060961225e046373774dbece48f1e74e97c4592394718df45bf670fad66869) was recorded outside the analysis machine before scoring.
 
 The score step, run at 08:02 the same morning, first recomputed the fingerprint of the test set and the hash of every weight file and would have stopped on any difference; it then evaluated each model once with Ultralytics 8.4.138 (model.val, image size 640, batch 16, default confidence and IoU thresholds; PyTorch 2.8.0, one NVIDIA RTX 3080 Ti), wrote the per-model table, aggregated seeds within model set and then model sets, and printed the verdict on each prediction against the locked threshold. No parameter of the scoring was changed after the lock, and the test set was scored once.
 
-Two caveats are inherent in the design. The predictions were set at a coarseness that eight farms can support, so a pass is weak evidence for the exact values of Table 2 and strong evidence only against the random-split figure as a forecast. And setting aside 23 of the 105 photographs before annotation, although it involved no model, selected the clearer images of the farm, so the Seremban score should be read as an upper estimate for that farm; the lock note records this.
+Two caveats are inherent in the design. The predictions were set at a coarseness that eight farms can support, so a pass is weak evidence for the exact values of Table 1 of the paper and strong evidence only against the random-split figure as a forecast. And setting aside 23 of the 105 photographs before annotation, although it involved no model, selected the clearer images of the farm, so the Seremban score should be read as an upper estimate for that farm; the lock note records this.
 
 ## Note S5. Pre-lock, protocol, deviations and erratum of the Bentong prospective test
 

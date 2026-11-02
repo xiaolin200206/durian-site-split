@@ -240,7 +240,7 @@ check(f"class coverage, one farm {k1cov:.3f}", close(k1cov, N["coverage"]["k1_me
 print("B. manuscript is the rendered template")
 cur = {f: open(os.path.join(PAPER, f), encoding="utf-8").read()
        for f in ("manuscript.md", "highlights.md", "cover_letter.md", "declaration_of_interest.md",
-                 "supplementary.md")}
+                 "title_page.md", "supplementary.md")}
 subprocess.run([sys.executable, os.path.join(PAPER, "render.py")], check=True,
                stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, os.path.join(PAPER, "render_supp.py")], check=True,
@@ -316,7 +316,7 @@ for f in ("prose_blocks.md", "highlights_template.md", "cover_letter_template.md
 meta = json.load(open(os.path.join(PAPER, "metadata.json")))
 check("metadata.json DOIs filled in", all("TODO" not in str(v) for v in meta.values()))
 sup = cur["supplementary.md"]
-N_STAB, N_SNOTE = 11, 5
+N_STAB, N_SNOTE = 13, 5
 
 
 def s_order(kind):
@@ -347,6 +347,24 @@ check("supplementary line in the manuscript names the right counts",
 check("supplementary has no unresolved placeholders", "{{" not in sup and "nan" not in sup.split("## Note S1")[0])
 for bad in ("ninth farm", "can only", "He had no role", "at Pahang", "Pahang farm", "Pahang protocol"):
     check(f"manuscript does not say '{bad}'", bad not in ms)
+decl_ms = ms.split("## Declaration of competing interest", 1)[1].split("##", 1)[0].strip()
+decl_file = cur["declaration_of_interest.md"].split("competing interests:", 1)[1].strip().split("\n\n")[0].strip()
+check("competing-interest text identical in the manuscript and the declaration file", decl_ms == decl_file)
+tp = cur["title_page.md"]
+title = re.match(r"# (.+)", ms).group(1)
+check("title page carries the manuscript title", title in tp)
+for key in ("**Declaration of competing interest.**", "**Funding.**", "**Ethics.**", "**Data and code availability.**",
+            "**Related work by the same author.**", "**Acknowledgements.**", "**Declaration of generative AI"):
+    check(f"title page has section {key}", key in tp)
+eth_ms = ms.split("## Ethics statement", 1)[1].split("##", 1)[0].strip()
+check("ethics text on the title page matches the manuscript (up to the section reference)",
+      eth_ms.replace("(Sections 1, 2.1, 2.2 and 3.7)", "(Sections 1, 2.1, 2.2 and 3.7 of the manuscript)") in tp)
+fund_ms = ms.split("## Funding", 1)[1].split("##", 1)[0].strip()
+check("funding text on the title page matches the manuscript", fund_ms in tp)
+ack_ms = ms.split("## Acknowledgements", 1)[1].split("##", 1)[0].strip()
+check("acknowledgements on the title page match the manuscript", ack_ms in tp)
+check("main text has no more than 11 display items (figures + tables)",
+      len(re.findall(r"\*\*Fig\. \d\.\*\*", ms)) + len(re.findall(r"\*\*Table \d\.\*\*", ms)) <= 11)
 
 # qualitative claims written in prose_blocks.md; each must still hold for the current numbers
 rq3 = N["rq3"]; rg_ = N["regression"]; st = N["steps"]; eb = N["equal_budget"]
@@ -406,7 +424,6 @@ want = [f"{h['random_split']:.3f} → {h['unseen_farm']:.3f} mAP50 (−{h['drop_
         f"seed-{N['seed_list'].replace(' and ', '/')} data-budget run"]
 for w_ in want:
     check(f"README states '{w_}'", w_ in rd_)
-title = re.match(r"# (.+)", ms).group(1)
 check("README quotes the manuscript title", title in rd_, title)
 
 # ------------------------------------------------------------ D. prospective --
@@ -511,7 +528,7 @@ for site in sites:
 # table 7 / 8 values in the text
 for site in sites:
     for f in FAMS:
-        check(f"Table 7 quotes {site} {f} = {indep[site]['fam'][f]['mean']:.3f}",
+        check(f"Table 5 quotes {site} {f} = {indep[site]['fam'][f]['mean']:.3f}",
               f"{indep[site]['fam'][f]['mean']:.3f} ({indep[site]['fam'][f]['min']:.3f}–{indep[site]['fam'][f]['max']:.3f})" in ms)
 check("README prospective numbers", all(x in rd_ for x in (
     f"{indep['seremban']['p']:.3f}", f"{indep['pahang']['p']:.3f}",

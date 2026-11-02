@@ -65,11 +65,18 @@ def site_tables(site, J, t2, tno_sets, tno_cls):
                      f"{S['test_set']['boxes_per_class'][c]:,}", f3(ap), f3(t2.loc[c, "yolo11n_unseen"])])
     out += [f"## Table S{tno_cls}. Prospective test: per-class AP50 of YOLO11n on the {name} farm", "",
             "Averaged over seeds within each model set and then over the eight model sets. The unseen-farm "
-            "column is the YOLO11n value behind Table 2 (mean over the held-out farms that carry the class).",
+            "column is the YOLO11n value behind Table 1 of the paper (mean over the held-out farms that carry the class).",
             "",
             md_table(["Class", f"Images on {name}", "Boxes", f"{name} AP50",
                       "Unseen-farm AP50 (eight farms)"], rows), ""]
     return out
+
+
+def moved(md, sno, title):
+    """A main-text table function's output ('**Table n.** caption\n\ntable') as a supplementary table."""
+    caption, table = md.split("\n\n", 1)
+    caption = caption.split("** ", 1)[1]
+    return [f"## Table S{sno}. {title}", "", caption, "", table, ""]
 
 
 def main():
@@ -81,9 +88,15 @@ def main():
            "**What a new orchard costs: farm-level generalisation, data budgets and prospective validation "
            "for durian disease and pest detection**",
            "",
-           "Lin Ding Shan",
+           "Lin Ding Shan, independent researcher, Kuala Lumpur, Malaysia (lim20020725@gmail.com; "
+           "ORCID 0009-0009-6031-8479)",
            "",
-           "Tables S1–S11 and Notes S1–S5, in the order the main text cites them.",
+           "Contents, in the order the main text cites them: Note S1 (farm attribution); Note S2 (training "
+           "details); Table S1 (the eight peninsular farms); Note S3 and Table S2 (training schedule); "
+           "Table S3 (step-wise contrasts); Table S4 (per-farm, per-detector results); Table S5 (per-class "
+           "transfer); Tables S6–S8 (per-class and data-budget results); Tables S9–S12 (prospective tests on "
+           "the Seremban and Bentong farms); Table S13 (farm draws); Notes S4–S5 (procedure, lock files and "
+           "deviations of the prospective tests).",
            ""]
 
     # ------------------------------------------------------------------ Note S1 attribution
@@ -137,29 +150,43 @@ def main():
             "the camera counter otherwise.",
             ""]
 
-    # ------------------------------------------------------------------ Note S3 + Table S1 schedule
+    # ------------------------------------------------------------------ Table S1 farms (from the main text)
+    out += moved(R.table1(), 1, "The eight peninsular farms")
+    out[-4] = out[-4].rstrip(".") + "; the same counts are shown in Fig. 1 of the paper."
+
+    # ------------------------------------------------------------------ Note S3 + Table S2 schedule
     V = N["v1_schedule"]
-    out += ["## Note S3. The earlier, epoch-capped schedule", "",
-            "The same farm draws and image subsets were first trained under an epoch-capped schedule "
-            "(seed 42 in both). Capped: epochs = clamp(round(2000 × b / n), 100, 300) with batch "
-            "b = min(32, n), the Ultralytics nominal batch of 64 (so gradients were accumulated over more "
-            "batches, and fewer optimiser steps taken, for small n), the training list not repeated, and "
-            "mosaic switched off for the last 10 epochs. Fixed iterations (the paper): batch 32, the list "
-            "repeated so that an epoch has at least 20 batches, about 2,000 iterations, and mosaic "
-            "switched off for the last 10% of epochs. Under the capped schedule small training sets "
-            "received fewer optimiser steps, which favoured farms over images per farm. Regression slopes "
-            f"per doubling of farms and of images per farm: capped {f3(V['farms'])} and "
-            f"{f3(V['photos'])}; fixed iterations {f3(V['v2_seed42']['farms'])} and "
-            f"{f3(V['v2_seed42']['photos'])} (seed 42; Table 5B gives the two-seed values). Difference "
-            f"between the two slopes: capped {f3(V['diff'])} [{f3(V['diff_ci'][0])}, "
-            f"{f3(V['diff_ci'][1])}]; fixed iterations {f3(V['v2_seed42']['diff'])} "
-            f"[{f3(V['v2_seed42']['diff_ci'][0])}, {f3(V['v2_seed42']['diff_ci'][1])}] (90% intervals). "
-            "Table S1 gives both schedules cell by cell.", ""]
+    sv = V["v2_seed42"]
+    same_farm_slope = abs(V["farms"] - sv["farms"]) < 5e-4
+    out += ["## Note S3. The training schedule and the farms-versus-images comparison", "",
+            "The comparison between more farms and more images per farm (Section 4.2) depends on the "
+            "training schedule. An earlier version of the data-budget experiment capped training at 300 "
+            "epochs (epochs = clamp(round(2000 × b / n), 100, 300) with batch b = min(32, n), the "
+            "Ultralytics nominal batch of 64, the training list not repeated, and mosaic switched off for the "
+            "last 10 epochs), which gave the smallest budgets far fewer iterations than the largest "
+            "(Table S2). The schedule reported in the paper fixes the number of iterations instead: batch 32, "
+            "the list repeated so that an epoch has at least 20 batches, about 2,000 iterations, and mosaic "
+            "switched off for the last 10% of epochs. For the same seed "
+            + (f"its farm slope was the same as with fixed iterations ({f3(V['farms'])} mAP50 per doubling)"
+               if same_farm_slope else
+               f"its farm slope was {f3(V['farms'])} mAP50 per doubling against {f3(sv['farms'])} with fixed "
+               "iterations")
+            + f", but its slope for images per farm was {f3(V['photos'])} rather than {f3(sv['photos'])}, so "
+            f"the difference between the two, {f3(V['diff'])} ({f3(V['diff_ci'][0])} to "
+            f"{f3(V['diff_ci'][1])}), would have favoured farms, where the fixed schedule gave "
+            f"{f3(sv['diff'])} ({f3(sv['diff_ci'][0])} to {f3(sv['diff_ci'][1])}; seed 42 only, Table 3B of "
+            f"the paper gives the two-seed values). The capped schedule also scored higher in "
+            f"{R.WORDS.get(V['cells_higher'], V['cells_higher'])} of the "
+            f"{R.WORDS.get(V['cells'], V['cells'])} budget cells, including cells in which both schedules "
+            "ran about the same number of iterations, so the two differ in more than training length. The "
+            "paper reports the fixed-iteration schedule because it is the one under which budgets differ "
+            "only in their data; the sign of the farms-versus-images difference should not be read as "
+            "settled by either schedule.", ""]
     t7 = pd.read_csv(os.path.join(RES, "tableS_schedule_comparison.csv"), dtype={"m": str})
     rows = [[int(r.k), r.m,
              (r.v1_iterations.split("–")[0] if len(set(r.v1_iterations.split("–"))) == 1 else r.v1_iterations),
              f3(r.v1_capped), f3(r.v2_fixed_iterations)] for r in t7.itertuples()]
-    out += ["## Table S1. Earlier, epoch-capped schedule versus fixed iterations", "",
+    out += ["## Table S2. Earlier, epoch-capped schedule versus fixed iterations", "",
             "Mean unseen-farm mAP50 over held-out farms, YOLO11n, seed 42, the same farm draws and image "
             "subsets under the two schedules of Note S3.", "",
             md_table(["Farms", "Images per farm", "Iterations (capped)", "mAP50 (capped)",
@@ -171,7 +198,7 @@ def main():
              r["at"].replace("per farm", "images per farm").replace("1 farms", "1 farm"),
              f"{f3(r['diff'])} [{f3(r.ci_lo)}, {f3(r.ci_hi)}]", f"{r.wins} of {r.farms}"]
             for _, r in st.iterrows()]
-    out += ["## Table S2. Step-wise paired contrasts in the data-budget experiment", "",
+    out += ["## Table S3. Step-wise paired contrasts in the data-budget experiment", "",
             "Change in unseen-farm mAP50 for one step in the number of training farms (at fixed images "
             "per farm) or in images per farm (at fixed farms), paired by held-out farm; 90% bootstrap "
             "interval over held-out farms, and the number of farms on which the step helped.", "",
@@ -182,12 +209,16 @@ def main():
     cols = [c for c in R.DET if c in w.columns]
     rows = [[f"Farm {int(f)}"] + [f3(w.loc[f, c]) for c in cols] + [f3(w.loc[f].mean())]
             for f in w.index]
-    out += ["## Table S3. Unseen-farm mAP50 of each farm under each detector", "",
+    out += ["## Table S4. Unseen-farm mAP50 of each farm under each detector", "",
             "Clean leave-one-farm-out protocol; mean over seeds.", "",
             md_table(["Held-out farm"] + [R.DET[c].replace(" (deployed)", "") for c in cols] + ["Mean"],
                      rows), ""]
 
-    # ------------------------------------------------------------------ Table S4 per class by farm
+    # ------------------------------------------------------------------ Table S5 per-class transfer (from the main text)
+    out += moved(R.table3(N), 5, "Per-class AP50 on a random split and on unseen farms")
+    out[-4] = out[-4] + " The means of the random-split and unseen-farm columns are plotted in Fig. 2b of the paper."
+
+    # ------------------------------------------------------------------ Table S6 per class by farm
     pcf = pd.read_csv(os.path.join(RES, "per_class_by_farm.csv"))
     piv = pcf.groupby(["class", "heldout_farm"]).new_farm_AP50.mean().unstack()
     farms = sorted(piv.columns)
@@ -196,7 +227,7 @@ def main():
         if c in piv.index:
             rows.append([R.LABEL[c]] + [f3(piv.loc[c, f]) if pd.notna(piv.loc[c, f]) else "–"
                                         for f in farms])
-    out += ["## Table S4. Per-class AP50 on each unseen farm", "",
+    out += ["## Table S6. Per-class AP50 on each unseen farm", "",
             "Mean of the five detectors that report per-class AP (clean protocol). A dash marks a "
             "class absent from that farm.", "",
             md_table(["Class"] + [f"Farm {f}" for f in farms], rows), ""]
@@ -208,21 +239,21 @@ def main():
     order = sorted(g.index, key=lambda t: (t[0], {"15": 0, "50": 1, "all": 2}[t[1]]))
     fs = sorted(g.columns, key=int)
     rows = [[k, m] + [f3(g.loc[(k, m), f]) for f in fs] for k, m in order]
-    out += ["## Table S5. Data-budget experiment, per held-out farm", "",
+    out += ["## Table S7. Data-budget experiment, per held-out farm", "",
             "YOLO11n unseen-farm mAP50; mean over the two farm draws (one for seven farms) and the seeds.",
             "", md_table(["Farms", "Images per farm"] + [f"Farm {f}" for f in fs], rows), ""]
 
     # ------------------------------------------------------------------ Table S6 class by k
     ck = pd.read_csv(os.path.join(RES, "tableS_class_by_k.csv"), index_col=0)
     rows = [[R.LABEL[c]] + [f3(ck.loc[k, c]) for k in ck.index] for c in R.NAMES]
-    out += ["## Table S6. Per-class unseen-farm AP50 by number of training farms", "",
+    out += ["## Table S8. Per-class unseen-farm AP50 by number of training farms", "",
             "Data-budget experiment, all images per farm, YOLO11n; held-out farms weighted "
             "equally.", "",
             md_table(["Class"] + [f"{k} farm" + ("s" if k > 1 else "") for k in ck.index], rows), ""]
 
     # ------------------------------------------------------------------ Tables S7–S10 prospective
-    out += site_tables("seremban", J, t2, 7, 8)
-    out += site_tables("pahang", J, t2, 9, 10)
+    out += site_tables("seremban", J, t2, 9, 10)
+    out += site_tables("pahang", J, t2, 11, 12)
 
     # ------------------------------------------------------------------ Table S11 draws
     d = h[h.k < 7].groupby(["k", "m", "heldout", "draw"]).mAP50.mean().unstack()
@@ -231,7 +262,7 @@ def main():
             sorted(spread.iterrows(), key=lambda t: (t[0][0], {"15": 0, "50": 1, "all": 2}[t[0][1]]))]
     allsp = (d.max(axis=1) - d.min(axis=1))
     rows.append(["All budgets", "", f3(allsp.median()), f3(allsp.max())])
-    out += ["## Table S11. Difference between the two farm draws", "",
+    out += ["## Table S13. Difference between the two farm draws", "",
             "Absolute difference in unseen-farm mAP50 between the two farm combinations drawn for "
             "the same held-out farm and budget (k < 7).", "",
             md_table(["Farms", "Images per farm", "Median over held-out farms", "Maximum"], rows), ""]
@@ -253,7 +284,7 @@ def main():
             "file is dated 14 September 2026, four weeks before the visit); a SHA-256 fingerprint over the "
             f"names and contents of the {ts['images']} images and {ts['images']} label files "
             f"({ts['fingerprint_sha256']}); the class list; the metric definition; the paper values the "
-            "predictions refer to (Table 2 and the per-farm range of Section 3.2); the four predictions and "
+            "predictions refer to (Table 1 of the paper and the per-farm range of Section 3.2); the four predictions and "
             f"the P1 threshold ({S['derived']['p1_threshold']}, the midpoint of "
             f"{S['derived']['primary_lofo']:.3f} and {S['derived']['primary_random']:.3f}); and a note "
             "stating that photographs whose symptoms were too ambiguous to label confidently had been set "
@@ -273,7 +304,7 @@ def main():
             "changed after the lock, and the test set was scored once.",
             "",
             "Two caveats are inherent in the design. The predictions were set at a coarseness that eight "
-            "farms can support, so a pass is weak evidence for the exact values of Table 2 and strong "
+            "farms can support, so a pass is weak evidence for the exact values of Table 1 of the paper and strong "
             f"evidence only against the random-split figure as a forecast. And setting aside "
             f"{sf['set_aside_before_annotation']} of the {sf['photos_taken']} photographs before annotation, "
             "although it involved no model, selected the clearer images of the farm, so the Seremban score "

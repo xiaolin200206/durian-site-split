@@ -82,7 +82,8 @@ def panel(ax, letter, title):
 
 def save(fig, out, name):
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(out, f"{name}.{ext}"), facecolor=SURF, dpi=300)
+        meta = {"CreationDate": None} if ext == "pdf" else {}   # byte-identical output across runs
+        fig.savefig(os.path.join(out, f"{name}.{ext}"), facecolor=SURF, dpi=300, metadata=meta)
 
 
 # ------------------------------------------------------------------ inputs --

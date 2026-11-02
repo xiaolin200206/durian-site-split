@@ -231,7 +231,7 @@ def table7(N):
     return ("**Table 7.** Prospective tests: mAP50 of each detector on the farms photographed after the "
             f"analysis ({desc}). Each site's figure averages the five seeds within each of the eight "
             "held-out-farm model sets and then the eight sets; the range in brackets is over the eight "
-            "sets. The random-split and unseen-farm columns repeat Table 2.\n\n" + "\n".join([head, sep] + rows))
+            "sets. The random-split and unseen-farm columns repeat Table 1.\n\n" + "\n".join([head, sep] + rows))
 
 
 def table8(N):
@@ -261,7 +261,7 @@ def table8(N):
             cells.append(f"{obs}; {'held' if v['held'] else 'not held'}")
         rows.append(f"| {names[k]} | {thr[k]} | " + " | ".join(cells) + " |")
     return ("**Table 8.** The four predictions, as locked before scoring, and the observed value on each "
-            "prospective farm. The thresholds were written against Table 2 and Section 3.2 and are the "
+            "prospective farm. The thresholds were written against Table 1 and Section 3.2 and are the "
             "same at every site.\n\n" + "\n".join([head, sep] + rows))
 
 
@@ -308,7 +308,12 @@ def render():
               "**Table 6.** [MISSING calibration results]"}
     if "prospective" in N:
         tables["table7"], tables["table8"] = table7(N), table8(N)
-    s = re.sub(r"\[\[TABLE:(\w+)\]\]", lambda m: tables[m.group(1)], s)
+    # Tables are numbered by their order of appearance in the template, whatever the
+    # internal name of the marker (table1 and table3 now live in the supplementary).
+    order = re.findall(r"\[\[TABLE:(\w+)\]\]", s)
+    numbered = {name: re.sub(r"^\*\*Table \d+\.\*\*", f"**Table {i + 1}.**", tables[name])
+                for i, name in enumerate(order)}
+    s = re.sub(r"\[\[TABLE:(\w+)\]\]", lambda m: numbered[m.group(1)], s)
     if missing:
         sys.exit(f"unresolved placeholders: {missing}")
     out = os.path.join(PAPER, "manuscript.md")
@@ -326,7 +331,7 @@ def to_docx(md, name):
     postprocess(os.path.join(PAPER, name))
 
 
-def postprocess(path):
+def postprocess(path, line_numbers=True):
     """Times New Roman 12 pt, 1.5 line spacing, continuous line numbers, page numbers."""
     import docx
     from docx.enum.text import WD_LINE_SPACING
@@ -348,16 +353,18 @@ def postprocess(path):
     for name in ("Normal", "Body Text", "First Paragraph", "Compact"):
         if name in [s.name for s in d.styles]:
             st = d.styles[name]
-            st.font.size = docx.shared.Pt(12 if name != "Compact" else 10)
-            st.paragraph_format.line_spacing = 1.5 if name != "Compact" else 1.0
+            compact = name == "Compact" and line_numbers      # table cells in the manuscript
+            st.font.size = docx.shared.Pt(10 if compact else 12)
+            st.paragraph_format.line_spacing = 1.0 if compact else 1.5
     for st in d.styles:                      # black, bold headings instead of pandoc's blue
         if st.type == 1 and (st.name.startswith("Heading") or st.name == "Title"):
             st.font.color.rgb = docx.shared.RGBColor(0, 0, 0)
             st.font.bold = True
     for sec in d.sections:
-        ln = OxmlElement("w:lnNumType")
-        ln.set(qn("w:countBy"), "1"); ln.set(qn("w:restart"), "continuous")
-        sec._sectPr.append(ln)
+        if line_numbers:
+            ln = OxmlElement("w:lnNumType")
+            ln.set(qn("w:countBy"), "1"); ln.set(qn("w:restart"), "continuous")
+            sec._sectPr.append(ln)
         p = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph()
         p.alignment = 1
         run = p.add_run()
@@ -391,6 +398,7 @@ def render_simple(template, outname, docx_name=None):
     open(p, "w", encoding="utf-8").write(s)
     if docx_name:
         subprocess.run(["pandoc", p, "-o", os.path.join(PAPER, docx_name)], check=True)
+        postprocess(os.path.join(PAPER, docx_name), line_numbers=False)
     return p
 
 
@@ -399,6 +407,7 @@ if __name__ == "__main__":
     to_docx(md, "manuscript.docx")
     render_simple("highlights_template.md", "highlights.md", "highlights.docx")
     render_simple("cover_letter_template.md", "cover_letter.md", "cover_letter.docx")
+    render_simple("title_page_template.md", "title_page.md", "title_page.docx")
     subprocess.run(["pandoc", os.path.join(PAPER, "declaration_of_interest.md"), "-o",
                     os.path.join(PAPER, "declaration_of_interest.docx")], check=True)
     print("wrote manuscript, highlights, cover letter, declaration")

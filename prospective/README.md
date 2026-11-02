@@ -44,11 +44,11 @@ which also checks that its verdicts agree with each site's result file.
 
 ## Seremban (Negeri Sembilan)
 
-A ninth peninsular durian farm, near Seremban (Negeri Sembilan), photographed on
+A further peninsular durian farm, near Seremban (Negeri Sembilan), photographed on
 11 October 2026 — after every analysis in the manuscript was complete and written
 up — and scored with the 200 frozen leave-one-farm-out models against four
 predictions locked before scoring. All four held (manuscript Sections 2.9 and
-3.8, Table 7; Supplementary Tables S8–S9 and Note S4).
+3.8, Tables 5–6; Supplementary Tables S9–S10 and Note S4).
 
 ### Data
 
@@ -109,7 +109,7 @@ Reproduce the per-site summary, Figure 2 and the supplementary tables from the r
 ```bash
 python scripts/applied/prospective_sites_summary.py   # -> results_applied/prospective_sites_summary.json
 python scripts/applied/paper_analysis.py              # -> results_applied/fig2_new_farm_cost.{png,pdf} (both farms overlaid)
-python paper/render_supp.py                           # -> paper/supplementary.md/.docx (Tables S7–S10, Notes S4–S5)
+python paper/render_supp.py                           # -> paper/supplementary.md/.docx (Tables S9–S12, Notes S4–S5)
 ```
 
 ---

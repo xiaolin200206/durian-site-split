@@ -7,12 +7,12 @@ Seremban 的流程原样保留（`prospective_seremban.py` 不动）。新站点
 四个站的预锁定**都已完成**，每站的文件夹里只剩 2–4 步的脚本。
 `prepare` 会按预锁定的树规则自动只收单数号树，文件名里没有树号的会被拒收。
 
-| 站 | 预锁定文件 | 预锁定时间 (MYT) | 文件名前缀 | 预标模型 |
-|---|---|---|---|---|
-| Pahang | `pahang_prelock.json` | 2026-10-26 13:57 | `p1t1_…` | v0（哈希在预锁定里） |
-| Penang | `penang_prelock.json` | 2026-10-27 14:01 | `pg1t1_…` | 计划 v1，哈希在 `3_lock.sh` 记 |
-| Malacca | `malacca_prelock.json` | 2026-10-27 14:01 | `ml1t1_…` | 计划 v2，哈希在 `3_lock.sh` 记 |
-| Johor | `johor_prelock.json` | 2026-10-27 14:01 | `jh1t1_…` | 计划 v2 或 v3，哈希在 `3_lock.sh` 记 |
+| 站 | 预锁定文件 | 预锁定时间 (MYT) | 文件名前缀 | 预标模型 | 状态 |
+|---|---|---|---|---|---|
+| Pahang | `pahang_prelock.json` | 2026-10-26 13:57 | `p1t1_…` | v0（哈希在预锁定里） | ✅ 2026-10-30 Bentong 采集，11-02 锁定并打分：P1 P2 P4 成立，P3 不成立（0.052 > 0.05） |
+| Penang | `penang_prelock.json` | 2026-10-27 14:01 | `pg1t1_…` | 计划 v1，哈希在 `3_lock.sh` 记 | 待访问 |
+| Malacca | `malacca_prelock.json` | 2026-10-27 14:01 | `ml1t1_…` | 计划 v2，哈希在 `3_lock.sh` 记 | 待访问 |
+| Johor | `johor_prelock.json` | 2026-10-27 14:01 | `jh1t1_…` | 计划 v2 或 v3，哈希在 `3_lock.sh` 记 | 待访问 |
 
 四个站的预测 P1–P4、200 个模型哈希、六个类别完全相同（只有站名不同），都沿用 Seremban 的锁定文件。
 Penang / Malacca / Johor 的预锁定多了一条**新农场规则**：如果到了发现是语料里已有的农场，这一站从前瞻测试里排除
@@ -60,6 +60,25 @@ Penang / Malacca / Johor 的预锁定多了一条**新农场规则**：如果到
 - [ ] 结果在 `prospective/pahang_result.txt`、`pahang_per_model.csv`。
 - [ ] 这一站的图全部进 v1 的训练集；v1 训好、在服务器上 `use` 之后再去 Penang。
       Penang 回来后在 `penang/3_lock.sh` 里填 v1 的文件名（后面两站同理）。
+
+## Pahang 实际执行记录（2026-11-02 补记）
+
+结果、偏差和锁定说明的勘误都在 `README.md`（Bentong 一节）和 `pahang_lock_erratum.md`，这里只记操作上的事。
+
+- 15 棵树，单号 8 棵进测试集；树的起止时间记在手机备忘录里，按"记下的换树时间附近的停顿"切分（另一个仓库的 `audit_pahang.py`）。
+- QC 在 PWA 产品的 11 类上做，之后再把 `leaf_spot_blight` 拆成 Phomopsis / Leaf_rot；`web_blight` 判定为另一种病，5 个框删掉。
+- 1 张单号树照片没进 QC 项目，模糊，锁定前剔除。
+- **锁定时跑错了脚本**：填好的 `3_lock.sh` 被 JupyterLab 传进了 `pahang_640/`，实际运行的是 `pahang/` 里没填的模板，锁定说明里全是占位符，还写了"40 张从零标注"（并没有做）。指纹、模型、预测都没受影响，打分有效；见勘误。
+
+### 后面三站照这个做
+
+- [ ] 现场：每棵树第一张拍分隔照；先记上一棵的结束时间，再开始下一棵，时间不要重叠。
+- [ ] QC 时就把 `leaf_spot_blight` 拆成 Phomopsis / Leaf_rot，`web_blight` 直接删；导出前确认这一站的照片全部在 QC 项目里。
+- [ ] 40 张从零标注：做就出发前安排外包；不做就在 `3_lock.sh` 里 `N_SCRATCH=0`，并在 `DEVIATIONS` 写明。
+- [ ] 上传脚本后先 `head -20 prospective/<站>/3_lock.sh` 看一眼是不是填好的那份再运行。
+- [ ] `penang/`、`malacca/`、`johor/` 的 `3_lock.sh` 已经加了检查：照片数、访问日期、县/区、预标模型文件、`N_SCRATCH` 任何一项没填就停；锁定前会把整段说明打印出来，要输入 yes 才锁。
+- [ ] `4_score.sh` 最后的 `shutdown` 视情况删掉（打完分还要备份就删）。
+- [ ] 打完分：`python scripts/applied/prospective_sites_summary.py`，结果会自动出现在汇总里。
 
 ## Penang / Malacca / Johor
 

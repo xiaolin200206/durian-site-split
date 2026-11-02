@@ -50,6 +50,9 @@ every push.
 
 The numbers above are the seed-1/42 data-budget run; `paper/manuscript.md` is
 always the current rendering.
+The manuscript as submitted on 15 October 2026, which adds the Seremban prospective test
+(Sections 2.9 and 3.8), is `paper/manuscript_submission_2026-10-15.docx`; its prospective-test
+numbers are recomputed by `scripts/applied/prospective_sites_summary.py`, not by the template pipeline.
 
 ## Layout
 
@@ -109,13 +112,22 @@ information, figures and README are in `archive/withdrawn_methods_paper/`, toget
 ## Licence
 
 Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit).
-## Prospective test (added 15 October 2026)
 
-A ninth farm (Seremban, 82 images) was photographed after all analyses were
-complete and scored with the 200 frozen leave-one-farm-out models against four
-predictions locked before scoring — thresholds, weight hashes and test-set
-fingerprint in `prospective/prospective_lock.json`. All four held: YOLO11n
-0.298 mAP50 (unseen-farm mean 0.223, random split 0.428, held-out-farm range
-0.094–0.356); five detectors within 0.041; psyllid damage the lowest class.
-Data, lock file, scores and script are in `prospective/`; see
-`prospective/README.md`.
+## Prospective tests
+
+Farms photographed after all analyses were complete are scored with the 200 frozen leave-one-farm-out
+models against four predictions fixed in advance (P1 YOLO11n below 0.3255 mAP50, nearer its unseen-farm
+than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P3 five detectors within
+0.05; P4 a psyllid class among YOLO11n's two lowest). From Pahang on, each site is prelocked before the visit.
+
+| Site | Visited | YOLO11n mAP50 | Detector spread | Predictions held |
+|---|---|---|---|---|
+| Seremban (Negeri Sembilan) | 11 Oct 2026 | 0.298 | 0.041 | P1–P4 (4 of 4) |
+| Bentong (Pahang) | 30 Oct 2026 | 0.130 | 0.052 | P1, P2, P4 (3 of 4; P3 missed by 0.002) |
+| Penang, Malacca, Johor | prelocked 27 Oct 2026 | — | — | pending |
+
+Neither farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
+held-out-farm range and Bentong in the lower part. Lock files, test sets, per-model scores and scripts are
+in `prospective/`; see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
+the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
+figures and verdicts.

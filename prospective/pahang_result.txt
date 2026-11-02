@@ -1,0 +1,22 @@
+pahang 前瞻测试结果  2026-11-02 08:59
+预锁定于 2026-10-26T13:57:41+08:00（SHA-256 94f127b10f2374c2435dca96754b109db0bd7613389d4c6701fbe276a366cd4f）
+锁定于 2026-11-02T08:50:00；锁定文件 SHA-256 0386602fcf92104f2e6346cb122e41093e254a460d294a9750db0bfed373818a
+测试集 169 张；模型 200 个（best.pt）
+
+rtdetr-l  pahang mAP50 = 0.1266   (论文 LOFO 0.221, random 0.499)   fold 范围 0.109–0.150
+yolo11l   pahang mAP50 = 0.1785   (论文 LOFO 0.236, random 0.472)   fold 范围 0.148–0.208
+yolo11m   pahang mAP50 = 0.1639   (论文 LOFO 0.233, random 0.465)   fold 范围 0.139–0.184
+yolo11n   pahang mAP50 = 0.1298   (论文 LOFO 0.223, random 0.428)   fold 范围 0.095–0.143
+      Psyllid              AP50 0.0258
+      Psyllid_damage       AP50 0.0318
+      Phomopsis            AP50 0.0353
+      Leaf_rot             AP50 0.1666
+      leaf_hopper_damage   AP50 0.1901
+      Algal                AP50 0.3295
+yolo11s   pahang mAP50 = 0.1494   (论文 LOFO 0.214, random 0.462)   fold 范围 0.125–0.162
+
+预测判定（按预锁定时写下的标准）：
+  P1 yolo11n < 0.3255：成立（0.1298）
+  P2 在 0.094–0.356 之内：成立（0.1298）
+  P3 检测器之间差距 ≤ 0.05：不成立（0.0519）
+  P4 木虱类在最低两类之中：成立（最低两类 ['Psyllid', 'Psyllid_damage']）

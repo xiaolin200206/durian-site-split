@@ -12,10 +12,34 @@ N_ANNOTATED=0       # 标注后进入测试集的张数
 N_ADDED=0           # QC 时加的框
 N_REMOVED=0         # QC 时删的框
 N_RELABELLED=0      # QC 时改类的框
-N_SCRATCH=40        # 关掉预测框从零标的张数
+N_SCRATCH=          # 关掉预测框从零标的张数：没做就填 0，做了填实际张数（必须填）
 VISIT_DATE=YYYY-MM-DD
 DISTRICT=""         # 农场所在的县/区
+DEVIATIONS=""       # 和预锁定不一样的地方，用英文写；没有就留空（例如 "No separator shots were taken."）
 SITE=johor
 cd /root/autodl-tmp/durian
-python prospective/prospective_site.py lock --site $SITE --pwa-weights "$PWA_FILE" --pwa-version "$PWA_VERSION" --note "Visited ${VISIT_DATE} (${DISTRICT}). Photographs taken: ${N_PHOTOS}; annotated and retained: ${N_ANNOTATED}. Pre-labels from the PWA detector ${PWA_VERSION} were corrected by the author: ${N_ADDED} boxes added, ${N_REMOVED} removed, ${N_RELABELLED} relabelled. ${N_SCRATCH} images were additionally annotated from scratch with model output hidden (agreement reported separately)."
+
+# ---- 占位符没改就停（Pahang 那次跑了没填的模板，见 prospective/pahang_lock_erratum.md）----
+bad=""
+[ "$N_PHOTOS" -gt 0 ] 2>/dev/null || bad="$bad N_PHOTOS"
+[ "$N_ANNOTATED" -gt 0 ] 2>/dev/null || bad="$bad N_ANNOTATED"
+[[ "$N_SCRATCH" =~ ^[0-9]+$ ]] || bad="$bad N_SCRATCH"
+[[ "$VISIT_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || bad="$bad VISIT_DATE"
+[ -n "$DISTRICT" ] || bad="$bad DISTRICT"
+{ [[ "$PWA_FILE" != *XXXXXXXX* ]] && [ -f "$PWA_FILE" ]; } || bad="$bad PWA_FILE"
+[ -z "$bad" ] || { echo "⚠ 这些还没填或不对：$bad。停止，没有锁定。"; exit 1; }
+[ -d prospective/${SITE}_640/images/test ] || { echo "⚠ 没有 prospective/${SITE}_640，先跑 2_prepare.sh。停止。"; exit 1; }
+N_TEST=$(ls prospective/${SITE}_640/images/test | wc -l)
+[ "$N_TEST" -eq "$N_ANNOTATED" ] || { echo "⚠ 测试集有 $N_TEST 张，N_ANNOTATED 填的是 $N_ANNOTATED。停止。"; exit 1; }
+if [ "$N_SCRATCH" -gt 0 ]; then
+  SCRATCH_TXT="${N_SCRATCH} images were additionally annotated from scratch with model output hidden (agreement reported separately)."
+else
+  SCRATCH_TXT="No from-scratch subset was annotated; every label is an author correction of a pre-label."
+fi
+NOTE="Visited ${VISIT_DATE} (${DISTRICT}). Photographs taken: ${N_PHOTOS}; annotated and retained: ${N_ANNOTATED}. Pre-labels from the PWA detector ${PWA_VERSION} were corrected by the author: ${N_ADDED} boxes added, ${N_REMOVED} removed, ${N_RELABELLED} relabelled. ${SCRATCH_TXT}"
+[ -z "$DEVIATIONS" ] || NOTE="${NOTE} Deviations from the prelock: ${DEVIATIONS}"
+echo "将写入 lock note："; echo "$NOTE"; echo
+read -r -p "确认无误？输入 yes 锁定：" ans
+[ "$ans" = "yes" ] || { echo "已取消，没有锁定。"; exit 1; }
+python prospective/prospective_site.py lock --site $SITE --pwa-weights "$PWA_FILE" --pwa-version "$PWA_VERSION" --note "$NOTE"
 echo "把上面的锁定文件 SHA-256 发邮件给自己（或 commit），再运行 4_score.sh"

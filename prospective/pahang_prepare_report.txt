@@ -1,0 +1,12 @@
+pahang 前瞻测试集  2026-11-02 08:39
+来源：/root/autodl-tmp/durian/pwa_export/pahang（已 stretch 到 640×640）
+读入 169 条 → 合并后 169 张不同的照片
+去掉的非论文类别框：{'weevil_damage': 30, 'scale_insect': 61}
+没有任何论文类别框的图（保留为负样本）：16
+按文件名前缀分的树：{'p1t1': 31, 'p1t11': 9, 'p1t13': 16, 'p1t15': 10, 'p1t3': 35, 'p1t5': 26, 'p1t7': 18, 'p1t9': 24}
+  Algal                97 张图
+  Leaf_rot             139 张图
+  Phomopsis            102 张图
+  Psyllid              12 张图
+  Psyllid_damage       43 张图
+  leaf_hopper_damage   8 张图

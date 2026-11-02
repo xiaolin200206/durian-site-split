@@ -31,3 +31,11 @@ __pycache__/
 !prospective/seremban_640/images/**
 !prospective/seremban_640/labels/
 !prospective/seremban_640/labels/**
+
+# Pahang prospective test: test set and the set-aside photograph are part of the repository
+!prospective/pahang_640/images/
+!prospective/pahang_640/images/**
+!prospective/pahang_640/labels/
+!prospective/pahang_640/labels/**
+!prospective/pahang_setaside/
+!prospective/pahang_setaside/**

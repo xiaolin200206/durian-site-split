@@ -1,0 +1,417 @@
+{
+ "seremban": {
+  "site": "seremban",
+  "visited": "2026-10-11",
+  "place": "near Seremban, Negeri Sembilan",
+  "lock_file": "prospective/prospective_lock.json",
+  "lock_sha256": "41060961225e046373774dbece48f1e74e97c4592394718df45bf670fad66869",
+  "locked": "2026-10-15T07:56:05",
+  "prelock_sha256": null,
+  "prelock_created": null,
+  "test_set": {
+   "images": 82,
+   "images_without_boxes": 3,
+   "boxes": 810,
+   "trees": {
+    "o1t1": 6,
+    "o1t2": 9,
+    "o1t3": 12,
+    "o1t4": 14,
+    "o1t5": 12,
+    "o1t6": 10,
+    "o1t7": 19
+   },
+   "images_per_class": {
+    "Algal": 36,
+    "Leaf_rot": 20,
+    "Phomopsis": 24,
+    "Psyllid": 5,
+    "Psyllid_damage": 18,
+    "leaf_hopper_damage": 13
+   },
+   "boxes_per_class": {
+    "Algal": 410,
+    "Leaf_rot": 44,
+    "Phomopsis": 130,
+    "Psyllid": 35,
+    "Psyllid_damage": 178,
+    "leaf_hopper_damage": 13
+   },
+   "fingerprint_sha256": "1f512a53e3dab72205c8390d242bc07afc5d5000d73ff5045f2d86511c2dd1aa"
+  },
+  "detectors": {
+   "yolo11n": {
+    "mean": 0.2978139112627662,
+    "fold_min": 0.2501375291874672,
+    "fold_max": 0.3412133312459175,
+    "fold_sd": 0.027260258237093937,
+    "seed_sd_within_fold": 0.020165526831119805,
+    "mAP50_95": 0.16817297142327955,
+    "n_models": 40,
+    "folds": {
+     "0": 0.2501,
+     "1": 0.3412,
+     "2": 0.295,
+     "3": 0.3098,
+     "4": 0.2763,
+     "5": 0.2767,
+     "6": 0.3134,
+     "7": 0.32
+    },
+    "per_class": {
+     "Algal": 0.5676149176295184,
+     "Leaf_rot": 0.33964611634586045,
+     "Phomopsis": 0.1819443942488057,
+     "Psyllid": 0.24461849332394126,
+     "Psyllid_damage": 0.06613947248360415,
+     "leaf_hopper_damage": 0.386920073544867
+    }
+   },
+   "yolo11s": {
+    "mean": 0.3001700285969602,
+    "fold_min": 0.25497589983126234,
+    "fold_max": 0.3419006943422031,
+    "fold_sd": 0.027415903690942517,
+    "seed_sd_within_fold": 0.015045805764244498,
+    "mAP50_95": 0.17107253389855442,
+    "n_models": 40,
+    "folds": {
+     "0": 0.255,
+     "1": 0.3391,
+     "2": 0.2974,
+     "3": 0.3012,
+     "4": 0.2932,
+     "5": 0.2746,
+     "6": 0.2991,
+     "7": 0.3419
+    },
+    "per_class": {
+     "Algal": 0.572118752654622,
+     "Leaf_rot": 0.3207791395463842,
+     "Phomopsis": 0.20316828630040432,
+     "Psyllid": 0.25481606134651724,
+     "Psyllid_damage": 0.06616924666707906,
+     "leaf_hopper_damage": 0.38396868506675413
+    }
+   },
+   "yolo11m": {
+    "mean": 0.31195817318996216,
+    "fold_min": 0.2616911683545506,
+    "fold_max": 0.35495449463812945,
+    "fold_sd": 0.02856000693758596,
+    "seed_sd_within_fold": 0.016174469635936724,
+    "mAP50_95": 0.17958475111040342,
+    "n_models": 40,
+    "folds": {
+     "0": 0.2617,
+     "1": 0.355,
+     "2": 0.3288,
+     "3": 0.3216,
+     "4": 0.3084,
+     "5": 0.2815,
+     "6": 0.3003,
+     "7": 0.3384
+    },
+    "per_class": {
+     "Algal": 0.5677507889210305,
+     "Leaf_rot": 0.3625895665797081,
+     "Phomopsis": 0.23909481519470954,
+     "Psyllid": 0.227016877871434,
+     "Psyllid_damage": 0.07598517842239996,
+     "leaf_hopper_damage": 0.3993118121504909
+    }
+   },
+   "yolo11l": {
+    "mean": 0.3386432572216387,
+    "fold_min": 0.2924529722697728,
+    "fold_max": 0.3806058949043664,
+    "fold_sd": 0.026695755785047782,
+    "seed_sd_within_fold": 0.01787617001311529,
+    "mAP50_95": 0.19311847768554322,
+    "n_models": 40,
+    "folds": {
+     "0": 0.2925,
+     "1": 0.3806,
+     "2": 0.3521,
+     "3": 0.337,
+     "4": 0.3321,
+     "5": 0.3066,
+     "6": 0.3602,
+     "7": 0.348
+    },
+    "per_class": {
+     "Algal": 0.5856695025674258,
+     "Leaf_rot": 0.3910830870847285,
+     "Phomopsis": 0.35280698350473155,
+     "Psyllid": 0.2413855817123502,
+     "Psyllid_damage": 0.08604626019977261,
+     "leaf_hopper_damage": 0.3748681282608234
+    }
+   },
+   "rtdetr-l": {
+    "mean": 0.32896641254625547,
+    "fold_min": 0.30144731818045556,
+    "fold_max": 0.35674664783801,
+    "fold_sd": 0.017707759119234195,
+    "seed_sd_within_fold": 0.01974940829276854,
+    "mAP50_95": 0.19262528538898682,
+    "n_models": 40,
+    "folds": {
+     "0": 0.3229,
+     "1": 0.3567,
+     "2": 0.3211,
+     "3": 0.3161,
+     "4": 0.3502,
+     "5": 0.3014,
+     "6": 0.3204,
+     "7": 0.3428
+    },
+    "per_class": {
+     "Algal": 0.542602519584813,
+     "Leaf_rot": 0.34514010138375356,
+     "Phomopsis": 0.3575497036386932,
+     "Psyllid": 0.23053792562020653,
+     "Psyllid_damage": 0.06907436076664925,
+     "leaf_hopper_damage": 0.42889386428341725
+    }
+   }
+  },
+  "five_detector_mean": 0.31551035656351656,
+  "predictions": {
+   "P1": {
+    "threshold": "< 0.3255",
+    "observed": 0.2978,
+    "held": true
+   },
+   "P2": {
+    "threshold": "0.094-0.356",
+    "observed": 0.2978,
+    "held": true
+   },
+   "P3": {
+    "threshold": "<= 0.05",
+    "observed": 0.0408,
+    "held": true,
+    "best": "yolo11l",
+    "worst": "yolo11n"
+   },
+   "P4": {
+    "threshold": "a psyllid class among the two lowest",
+    "observed": [
+     "Psyllid_damage",
+     "Phomopsis"
+    ],
+    "held": true
+   }
+  },
+  "verdict_matches_result_file": true
+ },
+ "pahang": {
+  "site": "pahang",
+  "visited": "2026-10-30",
+  "place": "Bentong, Pahang",
+  "lock_file": "prospective/pahang_lock.json",
+  "lock_sha256": "0386602fcf92104f2e6346cb122e41093e254a460d294a9750db0bfed373818a",
+  "locked": "2026-11-02T08:50:00",
+  "prelock_sha256": "94f127b10f2374c2435dca96754b109db0bd7613389d4c6701fbe276a366cd4f",
+  "prelock_created": "2026-10-26T13:57:41+08:00",
+  "test_set": {
+   "images": 169,
+   "images_without_boxes": 16,
+   "boxes": 3537,
+   "trees": {
+    "p1t1": 31,
+    "p1t3": 35,
+    "p1t5": 26,
+    "p1t7": 18,
+    "p1t9": 24,
+    "p1t11": 9,
+    "p1t13": 16,
+    "p1t15": 10
+   },
+   "images_per_class": {
+    "Algal": 97,
+    "Leaf_rot": 139,
+    "Phomopsis": 102,
+    "Psyllid": 12,
+    "Psyllid_damage": 43,
+    "leaf_hopper_damage": 8
+   },
+   "boxes_per_class": {
+    "Algal": 1881,
+    "Leaf_rot": 951,
+    "Phomopsis": 440,
+    "Psyllid": 25,
+    "Psyllid_damage": 227,
+    "leaf_hopper_damage": 13
+   },
+   "fingerprint_sha256": "8ac6f774b333f4d4678383caaf0f7cb8b6a308444ddbbff4694843cf17273abf"
+  },
+  "detectors": {
+   "yolo11n": {
+    "mean": 0.12983949586162669,
+    "fold_min": 0.09513942156832403,
+    "fold_max": 0.14339557290352842,
+    "fold_sd": 0.014666110271789205,
+    "seed_sd_within_fold": 0.01222521382235488,
+    "mAP50_95": 0.06809538354449064,
+    "n_models": 40,
+    "folds": {
+     "0": 0.0951,
+     "1": 0.1434,
+     "2": 0.1215,
+     "3": 0.1299,
+     "4": 0.1349,
+     "5": 0.1332,
+     "6": 0.1423,
+     "7": 0.1384
+    },
+    "per_class": {
+     "Algal": 0.32947497217272936,
+     "Leaf_rot": 0.1666165718529218,
+     "Phomopsis": 0.03526482377614246,
+     "Psyllid": 0.02578024227295489,
+     "Psyllid_damage": 0.0318474648511675,
+     "leaf_hopper_damage": 0.19005290024384414
+    }
+   },
+   "yolo11s": {
+    "mean": 0.14939995765952258,
+    "fold_min": 0.1250889358091238,
+    "fold_max": 0.16230138081059986,
+    "fold_sd": 0.01189436881122437,
+    "seed_sd_within_fold": 0.016605690475601547,
+    "mAP50_95": 0.07948780028798985,
+    "n_models": 40,
+    "folds": {
+     "0": 0.1251,
+     "1": 0.1598,
+     "2": 0.1392,
+     "3": 0.1547,
+     "4": 0.1623,
+     "5": 0.1557,
+     "6": 0.1423,
+     "7": 0.156
+    },
+    "per_class": {
+     "Algal": 0.37051950857895927,
+     "Leaf_rot": 0.17623776272505404,
+     "Phomopsis": 0.0444498665026308,
+     "Psyllid": 0.06987744439336252,
+     "Psyllid_damage": 0.053098129575640515,
+     "leaf_hopper_damage": 0.18221703418148827
+    }
+   },
+   "yolo11m": {
+    "mean": 0.16388296454595863,
+    "fold_min": 0.13913965374445342,
+    "fold_max": 0.1844830144425977,
+    "fold_sd": 0.01530450612105677,
+    "seed_sd_within_fold": 0.013985798822859823,
+    "mAP50_95": 0.08653761411574126,
+    "n_models": 40,
+    "folds": {
+     "0": 0.156,
+     "1": 0.1845,
+     "2": 0.1391,
+     "3": 0.1743,
+     "4": 0.1764,
+     "5": 0.1427,
+     "6": 0.1709,
+     "7": 0.1672
+    },
+    "per_class": {
+     "Algal": 0.3980783525949379,
+     "Leaf_rot": 0.17496679253213349,
+     "Phomopsis": 0.0708753043172281,
+     "Psyllid": 0.08961645037993417,
+     "Psyllid_damage": 0.0452766233640634,
+     "leaf_hopper_damage": 0.2044842640874547
+    }
+   },
+   "yolo11l": {
+    "mean": 0.17849038824450905,
+    "fold_min": 0.14753781921877196,
+    "fold_max": 0.20818163030440429,
+    "fold_sd": 0.018539004648798985,
+    "seed_sd_within_fold": 0.014900364883271141,
+    "mAP50_95": 0.09426019539879792,
+    "n_models": 40,
+    "folds": {
+     "0": 0.1475,
+     "1": 0.1995,
+     "2": 0.1653,
+     "3": 0.2082,
+     "4": 0.1822,
+     "5": 0.1636,
+     "6": 0.1858,
+     "7": 0.1758
+    },
+    "per_class": {
+     "Algal": 0.42141110570241863,
+     "Leaf_rot": 0.20845177246441232,
+     "Phomopsis": 0.08813514261490427,
+     "Psyllid": 0.13853788912279685,
+     "Psyllid_damage": 0.07739806545532367,
+     "leaf_hopper_damage": 0.13700835410719858
+    }
+   },
+   "rtdetr-l": {
+    "mean": 0.12656080318237514,
+    "fold_min": 0.10897476134342514,
+    "fold_max": 0.14957778862433155,
+    "fold_sd": 0.013287552790879306,
+    "seed_sd_within_fold": 0.01805805044153795,
+    "mAP50_95": 0.06437689850814927,
+    "n_models": 40,
+    "folds": {
+     "0": 0.109,
+     "1": 0.1428,
+     "2": 0.1143,
+     "3": 0.1221,
+     "4": 0.1496,
+     "5": 0.1201,
+     "6": 0.1342,
+     "7": 0.1204
+    },
+    "per_class": {
+     "Algal": 0.36163168442159466,
+     "Leaf_rot": 0.16711216924928796,
+     "Phomopsis": 0.04162570914055742,
+     "Psyllid": 0.05366763268885544,
+     "Psyllid_damage": 0.05632480800638977,
+     "leaf_hopper_damage": 0.07900281558756565
+    }
+   }
+  },
+  "five_detector_mean": 0.14963472189879842,
+  "predictions": {
+   "P1": {
+    "threshold": "< 0.3255",
+    "observed": 0.1298,
+    "held": true
+   },
+   "P2": {
+    "threshold": "0.094-0.356",
+    "observed": 0.1298,
+    "held": true
+   },
+   "P3": {
+    "threshold": "<= 0.05",
+    "observed": 0.0519,
+    "held": false,
+    "best": "yolo11l",
+    "worst": "rtdetr-l"
+   },
+   "P4": {
+    "threshold": "a psyllid class among the two lowest",
+    "observed": [
+     "Psyllid",
+     "Psyllid_damage"
+    ],
+    "held": true
+   }
+  },
+  "verdict_matches_result_file": true
+ }
+}

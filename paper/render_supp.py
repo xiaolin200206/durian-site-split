@@ -356,7 +356,7 @@ def main():
             f"a box of the six classes, and {bt['boxes']:,} boxes; its fingerprint is "
             f"{bt['fingerprint_sha256']}.",
             "",
-            "**Deviations from the pre-lock.** Four, all decided before any model was scored and without "
+            "**Deviations from the pre-lock.** Five, all decided before any model was scored and without "
             "viewing model output on these images. (1) No separator photographs were taken. The start and "
             "end time of each tree was noted to the minute during the walk; each boundary was cut at the "
             "pause between photographs nearest the noted change, and a photograph went to a tree if it lay "
@@ -365,9 +365,14 @@ def main():
             f"pre-label. (3) The {bf['web_blight_boxes_removed']} boxes pre-labelled as web blight were "
             "judged on inspection to show web blight, a disease outside the six classes, and were removed "
             "(prospective/pahang_web_blight_removed.txt); the pre-lock had grouped them with the merged "
-            "leaf-spot class for reassignment. (4) One odd-tree photograph that had not passed through the "
-            "review was inspected before scoring; it showed lesions but was blurred, and it was set aside "
-            "(kept in prospective/pahang_setaside/). Setting aside a hard image favours a higher score.",
+            f"leaf-spot class for reassignment. (4) Of the {bf['merged_class_boxes_reviewed']} boxes in the "
+            "product's merged leaf-spot class, which the pre-lock said would be reassigned to *Phomopsis* or "
+            f"leaf rot, {bf['merged_class_to_algal']} were judged on inspection to be algal spot and "
+            f"{R.WORDS[bf['merged_class_removed']]} not to be lesions, and were labelled or removed accordingly "
+            "rather than forced into one of the two named classes. (5) One odd-tree photograph that had not "
+            "passed through the review was inspected before scoring; it showed lesions but was blurred, and it "
+            "was set aside (kept in prospective/pahang_setaside/). Setting aside a hard image favours a higher "
+            "score.",
             "",
             f"**Lock, scoring and erratum.** The lock file (prospective/pahang_lock.json) was written on "
             f"{R.fmt(bf['locked'], 'date')} at {bf['locked'][11:16]} local time (SHA-256 {bf['lock_sha256']}) "

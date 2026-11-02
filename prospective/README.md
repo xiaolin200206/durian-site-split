@@ -149,8 +149,10 @@ encode the orchard and tree (`p1t1`–`p1t15`) and the PWA photo id.
 
 ### Deviations from the prelock
 
-All were decided before scoring and without viewing model output; they are set out in full in
-`pahang_lock_erratum.md`.
+All were decided before scoring and without viewing model output; the first four are set out in full in
+`pahang_lock_erratum.md`, and the fifth was identified when the pre-lock was re-read against the annotation
+record on 2 November 2026 (it is described, without being counted as a deviation, in the erratum's
+annotation paragraph).
 
 1. No separator shots were taken. Trees were assigned from start and end times noted to the minute during the
    walk, cutting each boundary at the pause between photographs nearest the noted change. One photograph
@@ -159,7 +161,10 @@ All were decided before scoring and without viewing model output; they are set o
 2. The planned from-scratch subset (at least 40 images annotated with model output hidden) was not annotated.
 3. Five boxes labelled web blight were judged to show web blight, a disease outside the six classes, and removed
    (`pahang_web_blight_removed.txt`).
-4. One odd-tree photograph that had not passed through QC showed lesions but was blurred; it was set aside
+4. The prelock said every box of the product's merged leaf-spot class would be reassigned to *Phomopsis* or
+   leaf rot. Of the 219 such boxes, 190 went to leaf rot and 6 to *Phomopsis* as planned, but 21 were judged on
+   inspection to be algal spot and 2 not to be lesions, and were labelled or removed accordingly.
+5. One odd-tree photograph that had not passed through QC showed lesions but was blurred; it was set aside
    (`pahang_setaside/`). Setting aside a hard image favours a higher score.
 
 **Lock note erratum.** The lock was run with the unfilled template script, so the free-text note inside

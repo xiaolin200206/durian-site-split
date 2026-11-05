@@ -1,0 +1,75 @@
+Prospective test, site: Klang (Selangor). Added on 2026-11-05 as a further site of the multi-state series
+(Pahang, Penang, Malacca, Johor), after the Pahang site had been scored and before any of the others was
+visited. Written and locked BEFORE the farm was visited. The predictions, the 200 scored models and the
+tree rule are identical to the earlier prelocks; nothing was changed in the light of the Pahang result.
+
+FARM
+- One commercial durian farm in the Klang district of Selangor, introduced by the author's business partner;
+  not previously visited by the author. The actual visit date and the farm's locality are recorded in the
+  lock note.
+- Novelty rule, fixed before the visit: the farm must not be any farm already known to have contributed
+  images to the corpus (the nine peninsular sites of the main collection, in Selangor, Negeri Sembilan and
+  the Muar district of Johor, including the eight farms of the analysis pool; the two Sabah orchards;
+  Seremban; Pahang; and any site of this series visited earlier). If it turns out to be one of them, this
+  site is EXCLUDED from the prospective test (its images may still be used for model training), and the
+  exclusion and its reason are reported.
+- Declared contrast, fixed before the visit: Selangor is a state that contributed training farms, so this
+  site tests a NEW FARM IN A SEEN STATE, whereas Penang tests a new farm in an unseen state. The same four
+  predictions apply to both; any difference between the two scores is reported, not predicted.
+
+CAPTURE
+- About 20 trees, numbered t1, t2, ... in walking order; number of photographs per tree not limited;
+  hand-held, natural light, same phone as the main collection (iPhone 16 Pro Max), photographed through
+  the SnapDurian PWA camera input.
+- Tree assignment, fixed before the visit: odd-numbered trees (t1, t3, t5, ...) form THIS prospective test
+  set; even-numbered trees (t2, t4, ...) are never scored here. If fewer than 20 trees are photographed,
+  the same rule applies to whatever was photographed.
+- Product-model line, stated here so that it is on record before the visit: after the 200 frozen LOFO
+  models have been scored on the odd-numbered trees and the frozen product model active on the visit day
+  has been scored on all trees, the photographs of ALL trees (odd and even) may enter the training set of
+  the next product-model version, as was done at Pahang. The product models are never among the 200
+  scored models, and no photograph enters any training set before the scores are written and hashed.
+- Healthy (no visible symptom) trees are photographed and kept under the same rule.
+- Capture pipeline as for Pahang: the PWA resizes each photograph in the browser to a longest side of
+  1600 px and re-encodes it as JPEG (quality 0.85), which removes EXIF; the server stores that image after
+  one further JPEG re-encode (quality 0.92). Resized to 640 x 640 before scoring.
+- Location: the PWA's location setting is switched on; latitude/longitude are stored per photograph in the
+  server database (not in the image file).
+- Tree identity: each tree's first frame is a separator shot (trunk, tag or hand), and the start and end
+  time of each tree are also noted during the walk; after export, filenames are rewritten to encode
+  orchard and tree (kl1t1_..., kl1t2_, ...).
+- Difficult views (small targets, leaf undersides, side leaves) are deliberately included in the same walk,
+  as for Pahang; this can only lower the farm's score.
+- All photographs of the assigned trees are annotated; none are set aside, except a photograph that is
+  too blurred to annotate, which is recorded in the lock note.
+
+ANNOTATION
+- Pre-labelled by the product model active on the SnapDurian server on the visit day (v1 or v2, whichever
+  is active; recorded in each photograph's model field). Its SHA-256 is recorded at the lock step, before
+  scoring. The 200 LOFO models that are scored are NOT the pre-labelling model.
+- The PWA detector uses an 11-class product label space. Every leaf_spot_blight / web_blight pre-label is
+  reassigned by hand to Phomopsis or Leaf_rot, or, if judged to be algal spot, to Algal_spot, or removed if
+  judged not to be a lesion or to be a disease outside the six classes; each case is counted and reported
+  in the lock note. The preparation script refuses unresolved boxes.
+- Pre-labels of 'scale_insect' on the upper leaf surface are relabelled Psyllid; on the underside they
+  remain scale insect and are removed.
+- Corrections are logged per image (boxes added / removed / relabelled) and reported as a correction rate
+  in the lock note.
+- No from-scratch subset is planned for this site: every label is an author correction of a pre-label,
+  as at Pahang. The dependence of the labels on the pre-labelling model is a stated limitation, not a
+  deviation.
+- Class rule for white waxy insects on the leaf upper surface: labelled Psyllid (indistinguishable from
+  scale insects in a photograph; same control).
+- Boxes of classes outside the six paper classes (scale insect, root disease, pink disease, stem borer,
+  weevil, weevil damage) are removed; the images are kept.
+
+PREDICTIONS (identical to Seremban, Pahang, Penang, Malacca and Johor; scored with the same 200 frozen
+LOFO models)
+- P1. YOLO11n, the primary detector of the analysis (not the system's deployed detector, which is built
+      mainly on YOLO11s; the earlier prelocks' wording 'deployed architecture' was an error), scores below
+      0.3255 mAP50, the midpoint of its unseen-farm (0.223) and random-split (0.428) figures.
+- P2. YOLO11n lies within the range of the eight held-out farms, 0.094-0.356.
+- P3. The five detectors' means differ by at most 0.05 mAP50.
+- P4. If both psyllid classes are present, at least one is among the two lowest-AP classes for YOLO11n.
+- Aggregation: mAP50 over classes present on the farm, seeds averaged within each held-out-farm model set,
+  then the eight sets averaged.

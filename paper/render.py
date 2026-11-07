@@ -277,10 +277,10 @@ def prose_blocks():
 
 def load_numbers():
     """paper_numbers.json + metadata.json + the prospective-site summary (under 'prospective')."""
-    N = json.load(open(os.path.join(RES, "paper_numbers.json")))
+    N = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
     meta = os.path.join(PAPER, "metadata.json")
     if os.path.isfile(meta):
-        N.update(json.load(open(meta)))
+        N.update(json.load(open(meta, encoding="utf-8")))
     pro = os.path.join(RES, "prospective_sites_summary.json")
     if os.path.isfile(pro):
         N["prospective"] = json.load(open(pro, encoding="utf-8"))

@@ -80,8 +80,8 @@ def moved(md, sno, title):
 
 
 def main():
-    N = json.load(open(os.path.join(RES, "paper_numbers.json")))
-    J = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+    N = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
+    J = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
     t2 = pd.read_csv(os.path.join(RES, "table2_per_class.csv")).set_index("class")
     out = ["# Supplementary material",
            "",

@@ -7,6 +7,8 @@ labels/
 runs/
 dataset_store/
 splits*/
+# the prospective test sets (<site>_640/) are kept with the data deposit; set PROSPECTIVE_DATA
+prospective/*_640/
 *.jpg
 *.jpeg
 *.png
@@ -26,16 +28,6 @@ __pycache__/
 !results_applied/*.png
 !archive/withdrawn_methods_paper/figures/*.png
 
-# the prospective-test images and labels are part of the repository
-!prospective/seremban_640/images/
-!prospective/seremban_640/images/**
-!prospective/seremban_640/labels/
-!prospective/seremban_640/labels/**
-
-# Pahang prospective test: test set and the set-aside photograph are part of the repository
-!prospective/pahang_640/images/
-!prospective/pahang_640/images/**
-!prospective/pahang_640/labels/
-!prospective/pahang_640/labels/**
+# Pahang prospective test: the set-aside photograph stays in the repository (see pahang_lock_erratum.md)
 !prospective/pahang_setaside/
 !prospective/pahang_setaside/**

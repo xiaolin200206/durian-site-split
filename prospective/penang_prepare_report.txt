@@ -1,0 +1,12 @@
+penang 前瞻测试集  2026-11-08 01:01
+来源：/root/autodl-tmp/durian/pwa_export/penang（已 stretch 到 640×640）
+读入 54 条 → 合并后 54 张不同的照片
+去掉的非论文类别框：{'weevil_damage': 19}
+没有任何论文类别框的图（保留为负样本）：4
+按文件名前缀分的树：{'pg1t1': 12, 'pg1t3': 12, 'pg1t5': 15, 'pg1t7': 15}
+  Algal                10 张图
+  Leaf_rot             29 张图
+  Phomopsis            35 张图
+  Psyllid              29 张图
+  Psyllid_damage       37 张图
+  leaf_hopper_damage   0 张图

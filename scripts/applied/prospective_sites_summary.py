@@ -2,6 +2,8 @@
 
 Run from the repository root:
     python scripts/applied/prospective_sites_summary.py
+with the test sets in prospective/<site>_640/, or, if they are kept elsewhere (they are not in git),
+    PROSPECTIVE_DATA=/path/to/folder/with/<site>_640 python scripts/applied/prospective_sites_summary.py
 Writes results_applied/prospective_sites_summary.json and prints one block per site.
 
 Nothing here re-scores a model. It recomputes, from the per-model CSV written by the scoring
@@ -14,6 +16,7 @@ per-model CSV and result file are all present.
 import csv
 import hashlib
 import json
+import os
 import pathlib
 import re
 import statistics as st
@@ -21,18 +24,24 @@ from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(".")
 P = ROOT / "prospective"
+# test-set images and labels: prospective/<site>_640 by default, or wherever PROSPECTIVE_DATA points
+# (for example the unpacked data deposit), since they are not kept in the git repository
+DATA = pathlib.Path(os.environ.get("PROSPECTIVE_DATA", str(P)))
 SITES = {
     # site: (lock file, per-model CSV, result file, test-set folder, visit date, place)
     "seremban": ("prospective_lock.json", "prospective_per_model.csv", "prospective_result.txt",
                  "seremban_640", "2026-10-11", "near Seremban, Negeri Sembilan"),
     "pahang": ("pahang_lock.json", "pahang_per_model.csv", "pahang_result.txt",
                "pahang_640", "2026-10-30", "Bentong, Pahang"),
-    "penang": ("penang_lock.json", "penang_per_model.csv", "penang_result.txt", "penang_640", "", "Penang"),
+    "penang": ("penang_lock.json", "penang_per_model.csv", "penang_result.txt", "penang_640",
+               "2026-11-06", "Barat Daya district (Balik Pulau), Penang"),
+    "klang": ("klang_lock.json", "klang_per_model.csv", "klang_result.txt", "klang_640", "", "Kuala Langat (Jenjarom), Selangor"),
     "malacca": ("malacca_lock.json", "malacca_per_model.csv", "malacca_result.txt", "malacca_640", "", "Malacca"),
     "johor": ("johor_lock.json", "johor_per_model.csv", "johor_result.txt", "johor_640", "", "Johor"),
 }
 FAMILIES = ["yolo11n", "yolo11s", "yolo11m", "yolo11l", "rtdetr-l"]
 PRIMARY = "yolo11n"
+MANUSCRIPT_SITES = ("seremban", "pahang")   # the prospective sites in the submitted manuscript
 CLASSES = ["Algal", "Leaf_rot", "Phomopsis", "Psyllid", "Psyllid_damage", "leaf_hopper_damage"]
 
 
@@ -46,13 +55,14 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
     pred = lock["predictions"]
     lo, hi = lock["paper_values"]["per_farm_range"]
 
-    fam = {}
+    fam, raw_folds = {}, {}
     for f in FAMILIES:
         by = defaultdict(list)
         for r in rows:
             if r["family"] == f:
                 by[int(r["fold"])].append(r)
         folds = {k: st.mean(float(r["mAP50"]) for r in v) for k, v in sorted(by.items())}
+        raw_folds[f] = folds
         m95 = st.mean(st.mean(float(r["mAP50_95"]) for r in v) for v in by.values())
         cls = {}
         for c in CLASSES:
@@ -90,7 +100,9 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
     agree = all(printed.get(k) == v["held"] for k, v in verdict.items() if v["held"] is not None)
 
     # test set
-    lab = P / data_d / "labels" / "test"
+    lab = DATA / data_d / "labels" / "test"
+    if not lab.is_dir():
+        raise SystemExit(f"{site}: test-set labels not found at {lab}; set PROSPECTIVE_DATA to the folder holding {data_d}/")
     img_cls, box_cls, empty, trees = Counter(), Counter(), 0, Counter()
     files = sorted(lab.glob("*.txt"))
     for f in files:
@@ -109,7 +121,7 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
     paper = lock["paper_values"]
     order_f = sorted(FAMILIES, key=lambda f: means[f], reverse=True)
     pc_sorted = sorted(pc.items(), key=lambda kv: kv[1])
-    pf = fam[PRIMARY]["folds"]
+    pf = raw_folds[PRIMARY]          # unrounded, so that near-ties are resolved as in the per-model table
     derived = dict(
         primary_mean=p,
         primary_lofo=paper[PRIMARY]["lofo"], primary_random=paper[PRIMARY]["random_pooled"],
@@ -131,6 +143,7 @@ def summarise(site, lock_f, csv_f, res_f, data_d, date, place):
     return dict(
         site=site, visited=date, place=place, facts=facts, derived=derived,
         lock_file=f"prospective/{lock_f}", lock_sha256=sha256(P / lock_f),
+        per_model_file=f"prospective/{csv_f}", result_file=f"prospective/{res_f}", test_set_dir=f"prospective/{data_d}",
         locked=lock["created"], prelock_sha256=lock.get("prelock_sha256"), prelock_created=lock.get("prelock_created"),
         test_set=dict(images=len(files), images_without_boxes=empty, boxes=sum(box_cls.values()),
                       trees={t: trees[t] for t in order},
@@ -163,18 +176,25 @@ def main():
             print(f"   {k}: {v['threshold']:<40} observed {v['observed']}  held={v['held']}")
         print(f"   verdicts agree with {SITES[site][2]}: {s['verdict_matches_result_file']}")
     scored = list(out)
-    out["_all"] = dict(
-        sites_scored=len(scored), sites=scored,
-        all_primary_in_range=all(out[s]["predictions"]["P2"]["held"] for s in scored),
-        all_p1_held=all(out[s]["predictions"]["P1"]["held"] for s in scored),
-        held_counts={s: sum(1 for k in ("P1", "P2", "P3", "P4") if out[s]["predictions"][k]["held"]) for s in scored},
-        primary_means={s: out[s]["derived"]["primary_mean"] for s in scored},
-        primary_mean_min=min(out[s]["derived"]["primary_mean"] for s in scored),
-        primary_mean_max=max(out[s]["derived"]["primary_mean"] for s in scored),
-        primary_mean_difference=(max(out[s]["derived"]["primary_mean"] for s in scored)
-                                 - min(out[s]["derived"]["primary_mean"] for s in scored)),
-        max_spread=max(out[s]["derived"]["spread"] for s in scored),
-    )
+
+    def aggregate(names):
+        return dict(
+            sites_scored=len(names), sites=names,
+            all_primary_in_range=all(out[s]["predictions"]["P2"]["held"] for s in names),
+            all_p1_held=all(out[s]["predictions"]["P1"]["held"] for s in names),
+            held_counts={s: sum(1 for k in ("P1", "P2", "P3", "P4") if out[s]["predictions"][k]["held"]) for s in names},
+            primary_means={s: out[s]["derived"]["primary_mean"] for s in names},
+            primary_mean_min=min(out[s]["derived"]["primary_mean"] for s in names),
+            primary_mean_max=max(out[s]["derived"]["primary_mean"] for s in names),
+            primary_mean_difference=(max(out[s]["derived"]["primary_mean"] for s in names)
+                                     - min(out[s]["derived"]["primary_mean"] for s in names)),
+            max_spread=max(out[s]["derived"]["spread"] for s in names),
+        )
+
+    # "_all" covers the sites reported in the submitted manuscript (read by paper/render*.py and
+    # verify_applied.py); "_series" covers every site scored so far, including those scored after submission.
+    out["_all"] = aggregate([s for s in scored if s in MANUSCRIPT_SITES])
+    out["_series"] = aggregate(scored)
     (ROOT / "results_applied" / "prospective_sites_summary.json").write_text(
         json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print("\n-> results_applied/prospective_sites_summary.json")

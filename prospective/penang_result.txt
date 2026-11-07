@@ -1,0 +1,21 @@
+penang 前瞻测试结果  2026-11-08 01:45
+预锁定于 2026-10-27T14:01:53+08:00（SHA-256 b5c45d39a5e80449eb65d73e8f9c2e7904e5c9e42433794b3e6779343654b496）
+锁定于 2026-11-08T01:39:12；锁定文件 SHA-256 91983adca024d95c72e5bf68cd5843f724052edf1ffcdf985b45ef0b718e5154
+测试集 54 张；模型 200 个（best.pt）
+
+rtdetr-l  penang mAP50 = 0.1649   (论文 LOFO 0.221, random 0.499)   fold 范围 0.138–0.194
+yolo11l   penang mAP50 = 0.2215   (论文 LOFO 0.236, random 0.472)   fold 范围 0.184–0.239
+yolo11m   penang mAP50 = 0.1795   (论文 LOFO 0.233, random 0.465)   fold 范围 0.144–0.202
+yolo11n   penang mAP50 = 0.1541   (论文 LOFO 0.223, random 0.428)   fold 范围 0.126–0.173
+      Psyllid              AP50 0.0139
+      Psyllid_damage       AP50 0.0523
+      Leaf_rot             AP50 0.1547
+      Phomopsis            AP50 0.1944
+      Algal                AP50 0.3551
+yolo11s   penang mAP50 = 0.1668   (论文 LOFO 0.214, random 0.462)   fold 范围 0.122–0.206
+
+预测判定（按预锁定时写下的标准）：
+  P1 yolo11n < 0.3255：成立（0.1541）
+  P2 在 0.094–0.356 之内：成立（0.1541）
+  P3 检测器之间差距 ≤ 0.05：不成立（0.0674）
+  P4 木虱类在最低两类之中：成立（最低两类 ['Psyllid', 'Psyllid_damage']）

@@ -109,8 +109,8 @@ and checkpoint selection.
 Images and annotations: https://doi.org/10.5281/zenodo.22030623 (version 1.0.0, the
 version the paper cites; the concept DOI 10.5281/zenodo.22030622 resolves to the latest
 version), CC BY-NC 4.0, 640 × 640, location coordinates removed, with farm attribution and
-split manifests. The prospective test sets (Seremban, Bentong) are in `prospective/` under
-the same licence.
+split manifests. The prospective test sets (Seremban, Bentong, Penang; images and labels) are not kept in
+git; they will be deposited with the next version of the Zenodo record, under the same licence.
 
 ## The earlier manuscript
 
@@ -122,7 +122,7 @@ information, figures and README are in `archive/withdrawn_methods_paper/`, toget
 
 ## Licence
 
-Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit and the prospective test sets in `prospective/`).
+Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit, including the prospective test sets).
 
 ## Prospective tests
 
@@ -135,10 +135,16 @@ than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P
 |---|---|---|---|---|
 | Seremban (Negeri Sembilan) | 11 Oct 2026 | 0.298 | 0.041 | P1–P4 (4 of 4) |
 | Bentong (Pahang) | 30 Oct 2026 | 0.130 | 0.052 | P1, P2, P4 (3 of 4; P3 missed by 0.002) |
-| Penang, Malacca, Johor | prelocked 27 Oct 2026 | — | — | pending |
+| Balik Pulau (Penang) | 6 Nov 2026 | 0.154 | 0.067 | P1, P2, P4 (3 of 4; P3 not held) |
+| Malacca, Johor | prelocked 27 Oct 2026 | — | — | pending |
+| Klang (Selangor) | prelocked 5 Nov 2026 | — | — | pending |
 
-Neither farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
-held-out-farm range and Bentong in the lower part. Lock files, test sets, per-model scores and scripts are
-in `prospective/`; see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
+No farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
+held-out-farm range, Bentong and Penang in the lower part. P3 failed at Bentong and again at Penang: at new
+farms the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
+less than the farms differed from one another (0.168). The manuscript under review reports Seremban and
+Bentong; Penang and later sites were scored after submission. Lock files, per-model scores and scripts are in
+`prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
 the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
-figures and verdicts.
+figures and verdicts; if the test-set folders are not in `prospective/`, set `PROSPECTIVE_DATA` to the folder
+that holds them first (the same applies to `verify_applied.py`).

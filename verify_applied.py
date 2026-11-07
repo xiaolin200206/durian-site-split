@@ -58,17 +58,17 @@ def mean(v):
     return sum(v) / len(v)
 
 
-N = json.load(open(os.path.join(RES, "paper_numbers.json")))
+N = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
 if "--full" in sys.argv:
     print("0. re-deriving paper_numbers.json from the raw tables")
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "paper_analysis.py"),
                     "--root", ROOT], check=True, stdout=subprocess.DEVNULL)
-    N2 = json.load(open(os.path.join(RES, "paper_numbers.json")))
+    N2 = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
     check("paper_numbers.json is reproduced exactly by paper_analysis.py", N2 == N)
-    PJ0 = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+    PJ0 = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "prospective_sites_summary.py")],
                    check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-    PJ1 = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
+    PJ1 = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
     check("prospective_sites_summary.json is reproduced exactly", PJ1 == PJ0)
     N = N2
 
@@ -313,7 +313,7 @@ check("no drafting markers", not re.search(r"TODO|TBD|XXX|\?\?", ms))
 for f in ("prose_blocks.md", "highlights_template.md", "cover_letter_template.md"):
     txt = open(os.path.join(PAPER, f), encoding="utf-8").read()
     check(f"{f} is final (no DRAFT marker)", "DRAFT" not in txt)
-meta = json.load(open(os.path.join(PAPER, "metadata.json")))
+meta = json.load(open(os.path.join(PAPER, "metadata.json"), encoding="utf-8"))
 check("metadata.json DOIs filled in", all("TODO" not in str(v) for v in meta.values()))
 sup = cur["supplementary.md"]
 N_STAB, N_SNOTE = 13, 5
@@ -428,16 +428,19 @@ check("README quotes the manuscript title", title in rd_, title)
 
 # ------------------------------------------------------------ D. prospective --
 print("D. prospective tests")
-PJ = json.load(open(os.path.join(RES, "prospective_sites_summary.json")))
-sites = PJ["_all"]["sites"]
-PER_MODEL = {"seremban": "prospective_per_model.csv", "pahang": "pahang_per_model.csv"}
+PJ = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
+sites = PJ.get("_series", PJ["_all"])["sites"]   # every scored site
+PAPER_SITES = PJ["_all"]["sites"]                  # the sites reported in the submitted manuscript; claims quoted
+                                                   # from the text are checked on these only
+check("the manuscript's prospective sites are Seremban and Bentong", PAPER_SITES == ["seremban", "pahang"], PAPER_SITES)
+check("every manuscript site is among the scored sites", all(s_ in sites for s_ in PAPER_SITES), sites)
 FAMS = ["yolo11n", "yolo11s", "yolo11m", "yolo11l", "rtdetr-l"]
 P1_T, (RLO, RHI) = 0.3255, (N["per_farm"]["min"], N["per_farm"]["max"])
 check("P1 threshold is the midpoint of YOLO11n's unseen-farm and random-split figures",
       close(P1_T, (N["headline"]["yolo11n"]["unseen_farm"] + N["headline"]["yolo11n"]["random_split"]) / 2, 5e-4))
 indep = {}
 for site in sites:
-    R_ = rows(os.path.join(ROOT, "prospective", PER_MODEL[site]))
+    R_ = rows(os.path.join(ROOT, PJ[site]["per_model_file"]))
     check(f"{site}: 200 per-model rows, 40 per detector, 8 sets x 5 seeds",
           len(R_) == 200 and all(sum(r["family"] == f for r in R_) == 40 for f in FAMS) and
           all(len({(r["fold"], r["seed"]) for r in R_ if r["family"] == f}) == 40 for f in FAMS))
@@ -479,21 +482,21 @@ for site in sites:
 
 # claims in the text
 A = PJ["_all"]
-held_total = sum(sum(v.values()) for v in (indep[s_]["held"] for s_ in sites))
-check(f"claim: {held_total} of {4 * len(sites)} predictions held", held_total == 7 and len(sites) == 2)
+held_total = sum(sum(v.values()) for v in (indep[s_]["held"] for s_ in PAPER_SITES))
+check(f"claim: {held_total} of {4 * len(PAPER_SITES)} predictions held", held_total == 7)
 check("claim: all four held at Seremban, P3 the only failure, at Bentong",
       all(indep["seremban"]["held"].values()) and [k for k, v in indep["pahang"]["held"].items() if not v] == ["P3"])
 check("claim: Bentong spread just over 0.05 (within 0.003)", 0.05 < indep["pahang"]["spread"] <= 0.053)
 check("claim: Seremban spread within 0.05", indep["seremban"]["spread"] <= 0.05)
 check("claim: both farms inside the held-out-farm range and below the P1 threshold",
-      all(RLO <= indep[s_]["p"] <= RHI and indep[s_]["p"] < P1_T for s_ in sites))
+      all(RLO <= indep[s_]["p"] <= RHI and indep[s_]["p"] < P1_T for s_ in PAPER_SITES))
 check("claim: Seremban above and Bentong below YOLO11n's unseen-farm mean",
       indep["seremban"]["p"] > N["headline"]["yolo11n"]["unseen_farm"] > indep["pahang"]["p"])
 mid = (RLO + RHI) / 2
 check("claim: Seremban in the upper half of the range, Bentong in the lower",
       indep["seremban"]["p"] > mid > indep["pahang"]["p"])
 check("claim: YOLO11l best on both farms; RT-DETR-L second at Seremban and last at Bentong",
-      all(max(indep[s_]["fam"], key=lambda f: indep[s_]["fam"][f]["mean"]) == "yolo11l" for s_ in sites) and
+      all(max(indep[s_]["fam"], key=lambda f: indep[s_]["fam"][f]["mean"]) == "yolo11l" for s_ in PAPER_SITES) and
       sorted(indep["seremban"]["fam"], key=lambda f: -indep["seremban"]["fam"][f]["mean"])[1] == "rtdetr-l" and
       min(indep["pahang"]["fam"], key=lambda f: indep["pahang"]["fam"][f]["mean"]) == "rtdetr-l")
 check("claim: psyllid damage lowest class at Seremban; both psyllid classes lowest at Bentong",
@@ -503,19 +506,20 @@ t2_ = {r["class"]: float(r["yolo11n_unseen"]) for r in rows(os.path.join(RES, "t
 check("claim: Seremban psyllid AP higher than on the eight farms",
       indep["seremban"]["y"]["Psyllid"] > t2_["Psyllid"])
 check("claim: the set that never saw farm 0 scored lowest on both farms",
-      all(int(indep[s_]["fam"]["yolo11n"]["min_set"]) == 0 for s_ in sites))
+      all(int(indep[s_]["fam"]["yolo11n"]["min_set"]) == 0 for s_ in PAPER_SITES))
 check("claim: Bentong spread 2.4x the detector gap",
       close(indep["pahang"]["spread"] / N["model_pairs"]["max_abs_mean_diff"], PJ["pahang"]["derived"]["spread_over_detector_gap"], 1e-6)
       and f"{PJ['pahang']['derived']['spread_over_detector_gap']:.1f} times" in ms)
 check("claim: difference between the two farms exceeds every detector difference",
-      abs(indep["seremban"]["p"] - indep["pahang"]["p"]) > max(indep[s_]["spread"] for s_ in sites))
-sd8 = {s_: indep[s_]["fam"]["yolo11n"]["sd"] for s_ in sites}
+      abs(indep["seremban"]["p"] - indep["pahang"]["p"]) > max(indep[s_]["spread"] for s_ in PAPER_SITES))
+sd8 = {s_: indep[s_]["fam"]["yolo11n"]["sd"] for s_ in PAPER_SITES}
 check("claim: SD over the eight sets about the size of the seed SD (within 0.012)",
-      all(abs(sd8[s_] - N["seed_sd_yolo11n_per_farm"]) <= 0.012 for s_ in sites), sd8)
+      all(abs(sd8[s_] - N["seed_sd_yolo11n_per_farm"]) <= 0.012 for s_ in PAPER_SITES), sd8)
 for site in sites:
     ts = PJ[site]["test_set"]
-    lab_dir = os.path.join(ROOT, "prospective", {"seremban": "seremban_640", "pahang": "pahang_640"}[site], "labels", "test")
-    img_dir = os.path.join(ROOT, "prospective", {"seremban": "seremban_640", "pahang": "pahang_640"}[site], "images", "test")
+    data_root = os.environ.get("PROSPECTIVE_DATA", os.path.join(ROOT, "prospective"))
+    lab_dir = os.path.join(data_root, os.path.basename(PJ[site]["test_set_dir"]), "labels", "test")
+    img_dir = os.path.join(data_root, os.path.basename(PJ[site]["test_set_dir"]), "images", "test")
     n_lab = len([f for f in os.listdir(lab_dir) if f.endswith(".txt")])
     n_img = len([f for f in os.listdir(img_dir) if not f.startswith(".")])
     n_box = sum(sum(1 for ln in open(os.path.join(lab_dir, f)) if ln.strip()) for f in os.listdir(lab_dir) if f.endswith(".txt"))
@@ -526,13 +530,12 @@ for site in sites:
         import hashlib
         check(f"{site}: lock file hash matches the summary", hashlib.sha256(open(lf, "rb").read()).hexdigest() == PJ[site][key])
 # table 7 / 8 values in the text
-for site in sites:
+for site in PAPER_SITES:
     for f in FAMS:
         check(f"Table 5 quotes {site} {f} = {indep[site]['fam'][f]['mean']:.3f}",
               f"{indep[site]['fam'][f]['mean']:.3f} ({indep[site]['fam'][f]['min']:.3f}–{indep[site]['fam'][f]['max']:.3f})" in ms)
-check("README prospective numbers", all(x in rd_ for x in (
-    f"{indep['seremban']['p']:.3f}", f"{indep['pahang']['p']:.3f}",
-    f"{indep['seremban']['spread']:.3f}", f"{indep['pahang']['spread']:.3f}")))
+check("README prospective numbers (every scored site)", all(
+    f"{indep[s_]['p']:.3f}" in rd_ and f"{indep[s_]['spread']:.3f}" in rd_ for s_ in sites))
 
 n_ok = sum(ok for _, ok, _ in results)
 print("-" * 60)

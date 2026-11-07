@@ -15,7 +15,12 @@ N_RELABELLED=0      # QC 时改类的框
 N_SCRATCH=          # 关掉预测框从零标的张数：没做就填 0，做了填实际张数（必须填）
 VISIT_DATE=YYYY-MM-DD
 DISTRICT=""         # 农场所在的县/区
-DEVIATIONS=""       # 和预锁定不一样的地方，用英文写；没有就留空（例如 "No separator shots were taken."）
+DEVIATIONS=""       # 和预锁定不一样的地方，用英文写，分号隔开；没有就留空。Pahang 出现过的五条，哪条又发生了就照抄：
+#   "No separator shots were taken; trees were assigned from the start and end times noted during the walk."
+#   "The from-scratch subset was not annotated; every label is an author correction of a pre-label."  （N_SCRATCH=0 时脚本已自动写这句，不用重复）
+#   "N boxes pre-labelled as web blight were judged to show web blight, outside the six classes, and were removed rather than reassigned."
+#   "Of the N boxes in the product's merged leaf-spot class, N were judged to be algal spot and N not to be lesions, and were labelled or removed accordingly rather than reassigned to Phomopsis or leaf rot."
+#   "One photograph that had not passed through QC was set aside before scoring (blurred)."
 SITE=malacca
 cd /root/autodl-tmp/durian
 

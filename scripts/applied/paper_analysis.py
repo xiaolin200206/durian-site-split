@@ -328,7 +328,7 @@ def fig1(t1, out):
     plt.close(fig)
 
 
-SITE_SHORT = {"seremban": "Ser.", "pahang": "Ben."}
+SITE_SHORT = {"seremban": "Ser.", "pahang": "Ben.", "penang": "Pen.", "malacca": "Mal.", "johor": "Joh."}
 
 
 def prospective_sites(out):
@@ -336,7 +336,7 @@ def prospective_sites(out):
     path = os.path.join(out, "prospective_sites_summary.json")
     if not os.path.isfile(path):
         return []
-    J = json.load(open(path))
+    J = json.load(open(path, encoding="utf-8"))
     sites = []
     for key in J.get("_all", {}).get("sites", []):
         d = J[key]["detectors"]
@@ -849,7 +849,7 @@ def derive(N, root):
     per_orch = so.groupby("group").n_images.first()
     N.setdefault("sabah_orchard_images", {f"sabah_{k}": int(v) for k, v in per_orch.items()})
     N["sabah_images"] = int(sum(N["sabah_orchard_images"].values()))
-    meta = json.load(open(os.path.join(root, "results_clean", "durian_split_meta.json")))
+    meta = json.load(open(os.path.join(root, "results_clean", "durian_split_meta.json"), encoding="utf-8"))
     N["random_test_images"] = int(meta["folds"]["random"]["outer_val"])
     if "sabah_orchard_range" in N:
         N["sabah_o1_range"] = N["sabah_orchard_range"]["sabah_o1"]

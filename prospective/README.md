@@ -20,17 +20,18 @@ prelocked before the visit, so the predictions and model hashes are fixed before
 |---|---|---|---|---|---|---|---|---|---|---|
 | Seremban (Negeri Sembilan) | 2026-10-11 | — | 2026-10-15 | 82 images, 7 trees | 0.298 | 0.041 | held | held | held | held |
 | Bentong (Pahang) | 2026-10-30 | 2026-10-26 | 2026-11-02 | 169 images, 8 odd-numbered trees | 0.130 | 0.052 | held | held | **not held** | held |
-| Penang | — | 2026-10-27 | — | — | — | — | | | | |
+| Balik Pulau (Penang) | 2026-11-06 | 2026-10-27 | 2026-11-08 | 54 images, 4 odd-numbered trees | 0.154 | 0.067 | held | held | **not held** | held |
 | Malacca | — | 2026-10-27 | — | — | — | — | | | | |
 | Johor | — | 2026-10-27 | — | — | — | — | | | | |
+| Klang (Selangor) | — | 2026-11-05 | — | — | — | — | | | | |
 
-| Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Bentong |
-|---|---|---|---|---|
-| YOLO11n (deployed) | 0.428 | 0.223 | 0.298 | 0.130 |
-| YOLO11s | 0.462 | 0.214 | 0.300 | 0.149 |
-| YOLO11m | 0.465 | 0.233 | 0.312 | 0.164 |
-| YOLO11l | 0.472 | 0.236 | 0.339 | 0.179 |
-| RT-DETR-L | 0.499 | 0.221 | 0.329 | 0.127 |
+| Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Bentong | Penang |
+|---|---|---|---|---|---|
+| YOLO11n (primary) | 0.428 | 0.223 | 0.298 | 0.130 | 0.154 |
+| YOLO11s | 0.462 | 0.214 | 0.300 | 0.149 | 0.167 |
+| YOLO11m | 0.465 | 0.233 | 0.312 | 0.164 | 0.179 |
+| YOLO11l | 0.472 | 0.236 | 0.339 | 0.179 | 0.221 |
+| RT-DETR-L | 0.499 | 0.221 | 0.329 | 0.127 | 0.165 |
 
 Every number in these tables is recomputed from the per-model tables, the lock files and the test-set labels by
 
@@ -39,6 +40,9 @@ python scripts/applied/prospective_sites_summary.py   # -> results_applied/prosp
 ```
 
 which also checks that its verdicts agree with each site's result file.
+
+The test-set folders (`<site>_640/`, images and labels) are not kept in git. Put them in `prospective/`, or
+point `PROSPECTIVE_DATA` at the folder that holds them before running the summary or `verify_applied.py`.
 
 ---
 
@@ -91,7 +95,7 @@ PyTorch 2.8.0, one RTX 3080 Ti).
 
 | Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Range over the 8 model sets |
 |---|---|---|---|---|
-| YOLO11n (deployed) | 0.428 | 0.223 | 0.298 | 0.250–0.341 |
+| YOLO11n (primary) | 0.428 | 0.223 | 0.298 | 0.250–0.341 |
 | YOLO11s | 0.462 | 0.214 | 0.300 | 0.255–0.342 |
 | YOLO11m | 0.465 | 0.233 | 0.312 | 0.262–0.355 |
 | YOLO11l | 0.472 | 0.236 | 0.339 | 0.292–0.381 |
@@ -140,7 +144,7 @@ encode the orchard and tree (`p1t1`–`p1t15`) and the PWA photo id.
   EXIF, and stored by the server; `prepare` stretched it to 640 × 640. Location sharing was on; coordinates
   are kept in the server database and are not released. The prelock asked for difficult views (small targets,
   leaf undersides) to be included, which lowers the score.
-- **Annotation.** Pre-labels from the deployed PWA detector v0 were corrected box by box by the author. On the
+- **Annotation.** Pre-labels from the PWA product detector v0 were corrected box by box by the author. On the
   170 odd-tree photographs, against v0 (confidence ≥ 0.25, IoU 0.5, 11 product classes), 1,924 boxes were added,
   55 removed, 20 relabelled and 1,691 kept. The product class that merges *Phomopsis* and leaf rot was then
   split by hand. Boxes of classes outside the six (scale insect 61, weevil damage 30) were removed by `prepare`.
@@ -197,7 +201,7 @@ one RTX 3080 Ti). The source export `pahang_cea_odd.zip` (SHA-256
 
 | Detector | Random split, pooled | Unseen farm (8 held-out farms) | Bentong | Range over the 8 model sets |
 |---|---|---|---|---|
-| YOLO11n (deployed) | 0.428 | 0.223 | 0.130 | 0.095–0.143 |
+| YOLO11n (primary) | 0.428 | 0.223 | 0.130 | 0.095–0.143 |
 | YOLO11s | 0.462 | 0.214 | 0.149 | 0.125–0.162 |
 | YOLO11m | 0.465 | 0.233 | 0.164 | 0.139–0.184 |
 | YOLO11l | 0.472 | 0.236 | 0.179 | 0.148–0.208 |
@@ -213,3 +217,92 @@ one RTX 3080 Ti). The source export `pahang_cea_odd.zip` (SHA-256
 YOLO11n per-class AP50 on Bentong: psyllid 0.026, psyllid damage 0.032, *Phomopsis* 0.035, leaf rot 0.167,
 leafhopper damage 0.190, algal spot 0.330. Averaged the same way, mAP50-95 was 0.068 for YOLO11n, 0.079 for
 YOLO11s, 0.087 for YOLO11m, 0.094 for YOLO11l and 0.064 for RT-DETR-L.
+
+---
+
+## Balik Pulau (Penang)
+
+A durian farm in the Barat Daya district of Penang (Balik Pulau), photographed on 6 November 2026 — ten
+days after its prelock (`penang_prelock.json`, 2026-10-27 14:01 MYT, SHA-256
+`b5c45d39a5e80449eb65d73e8f9c2e7904e5c9e42433794b3e6779343654b496`) — and scored on 8 November 2026 with the
+same 200 frozen models against the same four predictions. Three held; P3 did not. It is the first site in a
+state that contributed no training farm, and the first reached by the author without an introduction.
+
+### Data
+
+`penang_640/` — 54 images (`images/test/`), YOLO-format labels (`labels/test/`) and `data.yaml`, in the
+same six classes and order as Seremban; 1,229 boxes; 4 images without a box of the six classes, three of them
+separator shots. Filenames encode the orchard and tree (`pg1t1`–`pg1t7`) and the PWA photo id.
+
+| | Algal spot | Leaf rot | *Phomopsis* | Psyllid | Psyllid damage | Leafhopper damage |
+|---|---|---|---|---|---|---|
+| Images containing the class | 10 | 29 | 35 | 29 | 37 | 0 |
+| Boxes | 55 | 74 | 343 | 103 | 654 | 0 |
+
+- **Trees.** Only eight trees were photographed: most trees on the farm were too tall for symptoms to be
+  photographed from the ground. Under the prelocked rule the odd-numbered trees form this test set: t1 12 images,
+  t3 12, t5 15, t7 15. The even-numbered trees are scored only in the product-model study.
+- **Capture.** As at Bentong: same phone, through the SnapDurian PWA (1600 px long side, JPEG, EXIF removed),
+  stretched to 640 × 640 by `prepare`; location sharing on, coordinates not released. Separator shots marked
+  the tree boundaries; three of them fall on test trees and are kept as images without boxes, since the
+  prelock sets no photograph aside.
+- **Annotation.** Pre-labels from the PWA product detector v1 (SHA-256
+  `50a84f911ed337bf0f6fb45c967ff681354b6f214c6d928105fb4859e3c2187a`, recorded in the lock) were corrected box
+  by box by the author. On the 54 test photographs, against v1 (confidence ≥ 0.25), 705 boxes were added, 28
+  removed and 6 relabelled. Boxes of weevil damage (19), outside the six classes, were removed by `prepare`.
+
+**Licence for the images and annotations: CC BY-NC 4.0.** The repository LICENSE applies to the code only.
+
+### Deviations from the prelock
+
+All were decided before scoring and are written in the lock note.
+
+1. Eight trees were photographed instead of about twenty, because of tree height (see Trees).
+2. All eight trees will additionally be scored with the same frozen models, as a post hoc analysis reported
+   separately and without judging the predictions (`posthoc_alltrees.py`, `penang/5_posthoc_alltrees.sh`; the
+   script refuses to run unless the primary result exists and the lock note records the decision).
+3. All eight trees, odd and even, enter the training set of the next product-model version after scoring; the
+   prelock reserved only the even-numbered trees for model updating.
+4. One box of the product's merged leaf-spot class was judged not to be a lesion of the six classes and was
+   removed from the exported labels instead of being reassigned to *Phomopsis* or leaf rot.
+5. The planned from-scratch subset (at least 40 images annotated with model output hidden) was not annotated.
+
+### Procedure and files
+
+| File | What it is |
+|---|---|
+| `penang_prelock.json` | prelock, before the visit: 200 weight hashes, predictions, protocol (`penang/prelock_note.txt`) |
+| `penang/2_prepare.sh`, `penang/3_lock.sh`, `penang/4_score.sh` | the invocations that were run (`3_lock.sh` filled in and checked before locking) |
+| `penang/5_posthoc_alltrees.sh`, `penang/run_score_then_posthoc.sh`, `posthoc_alltrees.py` | the post hoc all-trees analysis (deviation 2); not yet run |
+| `penang_prepare_report.txt` | output of `prepare` |
+| `penang_lock.json` | lock: prelock hash, 200 weight hashes, v1 hash, test-set fingerprint, predictions, annotation note |
+| `penang_per_model.csv` | 200 rows: family, fold, seed, per-class AP50, mAP50, mAP50-95 |
+| `penang_result.txt`, `penang_score.log` | the printed verdict and the full scoring log |
+
+Lock file SHA-256 `91983adca024d95c72e5bf68cd5843f724052edf1ffcdf985b45ef0b718e5154` (locked
+2026-11-08 01:39 MYT; scored 01:40–01:45; one RTX 3080 Ti). The source export `penang_cea_odd.zip`
+(SHA-256 `c5bed4d2cfee6e455a8b20fa5a1534b630901588217c670f081c97ed9d1df521`) is not in the repository.
+
+### Results
+
+| Detector | Random split, pooled | Unseen farm (8 held-out farms) | Penang | Range over the 8 model sets |
+|---|---|---|---|---|
+| YOLO11n (primary) | 0.428 | 0.223 | 0.154 | 0.126–0.173 |
+| YOLO11s | 0.462 | 0.214 | 0.167 | 0.122–0.206 |
+| YOLO11m | 0.465 | 0.233 | 0.179 | 0.144–0.202 |
+| YOLO11l | 0.472 | 0.236 | 0.221 | 0.184–0.239 |
+| RT-DETR-L | 0.499 | 0.221 | 0.165 | 0.138–0.194 |
+
+| Prediction (prelocked before the visit) | Threshold | Observed | Held |
+|---|---|---|---|
+| P1 YOLO11n nearer its unseen-farm figure than its random-split figure | < 0.3255 | 0.154 | yes |
+| P2 YOLO11n within the range of the eight held-out farms | 0.094–0.356 | 0.154 | yes |
+| P3 spread of the five detectors' means | ≤ 0.05 | 0.067 (YOLO11l 0.221, YOLO11n 0.154) | **no** |
+| P4 a psyllid class among the two lowest classes for YOLO11n | — | psyllid (0.014) and psyllid damage (0.052) lowest | yes |
+
+YOLO11n per-class AP50 on Penang: psyllid 0.014, psyllid damage 0.052, leaf rot 0.155, *Phomopsis* 0.194,
+algal spot 0.355; leafhopper damage absent. Averaged the same way, mAP50-95 was 0.071 for YOLO11n, 0.079 for
+YOLO11s, 0.084 for YOLO11m, 0.103 for YOLO11l and 0.080 for RT-DETR-L. The model sets that never saw farm 0
+and farm 2 scored lowest, equal to the fourth decimal (0.1256; farm 2 lower by 0.00001). P3 has now failed at two of three
+sites: the detector spread at new farms (0.052, 0.067) exceeds the largest leave-one-farm-out difference
+(0.022) two- to threefold, while the farms differ by 0.168.

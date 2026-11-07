@@ -1,5 +1,5 @@
 {
- "_comment": "Recorded facts about each prospective site that are not computable from the released files: visit, capture, pre-labelling, QC and deviations. Sources: the lock files, prospective/README.md, prospective/pahang_lock_erratum.md and the audit of the PWA export (audit_pahang.py, outside this repository).",
+ "_comment": "Recorded facts about each prospective site that are not computable from the released files: visit, capture, pre-labelling, QC and deviations. Sources: the lock files, prospective/README.md, prospective/pahang_lock_erratum.md and the audit of the PWA export (audit_pahang.py for Pahang, dl.py merge-qc for Penang; both outside this repository).",
  "seremban": {
   "visited": "2026-10-11", "place": "near Seremban, Negeri Sembilan", "state": "Negeri Sembilan",
   "prelocked": false,
@@ -27,5 +27,32 @@
   "locked": "2026-11-02 08:50", "scored": "2026-11-02 08:51-08:59",
   "lock_sha256": "0386602fcf92104f2e6346cb122e41093e254a460d294a9750db0bfed373818a",
   "lock_note_erratum": "prospective/pahang_lock_erratum.md"
+ },
+ "penang": {
+  "visited": "2026-11-06", "place": "Barat Daya district (Balik Pulau), Penang", "state": "Penang",
+  "access": "arranged by the author on site, without an introduction",
+  "prelocked": true, "prelock_created": "2026-10-27 14:01",
+  "prelock_sha256": "b5c45d39a5e80449eb65d73e8f9c2e7904e5c9e42433794b3e6779343654b496",
+  "photos_in_export": 113, "photos_assigned_to_trees": 109,
+  "trees": 8, "trees_note": "most trees too tall for symptoms to be photographed from the ground",
+  "odd_trees": 4, "odd_tree_photos": 54, "set_aside_before_scoring": 0, "images_annotated": 54,
+  "capture": "iPhone 16 Pro Max through the author's phone web app, which resizes to 1600 px on the long side and re-encodes as JPEG; stretched to 640 x 640 by the preparation step",
+  "prelabelled": true, "prelabel_model": "the 11-class product detector v1",
+  "prelabel_model_sha256": "50a84f911ed337bf0f6fb45c967ff681354b6f214c6d928105fb4859e3c2187a", "prelabel_conf": 0.25,
+  "qc_on_photos": 54, "qc_boxes_added": 705, "qc_boxes_removed": 28, "qc_boxes_relabelled": 6,
+  "merged_class_removed": 1, "weevil_damage_boxes_removed": 19,
+  "location_sharing_on": true, "separator_shots": true, "separator_shots_in_test_set": 3, "from_scratch_subset": false,
+  "export_archive": "penang_cea_odd.zip",
+  "export_archive_sha256": "c5bed4d2cfee6e455a8b20fa5a1534b630901588217c670f081c97ed9d1df521",
+  "locked": "2026-11-08 01:39", "scored": "2026-11-08 01:40-01:45",
+  "lock_sha256": "91983adca024d95c72e5bf68cd5843f724052edf1ffcdf985b45ef0b718e5154",
+  "deviations": ["eight trees photographed instead of about twenty, because of tree height", "all eight trees additionally scored as a post hoc analysis, decided before scoring", "all eight trees enter the next product-model training set, not only the even-numbered ones", "one box of the merged leaf-spot class removed rather than reassigned", "no from-scratch subset"],
+  "post_hoc_all_trees": "planned: prospective/posthoc_alltrees.py once the even-numbered trees are exported"
+ },
+ "klang": {
+  "prelocked": true, "prelock_created": "2026-11-05 11:41",
+  "prelock_sha256": "4a0a790a7355ab764559c8e752cdcc73a4a27306d49f4dc0dfe4137d7a0cfb43",
+  "place_planned": "Klang district, Selangor; the farm is at Jenjarom, Kuala Langat district, about 20 km south",
+  "note": "added after Pahang was scored, with the same predictions; a new farm in a state that contributed training farms, contrasted with Penang"
  }
 }

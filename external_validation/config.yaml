@@ -1,0 +1,66 @@
+# External validation config. Relative paths are relative to this file.
+# Everything in this file is hashed into lock.json. Use the IDENTICAL file on every machine.
+# Training recipe = the durian manuscript (Ultralytics 8.4.138, args.yaml of the main-study runs):
+#   imgsz 640, epochs 150, patience 50, optimizer auto, lr0 0.01, cos_lr false, close_mosaic 10, amp true,
+#   deterministic true; batch yolo11n 32, yolo11s 32, rtdetr-l 24.
+
+data_root: ./data            # convert.py --out must be <data_root>/<dataset>
+folds_root: ./folds
+runs_root: ./runs            # weights + Ultralytics logs (large)
+results_root: ./results      # one small json per scored test set
+prereg: ./prereg_external.md
+lock_file: ./lock.json
+
+split_seed: 0                # caps, val split, random split
+val_frac: 0.10               # share of TRAINING-group images used for early stopping / best.pt
+random_test_frac: 0.20       # random-split protocol: share of the pooled dev images used as test
+seeds: [0]                   # training seed (Ultralytics default)
+ultralytics_version: "8.4.138"   # run.py aborts if a different version is installed
+
+datasets:
+  gwhd:                      # NOT pre-registered: the author analysed GWHD 2021 before (see prereg, prior exposure)
+    enabled: false
+    imgsz: 640               # same as the main study (native images are 1024x1024)
+    cap_dev: null
+    cap_new: null
+    drop_empty: false
+    min_group_images: 10
+  rdd:                       # RDD2022: 7 country/device subsets, all dev
+    enabled: true
+    imgsz: 640
+    cap_dev: 1000            # per subset, sampled uniformly (keeps each subset's natural share of empty images);
+                             # 1,000 rather than 2,000 so that all runs fit in one week on the 12 GB GPU
+    drop_empty: false
+    min_group_images: 10
+    batch_override: {rtdetr-l: 8}   # RTX 3080 Ti 12 GB cannot hold rtdetr-l at 24; yolo11n/s keep 32
+  cct:                       # CCT-20: dev = ECCV18 train/cis locations, new = trans locations
+    enabled: true
+    imgsz: 640
+    cap_dev: 500             # per location, after one-frame-per-sequence
+    cap_new: 1000
+    drop_empty: true
+    min_group_images: 30
+
+detectors:                   # order = run order; batch sizes = main study
+  yolo11n:  {arch: yolo,   weights: yolo11n.pt,  batch: 32}
+  yolo11s:  {arch: yolo,   weights: yolo11s.pt,  batch: 32}
+  rtdetr-l: {arch: rtdetr, weights: rtdetr-l.pt, batch: 24}
+
+train:
+  epochs: 150
+  patience: 50
+  workers: 8
+  deterministic: true
+  extra: {}                  # any other model.train() arguments, applied to every run (e.g. cache: ram)
+
+eval:
+  conf: 0.001
+  iou: 0.7                   # NMS IoU; mAP50 matching IoU is 0.5
+
+predictions:
+  primary_detector: yolo11n
+  alpha: 0.05
+  e2_min_site_share: 0.5
+  bootstrap: 10000
+
+archives: []                 # empty because the datasets run on different machines; archive sha256 are in the prereg

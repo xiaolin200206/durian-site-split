@@ -31,3 +31,12 @@ __pycache__/
 # Pahang prospective test: the set-aside photograph stays in the repository (see pahang_lock_erratum.md)
 !prospective/pahang_setaside/
 !prospective/pahang_setaside/**
+
+# external validation: raw data, converted data, folds, weights and training runs stay on the servers
+external_validation/raw/
+external_validation/data/
+external_validation/folds/
+external_validation/runs/
+external_validation/weights/
+external_validation/lock.json
+external_validation/*.log

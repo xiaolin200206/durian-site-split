@@ -85,6 +85,7 @@ scripts/applied/
   per_class_transfer.py     per-class transfer table (no training)
 scripts/clean/              training scripts for the leave-one-farm-out runs
 verify_applied.py           the check above
+external_validation/        pre-registered replication on CCT-20 and RDD2022 (see its README)
 archive/withdrawn_methods_paper/   the earlier, broader manuscript (see below)
 ```
 
@@ -119,6 +120,17 @@ BreaKHis and UCI HAR, in a methodological manuscript ("Held-out unit
 variability overshadows architectural differences in clustered machine-learning
 benchmarks") that was withdrawn before review. Its manuscript, supplementary
 information, figures and README are in `archive/withdrawn_methods_paper/`, together with its verification script and result tables (archived, not maintained). The applied paper replaces it for the durian results.
+
+## External validation (pre-registered)
+
+`external_validation/` repeats the leave-one-site-out protocol, unchanged, on two public datasets from other
+domains that the author had not used before: CCT-20 camera traps (group = camera location, with ten further
+locations scored by a frozen model) and RDD2022 road damage (group = country / acquisition subset), with
+YOLO11n, YOLO11s and RT-DETR-L. Its predictions and decision rules are in
+`external_validation/prereg_external.md`; the lock of each machine is committed in
+`external_validation/locks/` before any of that dataset's test sets is scored, and
+`python external_validation/lock.py protocol --config external_validation/config.yaml` recomputes the protocol
+hash recorded in both locks. Results will be added to the same folder when the runs finish.
 
 ## Licence
 

@@ -22,8 +22,13 @@ different machines, so each has its own lock in `locks/`. Their **protocol hash*
 code) is the same, and anyone can recompute it from this folder:
 
 ```bash
-python lock.py protocol      # last line: PROTOCOL SHA-256: ...  (must equal "protocol_sha256" in locks/*.json)
+git checkout 2216e2b -- .    # the locked versions of the code (run in this folder)
+python lock.py protocol      # last line: PROTOCOL SHA-256: 8bc59a24...  (= "protocol_sha256" in locks/*.json)
+git checkout HEAD -- .       # back to the current code
 ```
+
+Code changed after the lock only through the amendments in **`DEVIATIONS.md`**; every result file names the
+changed files under `code_changed_since_lock`.
 
 The commit that added each lock file is its public timestamp. Every result file under `results/` records the
 root hash of the lock it was produced under, the GPU, driver and library versions, the batch size actually used,
@@ -34,6 +39,7 @@ out-of-memory error) in `report.md`.
 
 ```
 prereg_external.md   the pre-registration (predictions E1–E4, decision rules, deviations policy)
+DEVIATIONS.md        amendments made after the lock, with dates and reasons
 config.yaml          every setting; identical on both machines
 weights.sha256       SHA-256 of the COCO-pretrained Ultralytics weights used on both machines
 fetch_hf.py          RDD2022: download the pinned Hugging Face snapshot and verify every file

@@ -129,8 +129,10 @@ locations scored by a frozen model) and RDD2022 road damage (group = country / a
 YOLO11n, YOLO11s and RT-DETR-L. Its predictions and decision rules are in
 `external_validation/prereg_external.md`; the lock of each machine is committed in
 `external_validation/locks/` before any of that dataset's test sets is scored, and
-`python external_validation/lock.py protocol --config external_validation/config.yaml` recomputes the protocol
-hash recorded in both locks. Results will be added to the same folder when the runs finish.
+`python external_validation/lock.py protocol --config external_validation/config.yaml`, run on the locked commit
+`2216e2b`, recomputes the protocol hash recorded in both locks. Changes made after the lock are listed with
+their reasons in `external_validation/DEVIATIONS.md`. Results will be added to the same folder when the runs
+finish.
 
 ## Licence
 

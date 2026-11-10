@@ -267,6 +267,13 @@ def main():
                    for r in rows if r.get("batch_used") is not None and r.get("batch_used") != r.get("batch_configured")})
     if bchg:
         lines.append(f"Deviation to report: out-of-memory batch reduction in {len(bchg)} run(s): {'; '.join(bchg)}\n")
+    nanr = sorted({f"{r['dataset']}/{r['detector']}/{r['protocol']}_{r['fold']}: NaN from epoch "
+                   f"{r.get('first_nan_epoch')}, best epoch {r.get('best_epoch') or '?'}"
+                   + (", training stopped (amendment 1)" if r.get("training_terminated") else "")
+                   for r in rows if r.get("first_nan_epoch") is not None})
+    if nanr:
+        lines.append(f"Training loss became NaN in {len(nanr)} run(s); best.pt (validation) was scored: "
+                     f"{'; '.join(nanr)}\n")
     changed = sorted({c for r in rows for c in r.get("code_changed_since_lock", [])})
     if changed:
         lines.append(f"Deviation to report: code changed after the lock: {', '.join(changed)}\n")

@@ -6,13 +6,19 @@
 
 `run` refuses to start unless lock.json verifies. It is safe to kill and restart: finished
 results are skipped and interrupted trainings resume from last.pt. Pilot never touches a test set.
+
+Amendment 1 (2026-11-10, see DEVIATIONS.md): a training whose loss becomes NaN and that Ultralytics
+cannot recover (RuntimeError) is treated as finished at that point and its best validation checkpoint
+(best.pt) is scored; such a training is never resumed. The first NaN epoch and the best epoch are recorded.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import datetime as dt
+import gc
 import json
+import math
 import shutil
 import time
 from pathlib import Path
@@ -84,6 +90,56 @@ def _epochs_done(rd: Path) -> int:
         return max(0, sum(1 for _ in f) - 1)
 
 
+# Ultralytics 8.4.138 raises RuntimeError with these messages when NaN recovery fails (engine/trainer.py)
+NAN_ERRORS = ("NaN persisted", "corrupted with NaN/Inf")
+
+
+def _first_nan_epoch(rd: Path):
+    """First epoch (1-based, as logged) whose training loss in results.csv is not finite, else None."""
+    p = rd / "results.csv"
+    if not p.exists():
+        return None
+    with open(p) as f:
+        for row in csv.DictReader(f):
+            row = {k.strip(): (v or "").strip() for k, v in row.items() if k}
+            for k, v in row.items():
+                if k.startswith("train/"):
+                    try:
+                        bad = not math.isfinite(float(v))
+                    except ValueError:
+                        bad = True
+                    if bad:
+                        return int(float(row["epoch"]))
+    return None
+
+
+def _ckpt_epoch(p: Path):
+    """1-based epoch stored in an unstripped checkpoint, None for a stripped one."""
+    import torch
+
+    e = torch.load(p, map_location="cpu", weights_only=False).get("epoch", -1)
+    return e + 1 if e is not None and e >= 0 else None
+
+
+def _train_guarded(fn, rd: Path):
+    """Run an Ultralytics training; return 'nan_divergence' if it stopped on unrecoverable NaN (amendment 1)."""
+    try:
+        fn()
+        return None
+    except RuntimeError as e:
+        if not any(m in str(e) for m in NAN_ERRORS) or not (rd / "weights" / "best.pt").exists():
+            raise
+        print(f"  Ultralytics stopped this training: {e}")
+        gc.collect()
+        try:
+            import torch
+
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+        return "nan_divergence"
+
+
 def _ckpt_state(p: Path) -> str:
     import torch
 
@@ -111,14 +167,19 @@ def train(cfg, r, device, epochs=None, rd=None):
     tcfg, dcfg = cfg["train"], cfg["datasets"][ds]
     t0 = time.time()
     state = _ckpt_state(last) if last.exists() else None
-    if state == "finished":
+    terminated = None
+    if state == "resumable" and _first_nan_epoch(rd) is not None and best.exists():
+        # amendment 1: a training that went NaN and stopped is not resumed (its last.pt is corrupted)
+        terminated = "nan_divergence"
+        print(f"  training in {rd} diverged (NaN loss from epoch {_first_nan_epoch(rd)}); not resumed, scoring best.pt")
+    elif state == "finished":
         # Ultralytics strips the optimizer when a training ends (incl. early stopping). Calling
         # resume on such a checkpoint silently starts a NEW training on the default dataset, so never do it.
         print(f"  training already finished in {rd} (stripped checkpoint)")
     elif state == "resumable":
         print(f"  resuming interrupted training in {rd}")
-        _model(cfg, det, last).train(resume=True, device=device)
-        if _ckpt_state(last) != "finished":
+        terminated = _train_guarded(lambda: _model(cfg, det, last).train(resume=True, device=device), rd)
+        if terminated is None and _ckpt_state(last) != "finished":
             die(f"resume did not finish {rd}; inspect it before continuing")
     else:
         rd.parent.mkdir(parents=True, exist_ok=True)
@@ -128,7 +189,7 @@ def train(cfg, r, device, epochs=None, rd=None):
                     project=str(rd.parent), name=rd.name, exist_ok=True, plots=False, verbose=False)
         args.update(tcfg.get("extra") or {})
         args.update(cfg["detectors"][det].get("train_extra") or {})
-        _model(cfg, det, cfg["detectors"][det]["weights"]).train(**args)
+        terminated = _train_guarded(lambda: _model(cfg, det, cfg["detectors"][det]["weights"]).train(**args), rd)
     w = best if best.exists() else last
     if not w.exists():
         die(f"training produced no weights in {rd}")
@@ -140,6 +201,8 @@ def train(cfg, r, device, epochs=None, rd=None):
         done.write_text(json.dumps({"finished_utc": _now(), "epochs_completed": _epochs_done(rd),
                                     "wall_seconds_this_session": round(time.time() - t0, 1),
                                     "batch_configured": want, "batch_used": used,
+                                    "terminated": terminated, "first_nan_epoch": _first_nan_epoch(rd),
+                                    "best_epoch": _ckpt_epoch(w) if terminated else None,
                                     "weights": str(w), "weights_sha256": sha256_file(w)}, indent=2))
     return w
 
@@ -163,7 +226,8 @@ def evaluate(cfg, r, test, info, weights, device, lockrec):
         "ap50_per_class": per_class, "n_test_images": info["images"], "n_test_boxes": info["boxes"],
         "n_train": r["n_train"], "n_val": r["n_val"], "epochs_completed": done["epochs_completed"],
         "batch_configured": done.get("batch_configured"), "batch_used": done.get("batch_used"),
-        "weights_sha256": done["weights_sha256"], "eval_utc": _now(),
+        "training_terminated": done.get("terminated"), "first_nan_epoch": done.get("first_nan_epoch"),
+        "best_epoch": done.get("best_epoch"), "weights_sha256": done["weights_sha256"], "eval_utc": _now(),
         "lock_root_sha256": lockrec["root_sha256"], "lock_created_utc": lockrec["created_utc"],
         "lock_protocol_sha256": lockrec.get("protocol_sha256"),
         "code_changed_since_lock": lockrec.get("code_changed_since_lock", []), "environment": env_info(),

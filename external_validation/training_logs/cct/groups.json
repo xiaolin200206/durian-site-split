@@ -1,0 +1,102 @@
+{
+  "loc0": {
+    "role": "new",
+    "images": 691,
+    "boxes": 734
+  },
+  "loc100": {
+    "role": "new",
+    "images": 1000,
+    "boxes": 1068
+  },
+  "loc105": {
+    "role": "new",
+    "images": 660,
+    "boxes": 707
+  },
+  "loc108": {
+    "role": "dev",
+    "images": 303,
+    "boxes": 313
+  },
+  "loc115": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 568
+  },
+  "loc120": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 518
+  },
+  "loc125": {
+    "role": "new",
+    "images": 556,
+    "boxes": 601
+  },
+  "loc130": {
+    "role": "new",
+    "images": 417,
+    "boxes": 429
+  },
+  "loc28": {
+    "role": "new",
+    "images": 377,
+    "boxes": 387
+  },
+  "loc33": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 519
+  },
+  "loc38": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 504
+  },
+  "loc40": {
+    "role": "new",
+    "images": 265,
+    "boxes": 286
+  },
+  "loc43": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 526
+  },
+  "loc46": {
+    "role": "new",
+    "images": 1000,
+    "boxes": 1010
+  },
+  "loc51": {
+    "role": "dev",
+    "images": 363,
+    "boxes": 366
+  },
+  "loc61": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 546
+  },
+  "loc7": {
+    "role": "new",
+    "images": 520,
+    "boxes": 531
+  },
+  "loc78": {
+    "role": "new",
+    "images": 655,
+    "boxes": 671
+  },
+  "loc88": {
+    "role": "dev",
+    "images": 500,
+    "boxes": 523
+  },
+  "loc90": {
+    "role": "dev",
+    "images": 290,
+    "boxes": 294
+  }
+}

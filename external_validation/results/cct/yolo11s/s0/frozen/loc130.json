@@ -1,0 +1,40 @@
+{
+  "dataset": "cct",
+  "protocol": "frozen",
+  "fold": "frozen",
+  "test": "loc130",
+  "test_group": "loc130",
+  "test_role": "new",
+  "detector": "yolo11s",
+  "seed": 0,
+  "map50": 0.8744428691700864,
+  "map50_95": 0.5270722927068345,
+  "precision": 0.9054363054826648,
+  "recall": 0.8181818181818182,
+  "ap50_per_class": {
+    "animal": 0.8744428691700864
+  },
+  "n_test_images": 417,
+  "n_test_boxes": 429,
+  "n_train": 4010,
+  "n_val": 446,
+  "epochs_completed": 112,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights_sha256": "58c310f577d5726b2905d40e7a7b1f1d18c1e3c28e80a1257da83ce546c7e4c3",
+  "eval_utc": "2026-11-10T06:55:03+00:00",
+  "lock_root_sha256": "11eded11be4d67f96e0894e442ab1c49c73de3a908423815907c45aea9e913a8",
+  "lock_created_utc": "2026-11-09T14:01:00+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [],
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.12.1+cu130",
+    "cuda": "13.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ]
+  }
+}

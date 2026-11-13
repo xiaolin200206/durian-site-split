@@ -1,0 +1,9 @@
+{
+  "finished_utc": "2026-11-09T21:23:24+00:00",
+  "epochs_completed": 150,
+  "wall_seconds_this_session": 3681.3,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/yolo11n/s0/loso_United_States/weights/best.pt",
+  "weights_sha256": "fbe17d1841552a4af8ebd808a28db155144eb3027cf8b71f62d5fd5117fe94ad"
+}

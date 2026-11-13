@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-10T14:55:33+00:00",
+  "epochs_completed": 150,
+  "wall_seconds_this_session": 3787.0,
+  "batch_configured": 8,
+  "batch_used": 8,
+  "terminated": null,
+  "first_nan_epoch": null,
+  "best_epoch": null,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/rtdetr-l/s0/loso_China_Drone/weights/best.pt",
+  "weights_sha256": "08af126adfa64bf1ff7a47d4643cd48ffecb168852a686fecea9da7a40f6338a"
+}

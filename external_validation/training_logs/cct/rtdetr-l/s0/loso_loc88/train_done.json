@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-11T04:05:10+00:00",
+  "epochs_completed": 57,
+  "wall_seconds_this_session": 7353.7,
+  "batch_configured": 24,
+  "batch_used": 24,
+  "terminated": null,
+  "first_nan_epoch": 12,
+  "best_epoch": null,
+  "weights": "/root/rivermind-data/extval/runs/cct/rtdetr-l/s0/loso_loc88/weights/best.pt",
+  "weights_sha256": "92763dab09d7b7e9e903a915bec2cba92c81301a7ed6802ca2f8dbe4beb1060f"
+}

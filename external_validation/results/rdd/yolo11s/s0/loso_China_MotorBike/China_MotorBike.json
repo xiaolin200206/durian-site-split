@@ -1,0 +1,43 @@
+{
+  "dataset": "rdd",
+  "protocol": "loso",
+  "fold": "China_MotorBike",
+  "test": "China_MotorBike",
+  "test_group": "China_MotorBike",
+  "test_role": "dev",
+  "detector": "yolo11s",
+  "seed": 0,
+  "map50": 0.26006347947710856,
+  "map50_95": 0.1137511381804138,
+  "precision": 0.3455088138169024,
+  "recall": 0.3214729894799791,
+  "ap50_per_class": {
+    "D00": 0.3322318218538818,
+    "D10": 0.3605843709643646,
+    "D20": 0.3208009327311621,
+    "D40": 0.02663679235902577
+  },
+  "n_test_images": 1000,
+  "n_test_boxes": 2387,
+  "n_train": 5400,
+  "n_val": 600,
+  "epochs_completed": 123,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights_sha256": "a917ede2e08996c9b42ce8afce52fa939e25d3e67cc66e488219aa74de919ac8",
+  "eval_utc": "2026-11-10T00:37:11+00:00",
+  "lock_root_sha256": "4182b7727bf50e2d9e665863c89efd2a41256dd7e9251adcc77ace021c07b111",
+  "lock_created_utc": "2026-11-09T14:40:07+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti"
+    ]
+  }
+}

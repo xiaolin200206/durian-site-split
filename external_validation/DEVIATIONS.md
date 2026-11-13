@@ -63,3 +63,20 @@ protocol --config external_validation/config.yaml`, which prints `8bc59a24…`.
 E2 are also reported without RT-DETR-L, and with RT-DETR-L restricted to runs whose loss never became NaN.
 These analyses are labelled exploratory. The pre-registered analyses, which include every RT-DETR-L run, remain
 the primary result.
+
+## Note added after scoring (12 November 2026): non-finite loss in every RT-DETR-L training on CCT-20
+
+Amendment 1 flagged one training as stopped (`training_terminated`). Every result file also records
+`first_nan_epoch`, and `report.md` lists it: all 12 RT-DETR-L trainings on CCT-20 developed a non-finite
+training loss (first epoch 4–70; 11 of 12 within 36 epochs). Only loc108 was stopped by an Ultralytics error;
+in the other 11 Ultralytics continued without raising an error until early stopping (patience 50) ended the
+run, so `training_terminated` is empty for them. The scored `best.pt` (highest validation fitness,
+0.1 × mAP50 + 0.9 × mAP50-95) came from epochs 1–30, and from the first ten epochs in 8 of 12 runs; the frozen
+model scored on the ten new locations comes from epoch 1. Per-run epochs are in
+`training_logs/cct/rtdetr-l/s0/*/results.csv`.
+
+Consequences. The pre-registered analyses keep every RT-DETR-L run, as Section 9 requires. The declared
+exploratory analysis "RT-DETR-L restricted to runs whose loss never became NaN" is empty on CCT-20. The
+exploratory analysis without RT-DETR-L gives a site share of 96.1% and a detector share of 1.7% on CCT-20
+(pre-registered, all three detectors: 73.2% and 16.2%). E3 and E4 use the primary detector (YOLO11n) and are
+unaffected. No RDD2022 training developed a non-finite loss.

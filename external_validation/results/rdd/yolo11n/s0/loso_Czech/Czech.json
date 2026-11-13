@@ -1,0 +1,42 @@
+{
+  "dataset": "rdd",
+  "protocol": "loso",
+  "fold": "Czech",
+  "test": "Czech",
+  "test_group": "Czech",
+  "test_role": "dev",
+  "detector": "yolo11n",
+  "seed": 0,
+  "map50": 0.1268184694022945,
+  "map50_95": 0.03902214732011334,
+  "precision": 0.2775815223140818,
+  "recall": 0.17322893779181545,
+  "ap50_per_class": {
+    "D00": 0.18691671192151688,
+    "D10": 0.12547890235874365,
+    "D20": 0.068059793926623
+  },
+  "n_test_images": 1000,
+  "n_test_boxes": 503,
+  "n_train": 5400,
+  "n_val": 600,
+  "epochs_completed": 150,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights_sha256": "109a79ae13bb74d9498ce75be2a0913636312db5802876bafc85bf20015d7a42",
+  "eval_utc": "2026-11-09T17:25:29+00:00",
+  "lock_root_sha256": "4182b7727bf50e2d9e665863c89efd2a41256dd7e9251adcc77ace021c07b111",
+  "lock_created_utc": "2026-11-09T14:40:07+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "dataset": "rdd",
+  "protocol": "loso",
+  "fold": "China_MotorBike",
+  "test": "China_MotorBike",
+  "test_group": "China_MotorBike",
+  "test_role": "dev",
+  "detector": "rtdetr-l",
+  "seed": 0,
+  "map50": 0.3032748503814026,
+  "map50_95": 0.1387647440166131,
+  "precision": 0.4199974072161003,
+  "recall": 0.32048593124905433,
+  "ap50_per_class": {
+    "D00": 0.40249943872249516,
+    "D10": 0.44194946370068333,
+    "D20": 0.33617390363161276,
+    "D40": 0.03247659547081933
+  },
+  "n_test_images": 1000,
+  "n_test_boxes": 2387,
+  "n_train": 5400,
+  "n_val": 600,
+  "epochs_completed": 109,
+  "batch_configured": 8,
+  "batch_used": 8,
+  "training_terminated": null,
+  "first_nan_epoch": null,
+  "best_epoch": null,
+  "weights_sha256": "4fdd548888eb9f0a8dda48653b1900ab1838f1a881f0daafa4816773d1214b65",
+  "eval_utc": "2026-11-10T20:34:36+00:00",
+  "lock_root_sha256": "4182b7727bf50e2d9e665863c89efd2a41256dd7e9251adcc77ace021c07b111",
+  "lock_created_utc": "2026-11-09T14:40:07+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [
+    "code/analyze.py",
+    "code/run.py"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti"
+    ]
+  }
+}

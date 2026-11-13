@@ -7,8 +7,14 @@ trained on. This repository measures what that costs, and how a limited
 field-collection budget should be spent to reduce it, on 827 lesion-annotated
 photographs from eight commercial farms in Peninsular Malaysia and 281 from two
 orchards in Sabah, every image tagged with its farm. It then tests the farm-level
-figures prospectively on two farms photographed after the analysis, against
-predictions locked before scoring (see *Prospective tests* below).
+figures prospectively on farms photographed after the analysis, against
+predictions locked before scoring (see *Prospective tests* below), and replicates
+the protocol under a pre-registration on two public datasets (see *External
+validation* below).
+
+**Numbers for the current manuscript:** `python scripts/nmi/derive_numbers.py` recomputes every number the
+Nature Machine Intelligence version adds (replication, forecast coverage, three prospective farms) into
+`results_applied/nmi_numbers.json`; `python scripts/nmi/make_figures.py <out_dir>` redraws its figures from that file.
 
 ## Reproduce every number
 
@@ -86,6 +92,9 @@ scripts/applied/
 scripts/clean/              training scripts for the leave-one-farm-out runs
 verify_applied.py           the check above
 external_validation/        pre-registered replication on CCT-20 and RDD2022 (see its README)
+  results/                  one json per scored test set; report.md, summary.json, all_scores.csv
+  training_logs/            per-run results.csv, args.yaml, train_done.json (no weights)
+scripts/nmi/                derive_numbers.py and make_figures.py for the Nature Machine Intelligence version
 archive/withdrawn_methods_paper/   the earlier, broader manuscript (see below)
 ```
 
@@ -131,12 +140,18 @@ YOLO11n, YOLO11s and RT-DETR-L. Its predictions and decision rules are in
 `external_validation/locks/` before any of that dataset's test sets is scored, and
 `python external_validation/lock.py protocol --config external_validation/config.yaml`, run on the locked commit
 `2216e2b`, recomputes the protocol hash recorded in both locks. Changes made after the lock are listed with
-their reasons in `external_validation/DEVIATIONS.md`. Results will be added to the same folder when the runs
-finish.
+their reasons in `external_validation/DEVIATIONS.md`.
+
+Results (`external_validation/results/report.md`, written by `python analyze.py --config config.yaml`, which
+needs the fold manifests from the servers): E1 supported on both datasets (random split above the LOSO mean
+for every detector; CCT-20 lower by 8–16%, RDD2022 by 67–71%); E2 supported on both (site share 73.2% and
+96.6%); E3 consistent on CCT-20 (8 of 10 new locations inside the YOLO11n LOSO range, nominal 82%); E4 not
+supported (8 of 10 below the random split, one-sided p = 0.055). All 12 RT-DETR-L trainings on CCT-20
+developed a non-finite loss; see `DEVIATIONS.md`.
 
 ## Licence
 
-Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo deposit, including the prospective test sets).
+Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo): the corpus at https://doi.org/10.5281/zenodo.22030623 and the prospective test sets at https://doi.org/10.5281/zenodo.24185350 (this DOI always resolves to the latest version; later sites are added as new versions).
 
 ## Prospective tests
 
@@ -156,8 +171,8 @@ than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P
 No farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
 held-out-farm range, Bentong and Penang in the lower part. P3 failed at Bentong and again at Penang: at new
 farms the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
-less than the farms differed from one another (0.168). The manuscript under review reports Seremban and
-Bentong; Penang and later sites were scored after submission. Lock files, per-model scores and scripts are in
+less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the current version reports all three. Klang was not visited on its planned date (access not confirmed); Klang, Malacca and Johor
+remain pre-registered and will be reported against the locked predictions if scored. Lock files, per-model scores and scripts are in
 `prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
 the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
 figures and verdicts; if the test-set folders are not in `prospective/`, set `PROSPECTIVE_DATA` to the folder

@@ -1,0 +1,48 @@
+{
+  "dataset": "rdd",
+  "protocol": "loso",
+  "fold": "United_States",
+  "test": "United_States",
+  "test_group": "United_States",
+  "test_role": "dev",
+  "detector": "rtdetr-l",
+  "seed": 0,
+  "map50": 0.41688262074944693,
+  "map50_95": 0.19852452826062444,
+  "precision": 0.503974712979997,
+  "recall": 0.4551647132704964,
+  "ap50_per_class": {
+    "D00": 0.4650227860115572,
+    "D10": 0.42997616498579416,
+    "D20": 0.35564891125098946
+  },
+  "n_test_images": 1000,
+  "n_test_boxes": 2300,
+  "n_train": 5400,
+  "n_val": 600,
+  "epochs_completed": 118,
+  "batch_configured": 8,
+  "batch_used": 8,
+  "training_terminated": null,
+  "first_nan_epoch": null,
+  "best_epoch": null,
+  "weights_sha256": "b6dcef2c1f198c222f879b3af19a96ff5967117a4cd938dd036a213a6b86c885",
+  "eval_utc": "2026-11-12T04:59:27+00:00",
+  "lock_root_sha256": "4182b7727bf50e2d9e665863c89efd2a41256dd7e9251adcc77ace021c07b111",
+  "lock_created_utc": "2026-11-09T14:40:07+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [
+    "code/analyze.py",
+    "code/run.py"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "gpu": [
+      "NVIDIA GeForce RTX 3080 Ti"
+    ]
+  }
+}

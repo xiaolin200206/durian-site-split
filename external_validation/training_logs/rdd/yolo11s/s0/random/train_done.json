@@ -1,0 +1,9 @@
+{
+  "finished_utc": "2026-11-10T07:07:32+00:00",
+  "epochs_completed": 137,
+  "wall_seconds_this_session": 3695.6,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/yolo11s/s0/random/weights/best.pt",
+  "weights_sha256": "a0a09cb3e85d62832b5f46d6494f6fce626f4b202eaa6d77a042a5a8c32fc9c0"
+}

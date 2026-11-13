@@ -1,0 +1,46 @@
+{
+  "dataset": "cct",
+  "protocol": "loso",
+  "fold": "loc108",
+  "test": "loc108",
+  "test_group": "loc108",
+  "test_role": "dev",
+  "detector": "rtdetr-l",
+  "seed": 0,
+  "map50": 0.8086128979246887,
+  "map50_95": 0.39503345595773315,
+  "precision": 0.8283226989756295,
+  "recall": 0.7571884984025559,
+  "ap50_per_class": {
+    "animal": 0.8086128979246887
+  },
+  "n_test_images": 303,
+  "n_test_boxes": 313,
+  "n_train": 3738,
+  "n_val": 415,
+  "epochs_completed": 43,
+  "batch_configured": 24,
+  "batch_used": 24,
+  "training_terminated": "nan_divergence",
+  "first_nan_epoch": 12,
+  "best_epoch": 10,
+  "weights_sha256": "1dcb3c8797ff6dd62195fcb47daf5f7672963ce239a9e03f2785bcc6c96df127",
+  "eval_utc": "2026-11-10T13:54:23+00:00",
+  "lock_root_sha256": "11eded11be4d67f96e0894e442ab1c49c73de3a908423815907c45aea9e913a8",
+  "lock_created_utc": "2026-11-09T14:01:00+00:00",
+  "lock_protocol_sha256": "8bc59a24a5f69b08faf5933e8f527ef7feec444f4970ace3fe06a467e4e9f58a",
+  "code_changed_since_lock": [
+    "code/analyze.py",
+    "code/run.py"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+    "ultralytics": "8.4.138",
+    "torch": "2.12.1+cu130",
+    "cuda": "13.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ]
+  }
+}

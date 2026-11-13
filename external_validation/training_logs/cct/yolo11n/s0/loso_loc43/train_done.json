@@ -1,0 +1,9 @@
+{
+  "finished_utc": "2026-11-09T17:58:39+00:00",
+  "epochs_completed": 150,
+  "wall_seconds_this_session": 2569.1,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights": "/root/rivermind-data/extval/runs/cct/yolo11n/s0/loso_loc43/weights/best.pt",
+  "weights_sha256": "1167aa3bfd11e07e9c4ce3ad7c5807f3fa825efea4695c79d8a8e126413d1541"
+}

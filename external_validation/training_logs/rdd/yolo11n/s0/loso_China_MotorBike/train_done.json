@@ -1,0 +1,9 @@
+{
+  "finished_utc": "2026-11-09T16:28:27+00:00",
+  "epochs_completed": 138,
+  "wall_seconds_this_session": 3156.9,
+  "batch_configured": 32,
+  "batch_used": 32,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/yolo11n/s0/loso_China_MotorBike/weights/best.pt",
+  "weights_sha256": "232f65c4c1118f136478b10e1bcd6835217a3014c10839779a0d3bd1c9a4b6aa"
+}

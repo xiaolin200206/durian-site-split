@@ -1,0 +1,229 @@
+{
+  "rdd": {
+    "K_dev": 7,
+    "detectors": [
+      "yolo11n",
+      "yolo11s",
+      "rtdetr-l"
+    ],
+    "E1": {
+      "per_detector": {
+        "yolo11n": {
+          "complete": true,
+          "random": 0.5792532285756536,
+          "loso_mean": 0.17244703906775577,
+          "loso_mean_ci95": [
+            0.09086414819281453,
+            0.2661683899955027
+          ],
+          "ratio": 3.359021017160292,
+          "holds": true
+        },
+        "yolo11s": {
+          "complete": true,
+          "random": 0.5840124794028843,
+          "loso_mean": 0.16917266078401574,
+          "loso_mean_ci95": [
+            0.09418636790049185,
+            0.250919008641611
+          ],
+          "ratio": 3.4521681972508445,
+          "holds": true
+        },
+        "rtdetr-l": {
+          "complete": true,
+          "random": 0.5787717400249431,
+          "loso_mean": 0.1906894995629608,
+          "loso_mean_ci95": [
+            0.10569287630526744,
+            0.28715472288203303
+          ],
+          "ratio": 3.0351526505204736,
+          "holds": true
+        }
+      },
+      "verdict": "SUPPORTED"
+    },
+    "E2": {
+      "group_share": 0.9664062237674308,
+      "detector_share": 0.004215548210415802,
+      "residual_share": 0.029378228022153344,
+      "ss_group_share": 0.9739321791606331,
+      "ss_detector_share": 0.00652781405721539,
+      "ss_residual_share": 0.019540006782151516,
+      "detectors": [
+        "yolo11n",
+        "yolo11s",
+        "rtdetr-l"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "E3_internal": {
+      "yolo11n": {
+        "inside": 5,
+        "n": 7,
+        "observed": 0.7142857142857143,
+        "nominal": 0.7142857142857143
+      },
+      "yolo11s": {
+        "inside": 5,
+        "n": 7,
+        "observed": 0.7142857142857143,
+        "nominal": 0.7142857142857143
+      },
+      "rtdetr-l": {
+        "inside": 5,
+        "n": 7,
+        "observed": 0.7142857142857143,
+        "nominal": 0.7142857142857143
+      }
+    }
+  },
+  "cct": {
+    "K_dev": 10,
+    "detectors": [
+      "yolo11n",
+      "yolo11s",
+      "rtdetr-l"
+    ],
+    "E1": {
+      "per_detector": {
+        "yolo11n": {
+          "complete": true,
+          "random": 0.9257415330015147,
+          "loso_mean": 0.8241349276999259,
+          "loso_mean_ci95": [
+            0.745607458094176,
+            0.8797274974245751
+          ],
+          "ratio": 1.123288798819827,
+          "holds": true
+        },
+        "yolo11s": {
+          "complete": true,
+          "random": 0.917984580638725,
+          "loso_mean": 0.8465206868489062,
+          "loso_mean_ci95": [
+            0.7770095639454221,
+            0.8968595604618075
+          ],
+          "ratio": 1.084420729345477,
+          "holds": true
+        },
+        "rtdetr-l": {
+          "complete": true,
+          "random": 0.8938168490582349,
+          "loso_mean": 0.7489894923814986,
+          "loso_mean_ci95": [
+            0.6755929825784219,
+            0.8048124861100586
+          ],
+          "ratio": 1.1933636695172332,
+          "holds": true
+        }
+      },
+      "verdict": "SUPPORTED"
+    },
+    "E2": {
+      "group_share": 0.7321512829650753,
+      "detector_share": 0.16220377180318424,
+      "residual_share": 0.1056449452317405,
+      "ss_group_share": 0.7945619579119066,
+      "ss_detector_share": 0.13251201932922968,
+      "ss_residual_share": 0.07292602275886367,
+      "detectors": [
+        "yolo11n",
+        "yolo11s",
+        "rtdetr-l"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    "E3_internal": {
+      "yolo11n": {
+        "inside": 8,
+        "n": 10,
+        "observed": 0.8,
+        "nominal": 0.8
+      },
+      "yolo11s": {
+        "inside": 8,
+        "n": 10,
+        "observed": 0.8,
+        "nominal": 0.8
+      },
+      "rtdetr-l": {
+        "inside": 8,
+        "n": 10,
+        "observed": 0.8,
+        "nominal": 0.8
+      }
+    },
+    "E3": {
+      "per_detector": {
+        "yolo11n": {
+          "interval": [
+            0.5106120459078268,
+            0.9260304458377916
+          ],
+          "inside": 8,
+          "n": 10,
+          "observed": 0.8,
+          "nominal": 0.8181818181818182,
+          "p_lower": 0.5668346278077725,
+          "consistent": true,
+          "known_inside": 0
+        },
+        "yolo11s": {
+          "interval": [
+            0.5714317877321502,
+            0.9475004111045358
+          ],
+          "inside": 9,
+          "n": 10,
+          "observed": 0.9,
+          "nominal": 0.8181818181818182,
+          "p_lower": 0.865569367250688,
+          "consistent": true,
+          "known_inside": 0
+        },
+        "rtdetr-l": {
+          "interval": [
+            0.4823201265984354,
+            0.8575725308248101
+          ],
+          "inside": 9,
+          "n": 10,
+          "observed": 0.9,
+          "nominal": 0.8181818181818182,
+          "p_lower": 0.865569367250688,
+          "consistent": true,
+          "known_inside": 0
+        }
+      },
+      "verdict": "CONSISTENT"
+    },
+    "E4": {
+      "per_detector": {
+        "yolo11n": {
+          "below": 8,
+          "n": 10,
+          "p": 0.0546875,
+          "random": 0.9257415330015147
+        },
+        "yolo11s": {
+          "below": 6,
+          "n": 10,
+          "p": 0.376953125,
+          "random": 0.917984580638725
+        },
+        "rtdetr-l": {
+          "below": 10,
+          "n": 10,
+          "p": 0.0009765625,
+          "random": 0.8938168490582349
+        }
+      },
+      "verdict": "NOT SUPPORTED"
+    }
+  }
+}

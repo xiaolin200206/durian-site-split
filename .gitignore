@@ -40,3 +40,5 @@ external_validation/runs/
 external_validation/weights/
 external_validation/lock.json
 external_validation/*.log
+
+nmi_figures/

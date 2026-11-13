@@ -1,0 +1,37 @@
+{
+  "China_Drone": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 1564
+  },
+  "China_MotorBike": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 2387
+  },
+  "Czech": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 503
+  },
+  "India": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 652
+  },
+  "Japan": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 2184
+  },
+  "Norway": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 1473
+  },
+  "United_States": {
+    "role": "dev",
+    "images": 1000,
+    "boxes": 2300
+  }
+}

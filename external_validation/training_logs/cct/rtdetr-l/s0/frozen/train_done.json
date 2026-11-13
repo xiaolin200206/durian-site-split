@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-11T10:21:48+00:00",
+  "epochs_completed": 51,
+  "wall_seconds_this_session": 7986.9,
+  "batch_configured": 24,
+  "batch_used": 24,
+  "terminated": null,
+  "first_nan_epoch": 5,
+  "best_epoch": null,
+  "weights": "/root/rivermind-data/extval/runs/cct/rtdetr-l/s0/frozen/weights/best.pt",
+  "weights_sha256": "28a4fcee46ef48b41facf3fdebbd06d6467aabb2bf5b59c14b90c989f94e1e54"
+}

@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-12T11:01:43+00:00",
+  "epochs_completed": 124,
+  "wall_seconds_this_session": 21736.3,
+  "batch_configured": 8,
+  "batch_used": 8,
+  "terminated": null,
+  "first_nan_epoch": null,
+  "best_epoch": null,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/rtdetr-l/s0/random/weights/best.pt",
+  "weights_sha256": "40f10fbef4872c2e5ac0b3f453d904db736803a4d82aab2a7d14c7396d88ec43"
+}

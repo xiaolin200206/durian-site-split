@@ -1,0 +1,12 @@
+{
+  "finished_utc": "2026-11-11T16:18:12+00:00",
+  "epochs_completed": 117,
+  "wall_seconds_this_session": 21914.0,
+  "batch_configured": 8,
+  "batch_used": 8,
+  "terminated": null,
+  "first_nan_epoch": null,
+  "best_epoch": null,
+  "weights": "/root/autodl-tmp/extval/runs/rdd/rtdetr-l/s0/loso_Japan/weights/best.pt",
+  "weights_sha256": "375d9c5230e9e41cb776cbd034c367260f89af091f3585c7569890e92a7a0222"
+}

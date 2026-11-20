@@ -22,16 +22,16 @@ prelocked before the visit, so the predictions and model hashes are fixed before
 | Bentong (Pahang) | 2026-10-30 | 2026-10-26 | 2026-11-02 | 169 images, 8 odd-numbered trees | 0.130 | 0.052 | held | held | **not held** | held |
 | Balik Pulau (Penang) | 2026-11-06 | 2026-10-27 | 2026-11-08 | 54 images, 4 odd-numbered trees | 0.154 | 0.067 | held | held | **not held** | held |
 | Malacca | — | 2026-10-27 | — | — | — | — | | | | |
-| Johor | — | 2026-10-27 | — | — | — | — | | | | |
+| Bukit Gambir (Tangkak, Johor) | 2026-11-19 | 2026-10-27 | 2026-11-20 | 114 images, 6 odd-numbered trees | 0.132 | 0.028 | held | held | held | held |
 | Klang (Selangor) | — | 2026-11-05 | — | — | — | — | | | | |
 
-| Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Bentong | Penang |
-|---|---|---|---|---|---|
-| YOLO11n (primary) | 0.428 | 0.223 | 0.298 | 0.130 | 0.154 |
-| YOLO11s | 0.462 | 0.214 | 0.300 | 0.149 | 0.167 |
-| YOLO11m | 0.465 | 0.233 | 0.312 | 0.164 | 0.179 |
-| YOLO11l | 0.472 | 0.236 | 0.339 | 0.179 | 0.221 |
-| RT-DETR-L | 0.499 | 0.221 | 0.329 | 0.127 | 0.165 |
+| Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Bentong | Penang | Johor |
+|---|---|---|---|---|---|---|
+| YOLO11n (primary) | 0.428 | 0.223 | 0.298 | 0.130 | 0.154 | 0.132 |
+| YOLO11s | 0.462 | 0.214 | 0.300 | 0.149 | 0.167 | 0.138 |
+| YOLO11m | 0.465 | 0.233 | 0.312 | 0.164 | 0.179 | 0.143 |
+| YOLO11l | 0.472 | 0.236 | 0.339 | 0.179 | 0.221 | 0.160 |
+| RT-DETR-L | 0.499 | 0.221 | 0.329 | 0.127 | 0.165 | 0.132 |
 
 Every number in these tables is recomputed from the per-model tables, the lock files and the test-set labels by
 

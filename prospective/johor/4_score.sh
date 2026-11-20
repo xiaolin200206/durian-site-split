@@ -5,4 +5,3 @@
 SITE=johor
 cd /root/autodl-tmp/durian
 python prospective/prospective_site.py score --site $SITE --device 0
-shutdown

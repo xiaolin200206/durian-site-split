@@ -1,0 +1,12 @@
+johor 前瞻测试集  2026-11-20 17:03
+来源：/root/autodl-tmp/durian/pwa_export/johor（已 stretch 到 640×640）
+读入 114 条 → 合并后 114 张不同的照片
+去掉的非论文类别框：{'pink_disease': 1, 'weevil_damage': 2}
+没有任何论文类别框的图（保留为负样本）：1
+按文件名前缀分的树：{'jh1t1': 14, 'jh1t11': 31, 'jh1t3': 22, 'jh1t5': 14, 'jh1t7': 23, 'jh1t9': 10}
+  Algal                26 张图
+  Leaf_rot             103 张图
+  Phomopsis            67 张图
+  Psyllid              4 张图
+  Psyllid_damage       20 张图
+  leaf_hopper_damage   9 张图

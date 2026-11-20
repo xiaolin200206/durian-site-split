@@ -1,0 +1,22 @@
+johor 前瞻测试结果  2026-11-20 17:37
+预锁定于 2026-10-27T14:01:54+08:00（SHA-256 464973f407602a7a2b0fc9899c68ee84bfc127a003086c8f554e74d47291883d）
+锁定于 2026-11-20T17:32:34；锁定文件 SHA-256 3c0f580cc1c8dc443548cc550b28c74883bba09449aa17a19f665930f4f72d06
+测试集 114 张；模型 200 个（best.pt）
+
+rtdetr-l  johor mAP50 = 0.1317   (论文 LOFO 0.221, random 0.499)   fold 范围 0.119–0.155
+yolo11l   johor mAP50 = 0.1597   (论文 LOFO 0.236, random 0.472)   fold 范围 0.148–0.179
+yolo11m   johor mAP50 = 0.1428   (论文 LOFO 0.233, random 0.465)   fold 范围 0.132–0.154
+yolo11n   johor mAP50 = 0.1321   (论文 LOFO 0.223, random 0.428)   fold 范围 0.114–0.150
+      Psyllid              AP50 0.0101
+      Psyllid_damage       AP50 0.0187
+      Phomopsis            AP50 0.1156
+      leaf_hopper_damage   AP50 0.1397
+      Leaf_rot             AP50 0.1784
+      Algal                AP50 0.3304
+yolo11s   johor mAP50 = 0.1376   (论文 LOFO 0.214, random 0.462)   fold 范围 0.119–0.164
+
+预测判定（按预锁定时写下的标准）：
+  P1 yolo11n < 0.3255：成立（0.1321）
+  P2 在 0.094–0.356 之内：成立（0.1321）
+  P3 检测器之间差距 ≤ 0.05：成立（0.0279）
+  P4 木虱类在最低两类之中：成立（最低两类 ['Psyllid', 'Psyllid_damage']）

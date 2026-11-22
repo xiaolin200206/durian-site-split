@@ -165,14 +165,15 @@ than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P
 | Seremban (Negeri Sembilan) | 11 Oct 2026 | 0.298 | 0.041 | P1–P4 (4 of 4) |
 | Bentong (Pahang) | 30 Oct 2026 | 0.130 | 0.052 | P1, P2, P4 (3 of 4; P3 missed by 0.002) |
 | Balik Pulau (Penang) | 6 Nov 2026 | 0.154 | 0.067 | P1, P2, P4 (3 of 4; P3 not held) |
-| Malacca, Johor | prelocked 27 Oct 2026 | — | — | pending |
-| Klang (Selangor) | prelocked 5 Nov 2026 | — | — | pending |
+| Bukit Gambir (Tangkak, Johor) | 19 Nov 2026 | 0.132 | 0.028 | P1–P4 (4 of 4) |
+| Malacca | prelocked 27 Oct 2026 | — | — | pending |
+| Klang (Selangor) | prelocked 5 Nov 2026; not visited | — | — | dropped |
 
 No farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
-held-out-farm range, Bentong and Penang in the lower part. P3 failed at Bentong and again at Penang: at new
-farms the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
-less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the current version reports all three. Klang was not visited on its planned date (access not confirmed); Klang, Malacca and Johor
-remain pre-registered and will be reported against the locked predictions if scored. Lock files, per-model scores and scripts are in
+held-out-farm range, Bentong, Penang and Johor in the lower part. P3 failed at Bentong and at Penang and held at Seremban and Johor: at Bentong and Penang
+the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
+less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the current version reports Seremban, Bentong and Penang (Johor was scored after it was submitted). Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`); Malacca
+remains pre-registered and will be reported against the locked predictions when scored. Lock files, per-model scores and scripts are in
 `prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
 the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
 figures and verdicts; if the test-set folders are not in `prospective/`, set `PROSPECTIVE_DATA` to the folder

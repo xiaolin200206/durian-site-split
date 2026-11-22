@@ -14,6 +14,18 @@ prelocked before the visit, so the predictions and model hashes are fixed before
 | P3 the five detectors' means differ by at most | 0.05 mAP50 |
 | P4 if both psyllid classes are present, one of them is among YOLO11n's two lowest classes | — |
 
+## Scope and stopping rule
+
+Recorded on 2026-11-22, before Malacca was visited and before Kelantan or Sarawak was prelocked.
+
+- Sites scored for the current manuscript end with Sarawak: Malacca, then Kelantan and Sarawak, each prelocked
+  before its visit.
+- Every site that is scored is reported here, whatever the outcome.
+- Klang was dropped without a visit (`klang/STATUS.txt`).
+- The deployed product model continues to be updated after Sarawak. Farms visited later (Ipoh, and revisits of
+  Bentong and Johor) are scored in a separate, pre-registered extension and are not added to this table. A revisit
+  of a farm already scored here does not count as a new site.
+
 ## Summary
 
 | Site | Visited | Prelocked | Locked | Test set | YOLO11n mAP50 | Detector spread | P1 | P2 | P3 | P4 |
@@ -23,7 +35,9 @@ prelocked before the visit, so the predictions and model hashes are fixed before
 | Balik Pulau (Penang) | 2026-11-06 | 2026-10-27 | 2026-11-08 | 54 images, 4 odd-numbered trees | 0.154 | 0.067 | held | held | **not held** | held |
 | Malacca | — | 2026-10-27 | — | — | — | — | | | | |
 | Bukit Gambir (Tangkak, Johor) | 2026-11-19 | 2026-10-27 | 2026-11-20 | 114 images, 6 odd-numbered trees | 0.132 | 0.028 | held | held | held | held |
-| Klang (Selangor) | — | 2026-11-05 | — | — | — | — | | | | |
+| Kelantan | — | to be prelocked before the visit | — | — | — | — | | | | |
+| Sarawak | — | to be prelocked before the visit | — | — | — | — | | | | |
+| Klang (Selangor) | not visited; dropped 2026-11-16 | 2026-11-05 | — | — | — | — | | | | |
 
 | Detector | Random split, pooled | Unseen farm (8 held-out farms) | Seremban | Bentong | Penang | Johor |
 |---|---|---|---|---|---|---|

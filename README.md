@@ -173,7 +173,7 @@ No farm came close to the random-split figure (0.428): Seremban scored in the up
 held-out-farm range, Bentong, Penang and Johor in the lower part. P3 failed at Bentong and at Penang and held at Seremban and Johor: at Bentong and Penang
 the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
 less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the current version reports Seremban, Bentong and Penang (Johor was scored after it was submitted). Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`); Malacca
-remains pre-registered and will be reported against the locked predictions when scored. Lock files, per-model scores and scripts are in
+remains pre-registered and will be reported against the locked predictions when scored. Sites for the current manuscript end with Sarawak (Malacca, Kelantan, Sarawak, each prelocked before its visit); later farms and revisits belong to a separate, pre-registered extension (`prospective/README.md`, "Scope and stopping rule"). Lock files, per-model scores and scripts are in
 `prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
 the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
 figures and verdicts; if the test-set folders are not in `prospective/`, set `PROSPECTIVE_DATA` to the folder

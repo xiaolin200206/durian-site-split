@@ -1,0 +1,12 @@
+labis 前瞻测试集  2026-11-28 19:55
+来源：/root/autodl-tmp/durian/pwa_export/labis（已 stretch 到 640×640）
+读入 81 条 → 合并后 81 张不同的照片
+去掉的非论文类别框：{'weevil_damage': 5, 'scale_insect': 4}
+没有任何论文类别框的图（保留为负样本）：2
+按文件名前缀分的树：{'lb1t1': 21, 'lb1t3': 20, 'lb1t5': 9, 'lb1t7': 19, 'lb1t9': 12}
+  Algal                47 张图
+  Leaf_rot             62 张图
+  Phomopsis            50 张图
+  Psyllid              7 张图
+  Psyllid_damage       20 张图
+  leaf_hopper_damage   20 张图

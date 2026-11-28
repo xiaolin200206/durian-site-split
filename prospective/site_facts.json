@@ -110,6 +110,22 @@
   "prelocked": true, "prelock_created": "2026-10-27 14:01", "prelock_committed": "2026-10-27 14:11 (1180d88)",
   "prelock_sha256": "b9694e5c70ca6c6f54179ca3af22e95d632e4996b969a686365a7c9922531529",
   "substitution_recorded": "2026-11-28 (461dea6), before preparation, locking and scoring",
-  "trees_in_test_set": "t1 21, t3 20, t5 9, t7 19, t9 12 (81 images)", "filename_prefix": "lb1t"
+  "trees_in_test_set": "t1 21, t3 20, t5 9, t7 19, t9 12 (81 images)", "filename_prefix": "lb1t",
+  "access": "new farm; not a corpus farm and not the Bukit Gambir farm",
+  "photos_in_export": 169, "photos_assigned_to_trees": 169, "trees": 10, "odd_trees": 5, "odd_tree_photos": 81,
+  "even_tree_photos": 88, "set_aside_before_scoring": 0, "images_annotated": 81,
+  "capture": "iPhone 16 Pro Max through the author's phone web app, which resizes to 1600 px on the long side and re-encodes as JPEG; stretched to 640 x 640 by the preparation step",
+  "prelabelled": true, "prelabel_model": "the 11-class product detector v3",
+  "prelabel_model_sha256": "9798636121b6c4a95a77ed90dfbe8b7da06d8b88f8a28d7756639a2730fbb566", "prelabel_conf": 0.25,
+  "qc_on_photos": 81, "qc_boxes_added": 259, "qc_boxes_removed": 68, "qc_boxes_relabelled": 11,
+  "merged_class_removed": 9, "weevil_damage_boxes_removed": 5, "scale_insect_boxes_removed": 4, "images_without_boxes": 2,
+  "location_sharing_on": true, "separator_shots": false,
+  "tree_split": "at the long pauses left between trees during the walk", "from_scratch_subset": false,
+  "export_archive": "labis_cea_odd.zip",
+  "export_archive_sha256": "33159b4509708e27982c4d9065db0755375e64b2aeb476aeccb35f8f233d228d",
+  "test_set_fingerprint_prefix": "3280dcbadfa86f63",
+  "locked": "2026-11-28 20:50", "scored": "2026-11-28 20:51-20:56",
+  "lock_sha256": "4ff3985396b55b1d1d2b0a88b4d1a3463c8dd19fe2e469929d58072d82d3d8de",
+  "deviations": ["the Malacca prelock used for a farm in Johor (labis/SUBSTITUTION.md)", "site key labis and filename prefix lb1t instead of ml1t", "all ten trees enter the next product-model training set, not only the even-numbered ones", "no from-scratch subset", "pre-labelled by v3, not the planned v2", "no separator shots; trees split at long pauses", "nine boxes of the merged leaf-spot class removed rather than reassigned"]
  }
 }

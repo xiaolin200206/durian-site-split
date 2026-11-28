@@ -11,7 +11,7 @@ Seremban 的流程原样保留（`prospective_seremban.py` 不动）。新站点
 |---|---|---|---|---|---|
 | Pahang | `pahang_prelock.json` | 2026-10-26 13:57 | `p1t1_…` | v0（哈希在预锁定里） | ✅ 2026-10-30 Bentong 采集，11-02 锁定并打分：P1 P2 P4 成立，P3 不成立（0.052 > 0.05） |
 | Penang | `penang_prelock.json` | 2026-10-27 14:01 | `pg1t1_…` | v1（`50a84f91…`，锁定时记录） | ✅ 2026-11-06 Balik Pulau 采集（8 棵树，树太高），11-08 锁定并打分：P1 P2 P4 成立，P3 不成立（0.067 > 0.05）；全部树的 post hoc 补充待双号树导出后跑 |
-| Malacca | `malacca_prelock.json` | 2026-10-27 14:01 | `ml1t1_…` | 计划 v2，哈希在 `3_lock.sh` 记 | 待访问 |
+| Malacca | `malacca_prelock.json` | 2026-10-27 14:01 | `ml1t1_…` | 计划 v2，哈希在 `3_lock.sh` 记 | ⚠ Malacca 没去，放弃。这份预锁定原样用于 **Labis（Segamat 县，柔佛）**，2026-11-27 采集；站名仍用 `malacca`，前缀 `ml1t1_…`。说明见 `malacca/SUBSTITUTION.md`，**打分前先 commit + push** |
 | Johor | `johor_prelock.json` | 2026-10-27 14:01 | `jh1t1_…` | 计划 v2 或 v3，哈希在 `3_lock.sh` 记 | 待访问 |
 | Klang | `klang_prelock.json` | 2026-11-05 11:41 | `kl1t1_…` | 当天服务器上的版本（v1 或 v2），哈希在 `3_lock.sh` 记 | 待访问（已见州里的新农场；农场在 Jenjarom，Kuala Langat 县） |
 

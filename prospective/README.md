@@ -26,6 +26,11 @@ Recorded on 2026-11-22, before Malacca was visited and before Kelantan or Sarawa
   Bentong and Johor) are scored in a separate, pre-registered extension and are not added to this table. A revisit
   of a farm already scored here does not count as a new site.
 
+Amendment recorded on 2026-11-28, after the Labis visit and before anything from it was prepared, locked or scored:
+no farm in Malacca was visited. The Malacca prelock (2026-10-27) is used, unchanged, for a farm at Labis, Segamat
+district, Johor, visited on 2026-11-27. Sites for the current manuscript are therefore Labis (in place of Malacca),
+Kelantan and Sarawak. The site is new to the series but its state is not; see `malacca/SUBSTITUTION.md`.
+
 ## Summary
 
 | Site | Visited | Prelocked | Locked | Test set | YOLO11n mAP50 | Detector spread | P1 | P2 | P3 | P4 |
@@ -33,7 +38,7 @@ Recorded on 2026-11-22, before Malacca was visited and before Kelantan or Sarawa
 | Seremban (Negeri Sembilan) | 2026-10-11 | — | 2026-10-15 | 82 images, 7 trees | 0.298 | 0.041 | held | held | held | held |
 | Bentong (Pahang) | 2026-10-30 | 2026-10-26 | 2026-11-02 | 169 images, 8 odd-numbered trees | 0.130 | 0.052 | held | held | **not held** | held |
 | Balik Pulau (Penang) | 2026-11-06 | 2026-10-27 | 2026-11-08 | 54 images, 4 odd-numbered trees | 0.154 | 0.067 | held | held | **not held** | held |
-| Malacca | — | 2026-10-27 | — | — | — | — | | | | |
+| Labis (Segamat, Johor), Malacca prelock | 2026-11-27 | 2026-10-27 | — | — | — | — | | | | |
 | Bukit Gambir (Tangkak, Johor) | 2026-11-19 | 2026-10-27 | 2026-11-20 | 114 images, 6 odd-numbered trees | 0.132 | 0.028 | held | held | held | held |
 | Kelantan | — | to be prelocked before the visit | — | — | — | — | | | | |
 | Sarawak | — | to be prelocked before the visit | — | — | — | — | | | | |

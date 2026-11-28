@@ -102,5 +102,12 @@
   "prelock_sha256": "4a0a790a7355ab764559c8e752cdcc73a4a27306d49f4dc0dfe4137d7a0cfb43",
   "place_planned": "Klang district, Selangor; the farm is at Jenjarom, Kuala Langat district, about 20 km south",
   "note": "added after Pahang was scored, with the same predictions; a new farm in a state that contributed training farms, contrasted with Penang"
+ },
+ "malacca": {
+  "slot_note": "no Malacca farm was visited; the Malacca prelock is used unchanged for a farm at Labis (prospective/malacca/SUBSTITUTION.md)",
+  "visited": "2026-11-27", "place": "Labis, Segamat district, Johor", "state": "Johor",
+  "prelocked": true, "prelock_created": "2026-10-27 14:01", "prelock_committed": "2026-10-27 14:11 (1180d88)",
+  "prelock_sha256": "b9694e5c70ca6c6f54179ca3af22e95d632e4996b969a686365a7c9922531529",
+  "substitution_recorded": "2026-11-28, before preparation, locking and scoring"
  }
 }

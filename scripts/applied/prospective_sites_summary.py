@@ -36,7 +36,8 @@ SITES = {
     "penang": ("penang_lock.json", "penang_per_model.csv", "penang_result.txt", "penang_640",
                "2026-11-06", "Barat Daya district (Balik Pulau), Penang"),
     "klang": ("klang_lock.json", "klang_per_model.csv", "klang_result.txt", "klang_640", "", "Kuala Langat (Jenjarom), Selangor"),
-    "malacca": ("malacca_lock.json", "malacca_per_model.csv", "malacca_result.txt", "malacca_640", "2026-11-27", "Labis, Segamat district, Johor (Malacca prelock; malacca/SUBSTITUTION.md)"),
+    "malacca": ("malacca_lock.json", "malacca_per_model.csv", "malacca_result.txt", "malacca_640", "", "Malacca (not visited; prelock used for Labis)"),
+    "labis": ("labis_lock.json", "labis_per_model.csv", "labis_result.txt", "labis_640", "2026-11-27", "Labis, Segamat district, Johor (Malacca prelock; labis/SUBSTITUTION.md)"),
     "johor": ("johor_lock.json", "johor_per_model.csv", "johor_result.txt", "johor_640", "2026-11-19", "Tangkak district (Bukit Gambir area), Johor"),
 }
 FAMILIES = ["yolo11n", "yolo11s", "yolo11m", "yolo11l", "rtdetr-l"]

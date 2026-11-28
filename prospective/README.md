@@ -29,7 +29,8 @@ Recorded on 2026-11-22, before Malacca was visited and before Kelantan or Sarawa
 Amendment recorded on 2026-11-28, after the Labis visit and before anything from it was prepared, locked or scored:
 no farm in Malacca was visited. The Malacca prelock (2026-10-27) is used, unchanged, for a farm at Labis, Segamat
 district, Johor, visited on 2026-11-27. Sites for the current manuscript are therefore Labis (in place of Malacca),
-Kelantan and Sarawak. The site is new to the series but its state is not; see `malacca/SUBSTITUTION.md`.
+Kelantan and Sarawak. The site is new to the series but its state is not. It runs under the site key `labis`, with
+`labis_prelock.json` a byte-identical copy of `malacca_prelock.json`; see `labis/SUBSTITUTION.md`.
 
 ## Summary
 

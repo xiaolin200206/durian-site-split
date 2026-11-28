@@ -1,6 +1,8 @@
-# Malacca prelock used for a farm at Labis, Johor
+# Labis: a farm in Johor scored under the Malacca prelock
 
-Recorded on 2026-11-28, after the visit and before the test set was prepared, locked or scored.
+The first version of this note was committed as `prospective/malacca/SUBSTITUTION.md` in `461dea6`
+(2026-11-28 17:34 +08:00). This version was recorded on 2026-11-28, still before the test set was prepared,
+locked or scored. It changes only the pipeline site key, from `malacca` to `labis`.
 
 ## What happened
 
@@ -11,7 +13,9 @@ Recorded on 2026-11-28, after the visit and before the test set was prepared, lo
   - Created: 2026-10-27 14:01:54 +08:00
   - First committed: `1180d88`, 2026-10-27 14:11 +08:00
   - SHA-256: `b9694e5c70ca6c6f54179ca3af22e95d632e4996b969a686365a7c9922531529`
-  - The file is not edited, so the lock and score steps verify it against the same hash.
+- `prospective/labis_prelock.json` is a byte-identical copy of that file, with the same SHA-256. The copy lets
+  the pipeline run under the site key `labis`. The lock file records the prelock's hash and its creation time
+  (2026-10-27), so the copy can be checked against the original.
 
 ## What is unchanged from the prelock
 
@@ -30,12 +34,12 @@ Recorded on 2026-11-28, after the visit and before the test set was prepared, lo
 2. **Timing of the decision.** The substitution was decided after the visit and before any scoring. The
    predictions and model hashes were fixed on 2026-10-27, a month before the visit, so no score could have
    informed the decision. The author had seen the farm and the PWA pre-labels on the visit day.
+3. **Names.** The site key is `labis` and the filenames use the prefix `lb1t…`, not the `ml1t…` written in the
+   prelock. The text of the predictions inside the prelock still says "malacca". Tree numbers and the
+   odd-tree rule are unaffected.
 
-## How it is run and reported
+## How it is reported
 
-- The pipeline site key stays `malacca`, so the prelock and its commit are used as they are. The output files
-  are `malacca_640/`, `malacca_lock.json`, `malacca_per_model.csv` and `malacca_result.txt`. Filenames use the
-  `ml1t1_…` prefix written in the prelock.
 - In tables and in the manuscript the site is labelled "Labis (Segamat, Johor), Malacca prelock".
 - The lock note repeats this substitution as a deviation.
 - The result is reported whatever it is.

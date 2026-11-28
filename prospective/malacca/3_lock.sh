@@ -1,7 +1,5 @@
 #!/bin/bash
 # 第 3 步：锁定测试集（不用 GPU）。只能运行一次！
-# ⚠ 这一站实际是 Labis（Segamat 县，柔佛），2026-11-27 采集，沿用 Malacca 的预锁定（见 SUBSTITUTION.md）。
-#   锁定之前，SUBSTITUTION.md 和 README 的修改必须已经 commit + push，提交时间要早于锁定时间。
 # 这一站的预锁定在出发前就做好了，但那时预标模型还没训出来，所以它的哈希在这一步记录。
 # 先填两样东西：
 #  1) 这一站在 PWA 里实际预标用的模型（服务器上 admin.py models 里标“正在使用”的那个，拷到 GPU 机器上）。
@@ -15,9 +13,9 @@ N_ADDED=0           # QC 时加的框
 N_REMOVED=0         # QC 时删的框
 N_RELABELLED=0      # QC 时改类的框
 N_SCRATCH=          # 关掉预测框从零标的张数：没做就填 0，做了填实际张数（必须填）
-VISIT_DATE=2026-11-27
-DISTRICT="Labis, Segamat district, Johor"   # 农场所在的县/区
-DEVIATIONS="The prelock named a farm in Malacca; no Malacca farm was visited, and the prelock was used unchanged for this farm in Johor, a state that contributed training farms (Muar district) and already has a scored prospective site (Bukit Gambir, Tangkak). The substitution was decided after the visit and recorded before preparation, locking and scoring (prospective/malacca/SUBSTITUTION.md)."       # 替换说明已预填；其余偏离用英文接在后面，分号隔开。和预锁定不一样的地方，用英文写，分号隔开；没有就留空。Pahang 出现过的五条，哪条又发生了就照抄：
+VISIT_DATE=YYYY-MM-DD
+DISTRICT=""         # 农场所在的县/区
+DEVIATIONS=""       # 和预锁定不一样的地方，用英文写，分号隔开；没有就留空。Pahang 出现过的五条，哪条又发生了就照抄：
 #   "No separator shots were taken; trees were assigned from the start and end times noted during the walk."
 #   "The from-scratch subset was not annotated; every label is an author correction of a pre-label."  （N_SCRATCH=0 时脚本已自动写这句，不用重复）
 #   "N boxes pre-labelled as web blight were judged to show web blight, outside the six classes, and were removed rather than reassigned."
@@ -25,7 +23,6 @@ DEVIATIONS="The prelock named a farm in Malacca; no Malacca farm was visited, an
 #   "One photograph that had not passed through QC was set aside before scoring (blurred)."
 SITE=malacca
 cd /root/autodl-tmp/durian
-[ -f prospective/malacca/SUBSTITUTION.md ] || { echo "⚠ 没有 prospective/malacca/SUBSTITUTION.md（Labis 替换 Malacca 的说明）。先放进来并 commit。停止。"; exit 1; }
 
 # ---- 占位符没改就停（Pahang 那次跑了没填的模板，见 prospective/pahang_lock_erratum.md）----
 bad=""

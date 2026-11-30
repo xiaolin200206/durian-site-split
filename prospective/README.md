@@ -92,6 +92,9 @@ file. Images are Roboflow exports (auto-orient, stretch to 640 × 640) and carry
 no EXIF or location data. Boxes of one class outside the six (scale insect)
 were removed; the images were kept.
 
+The test sets of all five scored sites are on Zenodo: https://doi.org/10.5281/zenodo.24185350 (concept DOI;
+version 2, https://doi.org/10.5281/zenodo.24687166, holds all five; version 1, …24185351, the first three).
+
 **Licence for the images and annotations: CC BY-NC 4.0**, the same as the main
 dataset on Zenodo (https://doi.org/10.5281/zenodo.22030623). The repository
 LICENSE applies to the code only.

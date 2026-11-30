@@ -124,6 +124,7 @@
   "export_archive": "labis_cea_odd.zip",
   "export_archive_sha256": "33159b4509708e27982c4d9065db0755375e64b2aeb476aeccb35f8f233d228d",
   "test_set_fingerprint_prefix": "3280dcbadfa86f63",
+  "test_set_boxes": 1538, "zenodo": "labis_640.zip in 10.5281/zenodo.24687166 (v2 of 10.5281/zenodo.24185350)",
   "locked": "2026-11-28 20:50", "scored": "2026-11-28 20:51-20:56",
   "lock_sha256": "4ff3985396b55b1d1d2b0a88b4d1a3463c8dd19fe2e469929d58072d82d3d8de",
   "deviations": ["the Malacca prelock used for a farm in Johor (labis/SUBSTITUTION.md)", "site key labis and filename prefix lb1t instead of ml1t", "all ten trees enter the next product-model training set, not only the even-numbered ones", "no from-scratch subset", "pre-labelled by v3, not the planned v2", "no separator shots; trees split at long pauses", "nine boxes of the merged leaf-spot class removed rather than reassigned"]

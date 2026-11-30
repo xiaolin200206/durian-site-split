@@ -151,7 +151,7 @@ developed a non-finite loss; see `DEVIATIONS.md`.
 
 ## Licence
 
-Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo): the corpus at https://doi.org/10.5281/zenodo.22030623 and the prospective test sets at https://doi.org/10.5281/zenodo.24185350 (this DOI always resolves to the latest version; later sites are added as new versions).
+Code: see `LICENSE`. Data: CC BY-NC 4.0 (Zenodo): the corpus at https://doi.org/10.5281/zenodo.22030623 and the prospective test sets at https://doi.org/10.5281/zenodo.24185350 (concept DOI, always the latest version). Version 1 (https://doi.org/10.5281/zenodo.24185351) holds Seremban, Bentong and Penang; version 2 (https://doi.org/10.5281/zenodo.24687166, 30 Nov 2026) adds Tangkak (Johor) and Labis. Each archive matches the test-set fingerprint in its lock file.
 
 ## Prospective tests
 

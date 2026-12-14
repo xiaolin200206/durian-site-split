@@ -30,7 +30,7 @@ for i, d in enumerate(DS):
         q = r[r.method == m]
         if len(q): c, mk, _ = MC[m]; ax.scatter(i - 0.27 + j * 0.11, q.coverage.iloc[0], color=c, marker=mk, s=16, zorder=3, edgecolor='white', lw=0.4)
 ax.set_xticks(range(len(DS))); ax.set_xticklabels([DN[d] for d in DS], fontsize=6); ax.set_ylim(0.38, 1.02); ax.set_xlim(-0.6, len(DS) + 1.9)
-ax.set_ylabel('coverage of the held-out unit'); ax.set_title('Leave-one-unit-out check, six datasets (black: nominal)', loc='left', fontsize=6.8)
+ax.set_ylabel('coverage of the held-out unit'); ax.set_title('Leave-one-unit-out check, six datasets (black: nominal; range fixed by ranks)', loc='left', fontsize=6.8)
 ax.grid(axis='y', color=GRID, lw=0.4); ax.set_axisbelow(True)
 from matplotlib.lines import Line2D
 ax.legend([Line2D([], [], color=MC[m][0], marker=MC[m][1], ls='', ms=4) for m in MC], [MC[m][2] for m in MC], loc='center right', frameon=False, ncol=1, handletextpad=0.3)
@@ -69,7 +69,7 @@ ST = pd.read_csv('intervals_stability.csv'); A = ST.groupby(['K', 'method'])[['c
 SM = {'conformal': 'range', 'normal': 'normal', 'logit': 'logit', 'percentile': 'percentile', 'tolerance': 'tolerance'}
 for m, mm in SM.items():
     q = A[A.method == m]; c, mk, l = MC[mm]
-    ax.plot(q.K, q.coverage, '-', marker=mk, color=c, ms=4, lw=1.2, label=('order-statistic interval (the range for K ≤ 18)' if m == 'conformal' else l))
+    ax.plot(q.K, q.coverage, '-', marker=mk, color=c, ms=4, lw=1.2, label=('order-statistic interval (by construction)' if m == 'conformal' else l))
 q = A[A.method == 'conformal']; ax.plot(q.K, q.conf_nominal, ':', color=BLUE, lw=1.0, label='its nominal level')
 ax.axhline(0.8, color=INK, lw=0.8, ls='--'); ax.text(20.4, 0.81, 'target 0.80', va='bottom', fontsize=5.6)
 ax.set_xticks([5, 8, 10, 15, 20]); ax.set_xlabel('number of held-out units used to build the interval (K)'); ax.set_ylabel('coverage of other units')

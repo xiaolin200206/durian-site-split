@@ -16,3 +16,10 @@ Reproduce, from this folder:
   and coverage when intervals are built from K = 5-20 randomly drawn units of GWHD 2021, BreaKHis and UCI HAR.
 - `site_difficulty_table.csv`, `site_difficulty_summary.json`: per-site, per-class AP50 of YOLO11n at the 15 durian sites,
   class-mix forecast, boxes per image, capture route; decomposition and correlations.
+
+Note on interpretation. In the leave-one-unit-out check the min-max range's coverage is (K - 2)/K by construction (only the
+lowest and highest unit fall outside), and under random subsampling the order-statistic interval attains its nominal level by
+construction; neither is evidence about the range, and both are reported to characterise the other methods. The nominal level
+(K - 1)/(K + 1) assumes that a new site's score and the held-out scores come from the same symmetric procedure, which holds only
+approximately here (CCT-20 new locations are scored with the model trained on all development locations; durian new sites with
+the average of the leave-one-farm-out models).

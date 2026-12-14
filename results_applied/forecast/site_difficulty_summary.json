@@ -1,0 +1,28 @@
+{
+ "decomposition": {
+  "cells": 78,
+  "site_share": 0.23334752167585052,
+  "class_share": 0.39297999092303915,
+  "residual_share": 0.38587011925073883,
+  "overlap_share": -0.012197631849628632
+ },
+ "mae_class_mix": 0.08541789560069815,
+ "mae_loso_mean": 0.08375797868138599,
+ "spearman_class_mix": [
+  -0.3767624059729974,
+  0.16628076354346522
+ ],
+ "spearman_density": [
+  -0.6327378750628389,
+  0.02028984902649842
+ ],
+ "n_density": 13,
+ "spearman_nclasses": [
+  -0.28549458074552414,
+  0.3023246461395939
+ ],
+ "mean_pairwise_class_spearman": [
+  0.35704073704073713,
+  15
+ ]
+}

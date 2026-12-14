@@ -1,0 +1,6 @@
+Sarawak: dropped on 2026-12-14 without a prelock or a visit; no data collected.
+
+Sarawak was listed in the stopping rule of 2026-11-22 as a site to be prelocked before its visit. No prelock was
+written, no farm was contacted for this series, and no photograph was taken. The series ends with Labis (amendment
+of 2026-12-14 in prospective/README.md). The decision was taken after the five sites had been scored, for a reason
+unrelated to their results: the author's time moved from fieldwork to running the product commercially.

@@ -105,17 +105,25 @@
    "best_family": "yolo11l",
    "worst_family": "yolo11n",
    "family_means": {
-    "rtdetr-l": 0.32896641254625547,
-    "yolo11l": 0.3386432572216387,
-    "yolo11m": 0.31195817318996216,
     "yolo11n": 0.2978139112627662,
-    "yolo11s": 0.3001700285969602
+    "yolo11s": 0.3001700285969602,
+    "yolo11m": 0.31195817318996216,
+    "yolo11l": 0.3386432572216387,
+    "rtdetr-l": 0.32896641254625547
    },
    "yolo11n_set_range": [
     0.2501375291874672,
     0.3412133312459175
    ],
-   "n_images": 82
+   "n_images": 82,
+   "held": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+   },
+   "n_held": 4,
+   "locked": "2026-10-15T07:56:05"
   },
   "pahang": {
    "primary_mean": 0.12983949586162669,
@@ -125,17 +133,25 @@
    "best_family": "yolo11l",
    "worst_family": "rtdetr-l",
    "family_means": {
-    "rtdetr-l": 0.12656080318237514,
-    "yolo11l": 0.17849038824450905,
-    "yolo11m": 0.16388296454595863,
     "yolo11n": 0.12983949586162669,
-    "yolo11s": 0.14939995765952258
+    "yolo11s": 0.14939995765952258,
+    "yolo11m": 0.16388296454595863,
+    "yolo11l": 0.17849038824450905,
+    "rtdetr-l": 0.12656080318237514
    },
    "yolo11n_set_range": [
     0.09513942156832403,
     0.14339557290352842
    ],
-   "n_images": 169
+   "n_images": 169,
+   "held": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true
+   },
+   "n_held": 3,
+   "locked": "2026-11-02T08:50:00"
   },
   "penang": {
    "primary_mean": 0.15410611995093595,
@@ -145,18 +161,96 @@
    "best_family": "yolo11l",
    "worst_family": "yolo11n",
    "family_means": {
-    "rtdetr-l": 0.16488817252669108,
-    "yolo11l": 0.22145777523389562,
-    "yolo11m": 0.1794826823580348,
     "yolo11n": 0.15410611995093595,
-    "yolo11s": 0.1667892268422353
+    "yolo11s": 0.1667892268422353,
+    "yolo11m": 0.1794826823580348,
+    "yolo11l": 0.22145777523389562,
+    "rtdetr-l": 0.16488817252669108
    },
    "yolo11n_set_range": [
     0.12555099810583728,
     0.17279905605814924
    ],
-   "n_images": 54
+   "n_images": 54,
+   "held": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true
+   },
+   "n_held": 3,
+   "locked": "2026-11-08T01:39:12"
+  },
+  "johor": {
+   "primary_mean": 0.13213615163308118,
+   "spread": 0.027944384414261864,
+   "lowest_class": "Psyllid",
+   "second_lowest_class": "Psyllid_damage",
+   "best_family": "yolo11l",
+   "worst_family": "rtdetr-l",
+   "family_means": {
+    "yolo11n": 0.13213615163308118,
+    "yolo11s": 0.13758340802735514,
+    "yolo11m": 0.14278691631883492,
+    "yolo11l": 0.1596806606038126,
+    "rtdetr-l": 0.13173627618955075
+   },
+   "yolo11n_set_range": [
+    0.11372485067733047,
+    0.14950926565759684
+   ],
+   "n_images": 114,
+   "held": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+   },
+   "n_held": 4,
+   "locked": "2026-11-20T17:32:34"
+  },
+  "labis": {
+   "primary_mean": 0.146685100756605,
+   "spread": 0.05555102352135574,
+   "lowest_class": "Psyllid_damage",
+   "second_lowest_class": "Psyllid",
+   "best_family": "yolo11l",
+   "worst_family": "yolo11n",
+   "family_means": {
+    "yolo11n": 0.146685100756605,
+    "yolo11s": 0.15404022310292784,
+    "yolo11m": 0.17393866457610613,
+    "yolo11l": 0.20223612427796075,
+    "rtdetr-l": 0.15751522400467355
+   },
+   "yolo11n_set_range": [
+    0.12826978371968528,
+    0.15768571530772937
+   ],
+   "n_images": 81,
+   "held": {
+    "P1": true,
+    "P2": true,
+    "P3": false,
+    "P4": true
+   },
+   "n_held": 3,
+   "locked": "2026-11-28T20:50:10"
   }
+ },
+ "prospective_totals": {
+  "sites": 5,
+  "images": 500,
+  "predictions_held": 17,
+  "predictions_tested": 20,
+  "p3_failed": [
+   "pahang",
+   "penang",
+   "labis"
+  ],
+  "primary_min": 0.12983949586162669,
+  "primary_max": 0.2978139112627662,
+  "spread_max": 0.06735165528295967
  },
  "external": {
   "cct": {
@@ -448,11 +542,13 @@
     "Seremban": 0.2978139112627662,
     "Bentong": 0.12983949586162669,
     "Penang": 0.15410611995093595,
+    "Tangkak": 0.13213615163308118,
+    "Labis": 0.146685100756605,
     "Sabah O1": 0.26395380575121496,
     "Sabah O2": 0.31465454569477164
    },
-   "inside": 5,
-   "below_random": 5
+   "inside": 7,
+   "below_random": 7
   },
   "cct": {
    "inside": 8,

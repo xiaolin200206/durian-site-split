@@ -13,7 +13,7 @@ the protocol under a pre-registration on two public datasets (see *External
 validation* below).
 
 **Numbers for the current manuscript:** `python scripts/nmi/derive_numbers.py` recomputes every number the
-Nature Machine Intelligence version adds (replication, forecast coverage, three prospective farms) into
+Nature Machine Intelligence / Nature Communications version adds (replication, forecast coverage, the five prospective farms) into
 `results_applied/nmi_numbers.json`; `python scripts/nmi/make_figures.py <out_dir>` redraws its figures from that file.
 
 ## Reproduce every number
@@ -168,13 +168,14 @@ than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P
 | Bukit Gambir (Tangkak, Johor) | 19 Nov 2026 | 0.132 | 0.028 | P1–P4 (4 of 4) |
 | Labis (Segamat, Johor), Malacca prelock | 27 Nov 2026 | 0.147 | 0.056 | P1, P2, P4 (3 of 4; P3 not held) |
 | Klang (Selangor) | prelocked 5 Nov 2026; not visited | — | — | dropped |
+| Kelantan, Sarawak | not prelocked; not visited | — | — | dropped 14 Dec 2026; series ends with Labis |
 
 No farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
 held-out-farm range, Bentong, Penang, Johor and Labis in the lower part. P3 failed at Bentong, Penang and Labis and held at Seremban and Johor: at those three sites
 the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
-less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the current version reports Seremban, Bentong and Penang (Johor and Labis were scored after it was submitted). Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`). No farm in Malacca was
+less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the Nature Communications submission of 14 Nov 2026 reports Seremban, Bentong and Penang (Johor and Labis were scored after it was submitted); its revised version reports all five. Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`). No farm in Malacca was
 visited; the Malacca prelock is used, unchanged, for a farm at Labis, Segamat district, Johor (visited 27 Nov 2026),
-scored on 28 Nov 2026 against the locked predictions (`prospective/labis/SUBSTITUTION.md`). Sites for the current manuscript end with Sarawak (Labis in place of Malacca, then Kelantan and Sarawak, each prelocked before its visit); later farms and revisits belong to a separate, pre-registered extension (`prospective/README.md`, "Scope and stopping rule"). Lock files, per-model scores and scripts are in
+scored on 28 Nov 2026 against the locked predictions (`prospective/labis/SUBSTITUTION.md`). The series ends with Labis: Kelantan and Sarawak, still to be prelocked under the stopping rule of 22 Nov 2026, were dropped on 14 Dec 2026 without a prelock or a visit, a decision taken after the five sites were scored and unrelated to their results (`prospective/README.md`, "Scope and stopping rule"); later farms and revisits belong to a separate, pre-registered extension. Lock files, per-model scores and scripts are in
 `prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in
 the Pahang lock note. `python scripts/applied/prospective_sites_summary.py` recomputes every site's
 figures and verdicts; if the test-set folders are not in `prospective/`, set `PROSPECTIVE_DATA` to the folder

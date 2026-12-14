@@ -32,6 +32,14 @@ district, Johor, visited on 2026-11-27. Sites for the current manuscript are the
 Kelantan and Sarawak. The site is new to the series but its state is not. It runs under the site key `labis`, with
 `labis_prelock.json` a byte-identical copy of `malacca_prelock.json`; see `labis/SUBSTITUTION.md`.
 
+Amendment recorded on 2026-12-14: the series ends with Labis. Kelantan and Sarawak were never prelocked or
+visited, no data were collected from either, and neither will be added. The decision was taken after all five
+sites had been scored, so it is not blind to their results; the reason is unrelated to them: the author's time
+moved from fieldwork to running the product commercially. The five scored sites (Seremban, Bentong, Penang,
+Tangkak, Labis) are reported in full below, every prediction included. The rest of the stopping rule is unchanged:
+farms visited later, and revisits, belong to the separate extension and are not added to this table
+(`kelantan/STATUS.txt`, `sarawak/STATUS.txt`).
+
 ## Summary
 
 | Site | Visited | Prelocked | Locked | Test set | YOLO11n mAP50 | Detector spread | P1 | P2 | P3 | P4 |
@@ -41,8 +49,8 @@ Kelantan and Sarawak. The site is new to the series but its state is not. It run
 | Balik Pulau (Penang) | 2026-11-06 | 2026-10-27 | 2026-11-08 | 54 images, 4 odd-numbered trees | 0.154 | 0.067 | held | held | **not held** | held |
 | Bukit Gambir (Tangkak, Johor) | 2026-11-19 | 2026-10-27 | 2026-11-20 | 114 images, 6 odd-numbered trees | 0.132 | 0.028 | held | held | held | held |
 | Labis (Segamat, Johor), Malacca prelock | 2026-11-27 | 2026-10-27 | 2026-11-28 | 81 images, 5 odd-numbered trees | 0.147 | 0.056 | held | held | **not held** | held |
-| Kelantan | — | to be prelocked before the visit | — | — | — | — | | | | |
-| Sarawak | — | to be prelocked before the visit | — | — | — | — | | | | |
+| Kelantan | not visited; dropped 2026-12-14 (series ends with Labis) | not prelocked | — | — | — | — | | | | |
+| Sarawak | not visited; dropped 2026-12-14 (series ends with Labis) | not prelocked | — | — | — | — | | | | |
 | Klang (Selangor) | not visited; dropped 2026-11-16 | 2026-11-05 | — | — | — | — | | | | |
 | Malacca | not visited; prelock used for Labis | 2026-10-27 | — | — | — | — | | | | |
 

@@ -27,13 +27,15 @@ for y,t,s,c in boxes:
     ax.add_patch(FancyBboxPatch((0.4,y-1.05),9.2,2.1,boxstyle='round,pad=0.02,rounding_size=0.25',fc=c,ec='none'))
     ax.text(0.8,y+0.45,t,fontsize=7.5,fontweight='bold',va='center',color=INK); ax.text(0.8,y-0.35,s,fontsize=6.3,va='center',color=INK,linespacing=1.25)
 for y0,y1 in [(7.2,6.7),(4.5,4.0)]: ax.annotate('',xy=(5,y1),xytext=(5,y0),arrowprops=dict(arrowstyle='-|>',color=MUTED,lw=0.8))
-fig.text(0.01,0.03,'Applied to six datasets: durian orchards (8 farms + 3 prospective farms + 2 Sabah orchards),\nCCT-20 camera traps and RDD2022 road damage (pre-registered), GWHD 2021, BreaKHis, UCI HAR (retrospective)',fontsize=5.8,color=MUTED,va='bottom',linespacing=1.3)
+fig.text(0.01,0.03,'Applied to six datasets: durian orchards (8 farms + 5 prospective farms + 2 Sabah orchards),\nCCT-20 camera traps and RDD2022 road damage (pre-registered), GWHD 2021, BreaKHis, UCI HAR (retrospective)',fontsize=5.8,color=MUTED,va='bottom',linespacing=1.3)
 ax2=fig.add_axes([0.63,0.24,0.36,0.68]); plabel(ax2,'b')
 import datetime as dt
 D=lambda s: dt.date.fromisoformat(s)
 rows=[('Seremban (NS)',None,'2026-10-11','2026-10-15','2026-10-15'),
       ('Bentong (Pahang)','2026-10-27','2026-10-30','2026-11-02','2026-11-02'),
       ('Penang','2026-10-27','2026-11-06','2026-11-08','2026-11-08'),
+      ('Tangkak (Johor)','2026-10-27','2026-11-19','2026-11-20','2026-11-20'),
+      ('Labis (Johor)','2026-10-27','2026-11-27','2026-11-28','2026-11-28'),
       ('CCT-20 (10 new locations)','2026-11-09',None,'2026-11-09','2026-11-09'),
       ('RDD2022 (7 countries)','2026-11-09',None,'2026-11-09','2026-11-09')]
 for i,(n,pre,vis,lock,score) in enumerate(rows):
@@ -43,9 +45,9 @@ for i,(n,pre,vis,lock,score) in enumerate(rows):
     if vis: ax2.scatter(D(vis),y,marker='o',s=22,color=AQUA,zorder=3,label='site visited' if i==0 else None)
     ax2.scatter(D(score),y,marker='D',s=20,color=ORANGE,zorder=4,label='locked, then scored once' if i==0 else None)
     ax2.text(D('2026-10-08'),y,n,ha='right',va='center',fontsize=6.5)
-ax2.set_yticks([]); ax2.spines['left'].set_visible(False); ax2.set_xlim(D('2026-10-08'),D('2026-11-14'))
+ax2.set_yticks([]); ax2.spines['left'].set_visible(False); ax2.set_xlim(D('2026-10-08'),D('2026-12-02'))
 import matplotlib.dates as mdates
-ax2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0,interval=1)); ax2.xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
+ax2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0,interval=2)); ax2.xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
 ax2.set_ylim(-0.7,len(rows)-0.3); ax2.legend(loc='upper center',bbox_to_anchor=(0.3,-0.12),ncol=3,frameon=False,handletextpad=0.3,columnspacing=1)
 ax2.set_title('Timeline of the confirmatory tests (2026)',loc='left',fontsize=7)
 save(fig,'fig1')
@@ -107,21 +109,22 @@ ax.legend([Patch(color=c) for c in cols],names,loc='upper center',bbox_to_anchor
 save(fig,'fig3')
 
 # ---------- Fig 4: LOSO range as a forecast for new sites
-fig,axs=plt.subplots(1,2,figsize=(183*MM,62*MM),gridspec_kw={'width_ratios':[1.1,1]})
+fig,axs=plt.subplots(1,2,figsize=(183*MM,62*MM),gridspec_kw={'width_ratios':[1.42,1]})
 ax=axs[0]; plabel(ax,'a')
 farm=N['durian_farm_yolo11n']; fv=sorted(farm.values()); lo,hi=min(fv),max(fv)
 ax.axhspan(lo,hi,color='#cde2fb',zorder=0,lw=0)
 ax.scatter([0]*len(fv),fv,s=14,color=BLUE,zorder=3)
-ax.axhline(N['durian_random']['yolo11n'],color=MUTED,ls='--',lw=0.9); ax.text(4.45,N['durian_random']['yolo11n']+0.008,'random split 0.428',ha='right',fontsize=6,color=MUTED)
-pts=[('Seremban\n(NS)',N['prospective']['seremban']['primary_mean'],'*',ORANGE),('Bentong\n(Pahang)',N['prospective']['pahang']['primary_mean'],'*',ORANGE),
-     ('Penang\n',N['prospective']['penang']['primary_mean'],'*',ORANGE),('Sabah\nO1',N['sabah']['yolo11n:o1'],'D',AQUA),('Sabah\nO2',N['sabah']['yolo11n:o2'],'D',AQUA)]
-xs=[1.1,1.9,2.7,3.5,4.25]
+ax.axhline(N['durian_random']['yolo11n'],color=MUTED,ls='--',lw=0.9); ax.text(6.7,N['durian_random']['yolo11n']+0.008,'random split 0.428',ha='right',fontsize=6,color=MUTED)
+pts=[('Seremban\nNS',N['prospective']['seremban']['primary_mean'],'*',ORANGE),('Bentong\nPahang',N['prospective']['pahang']['primary_mean'],'*',ORANGE),
+     ('Penang\n',N['prospective']['penang']['primary_mean'],'*',ORANGE),('Tangkak\nJohor',N['prospective']['johor']['primary_mean'],'*',ORANGE),
+     ('Labis\nJohor',N['prospective']['labis']['primary_mean'],'*',ORANGE),('Sabah\nO1',N['sabah']['yolo11n:o1'],'D',AQUA),('Sabah\nO2',N['sabah']['yolo11n:o2'],'D',AQUA)]
+xs=[1.25,2.35,3.2,4.05,4.9,5.7,6.45]
 for x,(n,v,mk,c) in zip(xs,pts):
     ax.scatter(x,v,marker=mk,s=70 if mk=='*' else 22,color=c,zorder=4,edgecolor='white',lw=0.5); ax.text(x,v+0.018,f'{v:.3f}',ha='center',fontsize=5.8)
-ax.set_xticks([0]+xs); ax.set_xticklabels(['8 LOSO\nfarms']+[p[0] for p in pts],fontsize=5.8)
-ax.set_ylabel('mAP50 (YOLO11n)'); ax.set_ylim(0,0.5); ax.set_xlim(-0.5,4.6)
-ax.set_title('Durian: 5 of 5 new sites inside the LOSO range (nominal 78%)',loc='left',fontsize=6.8)
-ax.axvline(0.6,color=GRID,lw=0.6)
+ax.set_xticks([0]+xs); ax.set_xticklabels(['8 LOSO\nfarms']+[p[0] for p in pts],fontsize=5.3)
+ax.set_ylabel('mAP50 (YOLO11n)'); ax.set_ylim(0,0.5); ax.set_xlim(-0.5,6.85)
+F=N['forecast']['durian']; ax.set_title(f"Durian: {F['inside']} of {len(F['sites'])} new sites inside the LOSO range (nominal 78%)",loc='left',fontsize=6.8)
+ax.axvline(0.65,color=GRID,lw=0.6)
 ax=axs[1]; plabel(ax,'b')
 c=E['cct']['yolo11n']; lv=sorted(c['loso'].values()); lo,hi=min(lv),max(lv)
 ax.axhspan(lo,hi,color='#cde2fb',zorder=0,lw=0); ax.scatter([0]*len(lv),lv,s=14,color=BLUE,zorder=3)
@@ -129,10 +132,10 @@ ax.axhline(c['random'],color=MUTED,ls='--',lw=0.9); ax.text(0.9,c['random']+0.01
 fr=sorted(c['frozen'].items(),key=lambda x:x[1])
 for i,(g,v) in enumerate(fr):
     inside=lo<=v<=hi
-    ax.scatter(i+1.2,v,marker='*',s=60,color=ORANGE if inside else 'white',edgecolor=ORANGE,lw=0.8,zorder=4)
-ax.set_xticks([0]+[i+1.2 for i in range(10)]); ax.set_xticklabels(['10 LOSO\nlocations']+[g.replace('loc','') for g,_ in fr],fontsize=5.8)
-ax.set_xlabel('new camera location (ID)',fontsize=6.3); ax.axvline(0.6,color=GRID,lw=0.6)
-ax.set_ylim(0.45,1.0); ax.text(10.6,0.47,'open stars: outside the range',ha='right',fontsize=5.8,color=MUTED); ax.set_xlim(-0.5,10.8); ax.set_ylabel('mAP50 (YOLO11n)')
+    ax.scatter(i+1.5,v,marker='*',s=60,color=ORANGE if inside else 'white',edgecolor=ORANGE,lw=0.8,zorder=4)
+ax.set_xticks([0]+[i+1.5 for i in range(10)]); ax.set_xticklabels(['10 LOSO\nlocations']+[g.replace('loc','') for g,_ in fr],fontsize=5.5)
+ax.set_xlabel('new camera location (ID)',fontsize=6.3); ax.axvline(0.75,color=GRID,lw=0.6)
+ax.set_ylim(0.45,1.0); ax.text(10.9,0.47,'open stars: outside the range',ha='right',fontsize=5.8,color=MUTED); ax.set_xlim(-0.5,11.1); ax.set_ylabel('mAP50 (YOLO11n)')
 ax.set_title(f"CCT-20 (pre-registered): {c['E3_inside']} of 10 inside (nominal 82%)",loc='left',fontsize=6.8)
 save(fig,'fig4')
 

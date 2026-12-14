@@ -30,15 +30,53 @@ sab=rd(f'{G}/results_applied/extra_eval_clean.csv'); acc=defaultdict(lambda: def
 for r in sab:
     if r['eval_on'].startswith('sabah_'): acc[(r['model'],r['eval_on'][6:])][r['config']].append(float(r['mAP50']))
 N['sabah']={f'{m}:{g}':st.mean(st.mean(v) for v in d.values()) for (m,g),d in acc.items()}
-# --- prospective
-ps=json.load(open(f'{G}/results_applied/prospective_sites_summary.json'))
-N['prospective']={s:{k:ps[s]['derived'][k] for k in ['primary_mean','spread','lowest_class','second_lowest_class','best_family','worst_family']} for s in ['seremban','pahang','penang']}
-for s,f in [('seremban','prospective_per_model.csv'),('pahang','pahang_per_model.csv'),('penang','penang_per_model.csv')]:
-    rows=rd(f'{G}/prospective/{f}'); d=defaultdict(lambda: defaultdict(list))
-    for r in rows: d[r['family']][r['fold']].append(float(r['mAP50']))
-    N['prospective'][s]['family_means']={fa:st.mean(st.mean(v) for v in folds.values()) for fa,folds in d.items()}
-    N['prospective'][s]['yolo11n_set_range']=[min(st.mean(v) for v in d['yolo11n'].values()),max(st.mean(v) for v in d['yolo11n'].values())]
-    N['prospective'][s]['n_images']=ps[s]['test_set']['images'] if 'test_set' in ps[s] else None
+# --- prospective: every scored site of the series (Seremban, Bentong, Penang, Tangkak, Labis), computed from its
+# lock file and per-model table only, so the test-set images are not needed. The series ends with Labis
+# (prospective/README.md, amendment of 2026-12-14). Sites already in prospective_sites_summary.json are checked
+# against it, so the two computations cannot drift apart.
+PROSP=[('seremban','prospective_lock.json','prospective_per_model.csv'),('pahang','pahang_lock.json','pahang_per_model.csv'),
+       ('penang','penang_lock.json','penang_per_model.csv'),('johor','johor_lock.json','johor_per_model.csv'),
+       ('labis','labis_lock.json','labis_per_model.csv')]
+FAM=['yolo11n','yolo11s','yolo11m','yolo11l','rtdetr-l']
+def prosp_site(lock_f,csv_f):
+    lock=json.load(open(f'{G}/prospective/{lock_f}',encoding='utf-8')); rows=rd(f'{G}/prospective/{csv_f}')
+    cls_names=[k[6:] for k in rows[0] if k.startswith('AP50::')]
+    fold_means,per_class={},{}
+    for fa in FAM:
+        by=defaultdict(list)
+        for r in rows:
+            if r['family']==fa: by[int(r['fold'])].append(r)
+        fold_means[fa]={k:st.mean(float(r['mAP50']) for r in v) for k,v in sorted(by.items())}
+        if fa=='yolo11n':
+            for c in cls_names:
+                k='AP50::'+c; pf=[st.mean(float(r[k]) for r in v if r.get(k) not in (None,'')) for v in by.values() if any(r.get(k) not in (None,'') for r in v)]
+                if pf: per_class[c]=st.mean(pf)
+    means={fa:st.mean(fold_means[fa].values()) for fa in FAM}
+    order=sorted(FAM,key=lambda f:means[f],reverse=True); pc=sorted(per_class.items(),key=lambda kv:kv[1])
+    y=fold_means['yolo11n']; pred=lock['predictions']; lo,hi=lock['paper_values']['per_farm_range']
+    psy=[c for c in per_class if c in ('Psyllid','Psyllid_damage')]; low2=[c for c,_ in pc[:2]]
+    spread=max(means.values())-min(means.values()); p=means['yolo11n']
+    held={'P1':p<pred['P1_threshold'],'P2':lo<=p<=hi,'P3':spread<=0.05,'P4':(any(c in low2 for c in psy) if len(psy)==2 else None)}
+    return {'primary_mean':p,'spread':spread,'lowest_class':pc[0][0],'second_lowest_class':pc[1][0],
+            'best_family':order[0],'worst_family':order[-1],'family_means':means,
+            'yolo11n_set_range':[min(y.values()),max(y.values())],'n_images':lock['test_set']['n_images'],
+            'held':held,'n_held':sum(1 for v in held.values() if v),'locked':lock['created']}
+ps=json.load(open(f'{G}/results_applied/prospective_sites_summary.json',encoding='utf-8'))
+N['prospective']={}
+for s,lf,cf in PROSP:
+    N['prospective'][s]=d=prosp_site(lf,cf)
+    if s in ps:   # cross-check against the full summary (which also reads the test-set labels)
+        for k in ['primary_mean','spread','lowest_class','second_lowest_class','best_family','worst_family']:
+            a,b=d[k],ps[s]['derived'][k]
+            assert (abs(a-b)<1e-12 if isinstance(a,float) else a==b),(s,k,a,b)
+        assert d['n_images']==ps[s]['test_set']['images'],(s,'n_images')
+        assert all(d['held'][k]==ps[s]['predictions'][k]['held'] for k in d['held']),(s,'verdicts')
+pv=N['prospective']
+N['prospective_totals']={'sites':len(pv),'images':sum(v['n_images'] for v in pv.values()),
+    'predictions_held':sum(v['n_held'] for v in pv.values()),'predictions_tested':sum(1 for v in pv.values() for x in v['held'].values() if x is not None),
+    'p3_failed':[s for s,v in pv.items() if v['held']['P3'] is False],
+    'primary_min':min(v['primary_mean'] for v in pv.values()),'primary_max':max(v['primary_mean'] for v in pv.values()),
+    'spread_max':max(v['spread'] for v in pv.values())}
 # --- external replication
 R={}; NAN={}
 for ds,root in EXT.items():
@@ -87,11 +125,12 @@ N['cct_rtdetr_nan']=nan
 # --- forecast coverage: does the leave-one-site-out range of the primary model contain each new site?
 lo,hi=N['durian_yolo11n_range']; K=8
 dn={'Seremban':N['prospective']['seremban']['primary_mean'],'Bentong':N['prospective']['pahang']['primary_mean'],
-    'Penang':N['prospective']['penang']['primary_mean'],'Sabah O1':N['sabah']['yolo11n:o1'],'Sabah O2':N['sabah']['yolo11n:o2']}
+    'Penang':N['prospective']['penang']['primary_mean'],'Tangkak':N['prospective']['johor']['primary_mean'],
+    'Labis':N['prospective']['labis']['primary_mean'],'Sabah O1':N['sabah']['yolo11n:o1'],'Sabah O2':N['sabah']['yolo11n:o2']}
 N['forecast']={'durian':{'range':[lo,hi],'nominal':(K-1)/(K+1),'sites':dn,'inside':sum(lo<=v<=hi for v in dn.values()),
                'below_random':sum(v<N['durian_random']['yolo11n'] for v in dn.values())},
                'cct':{'inside':E['cct']['yolo11n']['E3_inside'],'n':10,'nominal':9/11}}
 json.dump(N,open(f'{G}/results_applied/nmi_numbers.json','w'),indent=1,default=str)
-print(json.dumps({k:N[k] for k in ['durian_ratio','durian_yolo11n_range','durian_farm_mean_range','durian_detector_maxdiff','sabah','forecast','cct_rtdetr_nan']},indent=1))
+print(json.dumps({k:N[k] for k in ['durian_ratio','durian_yolo11n_range','durian_farm_mean_range','durian_detector_maxdiff','sabah','forecast','prospective_totals','cct_rtdetr_nan']},indent=1))
 for ds in E: print(ds,'E1',E[ds]['E1_supported'],'E2',E[ds]['E2_all'],'yolo',E[ds]['E2_yolo_only'])
 for s in N['prospective']: print(s,N['prospective'][s])

@@ -1,8 +1,8 @@
-# A prospective test of the accuracy that machine-learning models report for new sites
+# durian-site-split: locked forecasts of model accuracy at new sites
 
-Code, result tables, lock files and preregistrations for the manuscript
-**"A prospective test of the accuracy that machine-learning models report for new sites"** (Lin Ding Shan),
-submitted to *Science Advances* (manuscript and figures in [`paper_sa/`](paper_sa/)).
+Code, result tables, lock files and preregistrations for a study by Lin Ding Shan that tests, prospectively,
+the accuracy machine-learning models report for sites absent from their training data. The current
+manuscript, supplementary materials and figures are in [`manuscript/`](manuscript/).
 
 **The question.** A model trained at a few sites is used at others. Can its accuracy at a new site be
 forecast *before* that site is scored, and does the forecast hold?
@@ -25,12 +25,12 @@ Across six datasets the held-out site explains 68–97% of the variance in per-s
 most 3% (where all models trained normally). The procedure, and how each step maps onto the REFORMS
 checklist, is in [`docs/REFORMS_mapping.md`](docs/REFORMS_mapping.md).
 
-### Check the Science Advances numbers and redraw its figures (CPU, under a minute, no images or weights)
+### Check every number and redraw every figure (CPU, under a minute, no images or weights)
 
 ```bash
 pip install -r requirements.txt
-python scripts/sa/check_sa_numbers.py      # recomputes every number quoted in the manuscript and supplementary materials (55 checks)
-python scripts/sa/make_figures_sa.py       # redraws Figures 1-5 and fig. S2 into paper_sa/figures/
+python scripts/forecast/check_numbers.py   # recomputes every number quoted in the manuscript and supplementary materials (55 checks)
+python scripts/forecast/make_figures.py    # redraws Figures 1-5 and fig. S2 into manuscript/figures/
 python verify_applied.py --full            # the repository's full consistency check (199 checks)
 ```
 
@@ -45,7 +45,7 @@ YOLO11s), as corrected in `prospective/klang_prelock.json` on 5 Nov 2026 before 
 
 ## Earlier versions of this repository
 
-The material below documents the applied durian paper from which this work grew; it is kept unchanged so
+The material below documents the earlier applied durian analysis from which this work grew; it is kept so
 that every earlier number remains reproducible.
 
 ## The farm, not the detector, sets the score
@@ -62,9 +62,9 @@ predictions locked before scoring (see *Prospective tests* below), and replicate
 the protocol under a pre-registration on two public datasets (see *External
 validation* below).
 
-**Numbers for the current manuscript:** `python scripts/nmi/derive_numbers.py` recomputes every number the
-Nature Machine Intelligence / Nature Communications version adds (replication, forecast coverage, the five prospective farms) into
-`results_applied/nmi_numbers.json`; `python scripts/nmi/make_figures.py <out_dir>` redraws its figures from that file.
+**Summary numbers:** `python scripts/numbers/derive_numbers.py` recomputes the numbers added after the applied
+analysis (replication, forecast coverage, the five prospective farms) into `results_applied/summary_numbers.json`,
+which the current manuscript's figures and number check read.
 
 ## Reproduce every number
 
@@ -85,7 +85,7 @@ python verify_applied.py --full
    identical — every number in the text is a placeholder filled from the JSON
    files, and every table is built from a CSV, so nothing numeric is typed by
    hand;
-3. checks the journal's rules and internal consistency: abstract length,
+3. checks formatting rules and internal consistency: abstract length,
    highlights, keywords, every citation against the reference list, figure,
    table and supplementary order, the README's numbers, and every claim the
    text makes about the prospective farms.
@@ -110,20 +110,18 @@ every push.
 
 The numbers above are the seed-1/42 data-budget run; `paper/manuscript.md` is
 always the current rendering, and `paper/manuscript.docx` the current Word file.
-The version submitted to an earlier journal on 15 October 2026 (one prospective farm)
-is kept as `paper/manuscript_submission_2026-10-15.docx` for the record.
 
 ## Layout
 
 ```
 paper/
   manuscript_template.md    text with {{placeholders}} and [[TABLE:…]] markers
-  render.py                 template + JSON + CSVs -> manuscript.md/.docx, highlights, cover letter
+  render.py                 template + JSON + CSVs -> manuscript.md/.docx, highlights, title page
   render_supp.py            supplementary.md/.docx (Tables S1–S13, Notes S1–S5)
   title_page_template.md    title page with the declarations, rendered by render.py
   manuscript.md / .docx     rendered manuscript
   supplementary.md / .docx  rendered supplementary material
-  highlights.*, cover_letter.*, declaration_of_interest.*
+  highlights.*, title_page.*, declaration_of_interest.*
 results_applied/
   farm_budget.csv           data-budget experiment, one row per run × evaluation set
   paper_numbers.json        every number the text quotes (main experiments)
@@ -144,7 +142,8 @@ verify_applied.py           the check above
 external_validation/        pre-registered replication on CCT-20 and RDD2022 (see its README)
   results/                  one json per scored test set; report.md, summary.json, all_scores.csv
   training_logs/            per-run results.csv, args.yaml, train_done.json (no weights)
-scripts/nmi/                derive_numbers.py and make_figures.py for the Nature Machine Intelligence version
+scripts/numbers/            derive_numbers.py (results_applied/summary_numbers.json) and make_figures.py
+scripts/forecast/           interval analyses, figures and number check of the current manuscript (manuscript/)
 archive/withdrawn_methods_paper/   the earlier, broader manuscript (see below)
 ```
 
@@ -223,7 +222,7 @@ than its random-split figure; P2 inside the held-out-farm range 0.094–0.356; P
 No farm came close to the random-split figure (0.428): Seremban scored in the upper part of the
 held-out-farm range, Bentong, Penang, Johor and Labis in the lower part. P3 failed at Bentong, Penang and Labis and held at Seremban and Johor: at those three sites
 the detectors differed by more than in the leave-one-farm-out analysis (at most 0.022), though by
-less than the farms differed from one another (0.168). The earlier journal version reports Seremban and Bentong; the Nature Communications submission of 14 Nov 2026 reports Seremban, Bentong and Penang (Johor and Labis were scored after it was submitted); its revised version reports all five. Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`). No farm in Malacca was
+less than the farms differed from one another (0.168). Klang was dropped without a visit (access not confirmed; `prospective/klang/STATUS.txt`). No farm in Malacca was
 visited; the Malacca prelock is used, unchanged, for a farm at Labis, Segamat district, Johor (visited 27 Nov 2026),
 scored on 28 Nov 2026 against the locked predictions (`prospective/labis/SUBSTITUTION.md`). The series ends with Labis: Kelantan and Sarawak, still to be prelocked under the stopping rule of 22 Nov 2026, were dropped on 14 Dec 2026 without a prelock or a visit, a decision taken after the five sites were scored and unrelated to their results (`prospective/README.md`, "Scope and stopping rule"); later farms and revisits belong to a separate, pre-registered extension. Lock files, per-model scores and scripts are in
 `prospective/` (the test-set folders `<site>_640/` are with the data deposit); see `prospective/README.md`, and `prospective/pahang_lock_erratum.md` for a mistake in

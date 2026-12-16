@@ -1,9 +1,9 @@
-"""Figures 1-5 and supplementary fig. S2 of the Science Advances version.
+"""Figures 1-5 and supplementary fig. S2 of the manuscript.
 
 Run from the repository root:
-    python scripts/sa/make_figures_sa.py paper_sa/figures
+    python scripts/forecast/make_figures.py manuscript/figures
 
-Reads only released result files (results_applied/nmi_numbers.json, results_applied/forecast/*.csv,
+Reads only released result files (results_applied/summary_numbers.json, results_applied/forecast/*.csv,
 results_clean/summary_main.csv, results_applied/table3_budget_grid.csv, results_applied/table6_calibration.csv).
 No training, images or weights are needed. Every value drawn is read from those files; the only
 hand-entered values are the visit, pre-registration and lock dates of the timeline (panel 1B),
@@ -19,9 +19,9 @@ from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.lines import Line2D
 
 G = Path(__file__).resolve().parents[2]
-OUT = sys.argv[1] if len(sys.argv) > 1 else str(G / 'paper_sa' / 'figures')
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(G / 'manuscript' / 'figures')
 os.makedirs(OUT, exist_ok=True)
-N = json.load(open(G / 'results_applied/nmi_numbers.json'))
+N = json.load(open(G / 'results_applied/summary_numbers.json'))
 FC = G / 'results_applied/forecast'
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7, 'axes.titlesize': 7.5, 'axes.labelsize': 7,
                      'xtick.labelsize': 6.5, 'ytick.labelsize': 6.5, 'legend.fontsize': 6.3, 'axes.spines.top': False,

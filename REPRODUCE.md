@@ -15,9 +15,9 @@ A. The headline numbers are recomputed a second time by independent code inside 
    (per-detector random-split and unseen-farm mAP50, per-farm range, Sabah, per-class retention,
    the data-budget grid, matched-budget differences, regression slopes by within-farm demeaning,
    class coverage).
-B. `paper/render.py` re-renders the manuscript, highlights and cover letter from their templates;
+B. `paper/render.py` re-renders the manuscript, highlights and title page from their templates;
    the result must be byte-identical to the committed files, with no unresolved placeholder.
-C. Journal rules and internal consistency: abstract ≤ 250 words, 3–5 highlights ≤ 85 characters,
+C. Formatting rules and internal consistency: abstract ≤ 250 words, 3–5 highlights ≤ 85 characters,
    1–7 keywords, every in-text citation in the reference list and every reference cited,
    references alphabetical, figures and tables numbered and first cited in order, README numbers.
 

@@ -4,7 +4,7 @@ Lin Ding Shan
 
 Faculty of Computer Science (Data Science), UCSI University, Kuala Lumpur, Malaysia · 1002475487@ucsiuniversity.edu.my · ORCID 0009-0009-6031-8479
 
-> **Working note (delete before submission).** Written for *Nature Computational Science*. Every number comes from `results_clean/summary_*.csv`, recomputed by `scripts/analyse/recompute_clean.py` and re-checked by `verify_claims.py`. Items marked **[[TODO]]** need a decision or an external answer before submission.
+> **Working note.** Every number comes from `results_clean/summary_*.csv`, recomputed by `scripts/analyse/recompute_clean.py` and re-checked by `verify_claims.py`. Items marked **[[TODO]]** need a decision or an external answer before submission.
 
 ## Abstract
 

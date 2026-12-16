@@ -4,9 +4,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from pathlib import Path
 G=str(Path(__file__).resolve().parents[2])
-N=json.load(open(f'{G}/results_applied/nmi_numbers.json'))
+N=json.load(open(f'{G}/results_applied/summary_numbers.json'))
 import os, sys
-OUT=sys.argv[1] if len(sys.argv)>1 else 'nmi_figures'; os.makedirs(OUT,exist_ok=True)
+OUT=sys.argv[1] if len(sys.argv)>1 else 'figures_summary'; os.makedirs(OUT,exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':7,'axes.titlesize':7.5,'axes.labelsize':7,
   'xtick.labelsize':6.5,'ytick.labelsize':6.5,'legend.fontsize':6.5,'axes.spines.top':False,'axes.spines.right':False,
   'axes.linewidth':0.6,'xtick.major.width':0.6,'ytick.major.width':0.6,'pdf.fonttype':42})

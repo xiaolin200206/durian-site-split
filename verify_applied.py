@@ -247,7 +247,7 @@ check(f"class coverage, one farm {k1cov:.3f}", close(k1cov, N["coverage"]["k1_me
 # ------------------------------------------------------------ B. rendering --
 print("B. manuscript is the rendered template")
 cur = {f: open(os.path.join(PAPER, f), encoding="utf-8").read()
-       for f in ("manuscript.md", "highlights.md", "cover_letter.md", "declaration_of_interest.md",
+       for f in ("manuscript.md", "highlights.md", "declaration_of_interest.md",
                  "title_page.md", "supplementary.md")}
 subprocess.run([sys.executable, os.path.join(PAPER, "render.py")], check=True,
                stdout=subprocess.DEVNULL)
@@ -318,7 +318,7 @@ for f in ("fig1_data", "fig2_new_farm_cost", "fig3_budget", "fig4_class_by_k", "
     check(f"{f}.png and .pdf exist", all(os.path.isfile(os.path.join(RES, f"{f}.{e}"))
                                          for e in ("png", "pdf")))
 check("no drafting markers", not re.search(r"TODO|TBD|XXX|\?\?", ms))
-for f in ("prose_blocks.md", "highlights_template.md", "cover_letter_template.md"):
+for f in ("prose_blocks.md", "highlights_template.md"):
     txt = open(os.path.join(PAPER, f), encoding="utf-8").read()
     check(f"{f} is final (no DRAFT marker)", "DRAFT" not in txt)
 meta = json.load(open(os.path.join(PAPER, "metadata.json"), encoding="utf-8"))

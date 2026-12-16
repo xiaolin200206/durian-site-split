@@ -1,13 +1,13 @@
-# Forecasting a new site's score (Patterns version, Figures 5 and 6)
+# Forecasting a new site's score: interval and point-forecast analyses
 
 Post hoc analyses added after all five prospective farms had been scored. Nothing is retrained; every input is a released result file.
 
 Reproduce, from this folder:
 
-    python ../../scripts/patterns/intervals.py ../.. .        # interval methods and point forecasts
-    python ../../scripts/patterns/intervals_ext.py ../.. .    # more methods, fixed levels, subsampling K = 5-20
-    python ../../scripts/patterns/site_difficulty.py ../.. .  # what makes a durian site hard (exploratory)
-    python ../../scripts/patterns/make_new_figures.py .       # Figures 5 and 6
+    python ../../scripts/forecast/intervals.py ../.. .        # interval methods and point forecasts
+    python ../../scripts/forecast/intervals_ext.py ../.. .    # more methods, fixed levels, subsampling K = 5-20
+    python ../../scripts/forecast/site_difficulty.py ../.. .  # what makes a durian site hard (exploratory)
+    python ../../scripts/forecast/make_interval_figures.py .  # interval and site-difficulty figures
 
 - `intervals_all.csv`: every interval and point forecast, for the truly new sites (seven durian sites x five detectors;
   ten CCT-20 new locations x three detectors) and for the leave-one-unit-out check in all six datasets.

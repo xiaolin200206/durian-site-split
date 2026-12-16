@@ -406,8 +406,7 @@ if __name__ == "__main__":
     md = render()
     to_docx(md, "manuscript.docx")
     render_simple("highlights_template.md", "highlights.md", "highlights.docx")
-    render_simple("cover_letter_template.md", "cover_letter.md", "cover_letter.docx")
     render_simple("title_page_template.md", "title_page.md", "title_page.docx")
     subprocess.run(["pandoc", os.path.join(PAPER, "declaration_of_interest.md"), "-o",
                     os.path.join(PAPER, "declaration_of_interest.docx")], check=True)
-    print("wrote manuscript, highlights, cover letter, declaration")
+    print("wrote manuscript, highlights, title page, declaration")

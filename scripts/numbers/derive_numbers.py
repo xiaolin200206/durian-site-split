@@ -1,4 +1,4 @@
-"""Run from anywhere: python scripts/nmi/derive_numbers.py. Derive every number quoted in the NMI Analysis version from the released result files."""
+"""Run from anywhere: python scripts/numbers/derive_numbers.py. Derive the summary numbers used by the figures and the number check from the released result files."""
 import csv, json, glob, statistics as st
 from math import comb
 from collections import defaultdict
@@ -130,7 +130,7 @@ dn={'Seremban':N['prospective']['seremban']['primary_mean'],'Bentong':N['prospec
 N['forecast']={'durian':{'range':[lo,hi],'nominal':(K-1)/(K+1),'sites':dn,'inside':sum(lo<=v<=hi for v in dn.values()),
                'below_random':sum(v<N['durian_random']['yolo11n'] for v in dn.values())},
                'cct':{'inside':E['cct']['yolo11n']['E3_inside'],'n':10,'nominal':9/11}}
-json.dump(N,open(f'{G}/results_applied/nmi_numbers.json','w'),indent=1,default=str)
+json.dump(N,open(f'{G}/results_applied/summary_numbers.json','w'),indent=1,default=str)
 print(json.dumps({k:N[k] for k in ['durian_ratio','durian_yolo11n_range','durian_farm_mean_range','durian_detector_maxdiff','sabah','forecast','prospective_totals','cct_rtdetr_nan']},indent=1))
 for ds in E: print(ds,'E1',E[ds]['E1_supported'],'E2',E[ds]['E2_all'],'yolo',E[ds]['E2_yolo_only'])
 for s in N['prospective']: print(s,N['prospective'][s])

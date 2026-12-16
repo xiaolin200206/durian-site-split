@@ -1,6 +1,6 @@
-"""Check every number quoted in the Science Advances manuscript against the released result files.
+"""Check every number quoted in the manuscript and its supplementary materials against the released result files.
 
-    python scripts/sa/check_sa_numbers.py [manuscript.docx] [supplementary.docx]
+    python scripts/forecast/check_numbers.py [manuscript.docx] [supplementary.docx]
 
 Each check recomputes a value from the result files and asserts that the manuscript text contains it as
 printed. Exits non-zero if any check fails. Reads no images or weights; runs on CPU in seconds.
@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 G = Path(__file__).resolve().parents[2]
-DOCX = Path(sys.argv[1]) if len(sys.argv) > 1 else G / 'paper_sa' / 'SA_Manuscript_Lin_2026.docx'
-SUPP = Path(sys.argv[2]) if len(sys.argv) > 2 else G / 'paper_sa' / 'SA_Supplementary_Materials_Lin_2026.docx'
+DOCX = Path(sys.argv[1]) if len(sys.argv) > 1 else G / 'manuscript' / 'Manuscript_Lin_2026.docx'
+SUPP = Path(sys.argv[2]) if len(sys.argv) > 2 else G / 'manuscript' / 'Supplementary_Materials_Lin_2026.docx'
 
 
 def read_docx(path):
@@ -28,7 +28,7 @@ def read_docx(path):
 
 TXT = read_docx(DOCX)
 STXT = read_docx(SUPP) if SUPP.exists() else ''
-N = json.load(open(G / 'results_applied/nmi_numbers.json'))
+N = json.load(open(G / 'results_applied/summary_numbers.json'))
 PN = json.load(open(G / 'results_applied/paper_numbers.json'))
 FC = G / 'results_applied/forecast'
 S1 = pd.read_csv(FC / 'intervals_summary.csv'); S2 = pd.read_csv(FC / 'point_summary.csv')
@@ -163,7 +163,7 @@ check('abstract states the lower-end result', 'no site fell below its lower end'
 check('supplementary text S10 and fig. S2 present', 'Text S10.' in STXT and 'Fig. S2.' in STXT)
 # ---------------- wording
 check('YOLO11n is not called the deployed detector', not re.search(r'deployed (YOLO11n|detector)', TXT))
-check('no Patterns-journal framing outside the reference list', 'called for in Patterns' not in TXT and 'Patterns Opinion' not in TXT)
+check('no framing tied to a particular journal outside the reference list', 'called for in Patterns' not in TXT and 'Patterns Opinion' not in TXT)
 abstract = TXT.split('Abstract', 1)[1].split('Teaser', 1)[0]
 check('abstract at most 150 words', len(abstract.split()) <= 150, len(abstract.split()))
 n_ok = sum(ok for _, ok, _ in res)

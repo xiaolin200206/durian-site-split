@@ -42,3 +42,6 @@ external_validation/lock.json
 external_validation/*.log
 
 nmi_figures/
+
+# figures of the Science Advances version
+!paper_sa/figures/*.png

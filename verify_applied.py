@@ -59,6 +59,11 @@ def mean(v):
 
 
 N = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
+# The prospective test sets (images and labels) are deposited at Zenodo, not kept in git. Without them the
+# checks that open the test-set files are reported as SKIPPED, never as passed; every other check still runs.
+_DATA_ROOT = os.environ.get("PROSPECTIVE_DATA", os.path.join(ROOT, "prospective"))
+HAVE_TESTSETS = os.path.isdir(os.path.join(_DATA_ROOT, "seremban_640", "labels", "test"))
+SKIPPED = []
 if "--full" in sys.argv:
     print("0. re-deriving paper_numbers.json from the raw tables")
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "paper_analysis.py"),
@@ -66,10 +71,13 @@ if "--full" in sys.argv:
     N2 = json.load(open(os.path.join(RES, "paper_numbers.json"), encoding="utf-8"))
     check("paper_numbers.json is reproduced exactly by paper_analysis.py", N2 == N)
     PJ0 = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "prospective_sites_summary.py")],
-                   check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-    PJ1 = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
-    check("prospective_sites_summary.json is reproduced exactly", PJ1 == PJ0)
+    if HAVE_TESTSETS:
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "applied", "prospective_sites_summary.py")],
+                       check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        PJ1 = json.load(open(os.path.join(RES, "prospective_sites_summary.json"), encoding="utf-8"))
+        check("prospective_sites_summary.json is reproduced exactly", PJ1 == PJ0)
+    else:
+        SKIPPED.append("re-deriving prospective_sites_summary.json (needs the Zenodo test sets)")
     N = N2
 
 # ------------------------------------------------------------ A. recompute --
@@ -520,11 +528,14 @@ for site in sites:
     data_root = os.environ.get("PROSPECTIVE_DATA", os.path.join(ROOT, "prospective"))
     lab_dir = os.path.join(data_root, os.path.basename(PJ[site]["test_set_dir"]), "labels", "test")
     img_dir = os.path.join(data_root, os.path.basename(PJ[site]["test_set_dir"]), "images", "test")
-    n_lab = len([f for f in os.listdir(lab_dir) if f.endswith(".txt")])
-    n_img = len([f for f in os.listdir(img_dir) if not f.startswith(".")])
-    n_box = sum(sum(1 for ln in open(os.path.join(lab_dir, f)) if ln.strip()) for f in os.listdir(lab_dir) if f.endswith(".txt"))
-    check(f"{site}: released test set has {ts['images']} images and {ts['boxes']} boxes",
-          n_lab == n_img == ts["images"] and n_box == ts["boxes"])
+    if HAVE_TESTSETS:
+        n_lab = len([f for f in os.listdir(lab_dir) if f.endswith(".txt")])
+        n_img = len([f for f in os.listdir(img_dir) if not f.startswith(".")])
+        n_box = sum(sum(1 for ln in open(os.path.join(lab_dir, f)) if ln.strip()) for f in os.listdir(lab_dir) if f.endswith(".txt"))
+        check(f"{site}: released test set has {ts['images']} images and {ts['boxes']} boxes",
+              n_lab == n_img == ts["images"] and n_box == ts["boxes"])
+    else:
+        SKIPPED.append(f"{site}: counting images and boxes of the released test set (needs the Zenodo test sets)")
     for key in ("lock_sha256",):
         lf = os.path.join(ROOT, PJ[site]["lock_file"])
         import hashlib
@@ -540,4 +551,8 @@ check("README prospective numbers (every scored site)", all(
 n_ok = sum(ok for _, ok, _ in results)
 print("-" * 60)
 print(f"{n_ok} of {len(results)} checks pass")
+if SKIPPED:
+    print(f"{len(SKIPPED)} checks SKIPPED because the prospective test sets are not present "
+          f"(download them from Zenodo and set PROSPECTIVE_DATA to run them):")
+    for x in SKIPPED: print("  SKIPPED", x)
 sys.exit(0 if n_ok == len(results) else 1)

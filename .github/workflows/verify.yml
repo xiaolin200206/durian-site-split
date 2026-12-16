@@ -1,6 +1,6 @@
 name: verify claims
 
-# Every number in the applied manuscript is recomputed from the released result
+# Every number in the applied and the Science Advances manuscripts is recomputed from the released result
 # tables on each push, and the manuscript is re-rendered from its template.
 # A number edited by hand, or a table that no longer supports the text, fails here.
 
@@ -17,3 +17,6 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y pandoc
       - run: pip install -r requirements.txt
       - run: python verify_applied.py --full --verbose
+      # Science Advances manuscript: every quoted number, and the figures redraw from released files
+      - run: python scripts/sa/check_sa_numbers.py paper_sa/SA_Manuscript_Lin_2026.docx
+      - run: python scripts/sa/make_figures_sa.py /tmp/sa_figures

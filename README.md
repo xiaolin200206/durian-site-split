@@ -1,4 +1,54 @@
-# The farm, not the detector, sets the score
+# A prospective test of the accuracy that machine-learning models report for new sites
+
+Code, result tables, lock files and preregistrations for the manuscript
+**"A prospective test of the accuracy that machine-learning models report for new sites"** (Lin Ding Shan),
+submitted to *Science Advances* (manuscript and figures in [`paper_sa/`](paper_sa/)).
+
+**The question.** A model trained at a few sites is used at others. Can its accuracy at a new site be
+forecast *before* that site is scored, and does the forecast hold?
+
+**The test.** Two forecasts were fixed from leave-one-site-out evaluation, the random-split figure that is
+usually reported and the range of held-out-site scores, and locked together with SHA-256 hashes of 200
+frozen models, test-set fingerprints and explicit predictions, before any new site was scored. Four of the
+five new durian farms were preregistered in this repository *before they were visited*.
+
+| | Forecast fixed before scoring | Outcome |
+|---|---|---|
+| Durian, 5 farms photographed after the lock | held-out-farm range 0.093–0.398 (YOLO11n) | 5 of 5 inside (0.298, 0.130, 0.154, 0.132, 0.147) |
+| Same farms | random-split figure 0.428 | above every new farm, by 0.11–0.30 |
+| Same farms, locked prediction P1 | closer to the held-out figure than to the random split (< 0.3255) | held at 5 of 5 |
+| CCT-20, 10 publisher-designated new camera locations (preregistered, blinded: never accessed before the lock) | leave-one-location-out range 0.511–0.926 | 8 of 10 inside; both misses above (0.937, 0.939) |
+| **All sites scored only after the lock** | nominal 78–82% | **13 of 15 inside; none below the lower end** (0 of 65 detector–site cases) |
+| Locked predictions that failed (reported) | | 3 of 20 durian, 1 of 6 replication |
+
+Across six datasets the held-out site explains 68–97% of the variance in per-site scores and the model at
+most 3% (where all models trained normally). The procedure, and how each step maps onto the REFORMS
+checklist, is in [`docs/REFORMS_mapping.md`](docs/REFORMS_mapping.md).
+
+### Check the Science Advances numbers and redraw its figures (CPU, under a minute, no images or weights)
+
+```bash
+pip install -r requirements.txt
+python scripts/sa/check_sa_numbers.py      # recomputes every number quoted in the manuscript and supplementary materials (55 checks)
+python scripts/sa/make_figures_sa.py       # redraws Figures 1-5 and fig. S2 into paper_sa/figures/
+python verify_applied.py --full            # the repository's full consistency check (199 checks)
+```
+
+Where the lock files are: `prospective/*_prelock.json` (committed before each visit), `prospective/*_lock.json`
+(written before scoring), `external_validation/locks/` and `external_validation/prereg_external.md`.
+Every deviation from a lock is listed in `prospective/README.md`, `prospective/pahang_lock_erratum.md` and
+`external_validation/DEVIATIONS.md`. Note on wording: the early prelocks call YOLO11n the "deployed
+architecture"; it is the primary detector of the analysis (the product's detector is built mainly on
+YOLO11s), as corrected in `prospective/klang_prelock.json` on 5 Nov 2026 before any later farm was visited.
+
+---
+
+## Earlier versions of this repository
+
+The material below documents the applied durian paper from which this work grew; it is kept unchanged so
+that every earlier number remains reproducible.
+
+## The farm, not the detector, sets the score
 
 Code, result tables, prospective-test data and manuscript for **"The farm, not the detector, sets the score: leave-one-farm-out and prospective evaluation of durian disease and pest detectors"** (Lin Ding Shan).
 
@@ -47,7 +97,7 @@ every push.
 
 | | |
 |---|---|
-| Random split → unseen farm, YOLO11n (deployed) | 0.428 → 0.223 mAP50 (−47.8%) |
+| Random split → unseen farm, YOLO11n (primary detector) | 0.428 → 0.223 mAP50 (−47.8%) |
 | Same, six detectors from three families | −39.3% to −55.8% |
 | Spread across held-out farms (mean of six detectors) | 0.094 – 0.356 |
 | Largest mean difference between two detectors | 0.022 mAP50 |

@@ -1,0 +1,40 @@
+[
+ {
+  "id": "P1",
+  "kind": "below",
+  "key": "yolo11n",
+  "threshold": 0.3255,
+  "statement": "YOLO11n scores below the midpoint of its held-out-farm (0.223) and random-split (0.428) figures"
+ },
+ {
+  "id": "P2",
+  "kind": "within",
+  "key": "yolo11n",
+  "lo": 0.094,
+  "hi": 0.356,
+  "statement": "YOLO11n lies within the range of the eight held-out farms' six-detector means"
+ },
+ {
+  "id": "P3",
+  "kind": "spread_at_most",
+  "keys": [
+   "yolo11n",
+   "yolo11s",
+   "yolo11m",
+   "yolo11l",
+   "rtdetr-l"
+  ],
+  "threshold": 0.05,
+  "statement": "the five detectors' means differ by at most 0.05"
+ },
+ {
+  "id": "P4",
+  "kind": "any_among_lowest",
+  "targets": [
+   "Psyllid",
+   "Psyllid_damage"
+  ],
+  "k": 2,
+  "statement": "a psyllid class is among YOLO11n's two lowest-AP classes"
+ }
+]

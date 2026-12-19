@@ -1,0 +1,17 @@
+{
+ "scores": {
+  "rtdetr-l": 0.126561,
+  "yolo11l": 0.17849,
+  "yolo11m": 0.163883,
+  "yolo11n": 0.129839,
+  "yolo11s": 0.1494
+ },
+ "classes": {
+  "Algal": 0.329475,
+  "Leaf_rot": 0.166617,
+  "Phomopsis": 0.035265,
+  "Psyllid": 0.02578,
+  "Psyllid_damage": 0.031847,
+  "leaf_hopper_damage": 0.190053
+ }
+}

@@ -1,0 +1,20 @@
+name: sitecast
+
+# SiteCast package tests, and recomputation of every forecast-evaluation number in the
+# Nature Methods manuscript from the released result files, on every push.
+
+on: [push, pull_request]
+
+jobs:
+  sitecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "./software/sitecast[test]"
+      - run: pytest -q software/sitecast/tests
+      - run: bash software/sitecast/examples/durian/run_demo.sh
+      - run: python scripts/nm/reproduce_nm.py
+      - run: python scripts/nm/check_nm_manuscript.py

@@ -1,0 +1,405 @@
+{
+ "fig5a": {
+  "durian": {
+   "logit": {
+    "covered": 35,
+    "cases": 35,
+    "mean_width": 0.2945,
+    "mean_interval_score": 0.2945,
+    "below": 0,
+    "above": 0
+   },
+   "normal": {
+    "covered": 33,
+    "cases": 35,
+    "mean_width": 0.275,
+    "mean_interval_score": 0.2824,
+    "below": 0,
+    "above": 2
+   },
+   "percentile": {
+    "covered": 30,
+    "cases": 35,
+    "mean_width": 0.2131,
+    "mean_interval_score": 0.2545,
+    "below": 0,
+    "above": 5
+   },
+   "random_effects": {
+    "covered": 28,
+    "cases": 35,
+    "mean_width": 0.2172,
+    "mean_interval_score": 0.2579,
+    "below": 3,
+    "above": 4
+   },
+   "range": {
+    "covered": 33,
+    "cases": 35,
+    "mean_width": 0.2881,
+    "mean_interval_score": 0.3149,
+    "below": 0,
+    "above": 2
+   },
+   "tolerance": {
+    "covered": 35,
+    "cases": 35,
+    "mean_width": 0.3938,
+    "mean_interval_score": 0.3938,
+    "below": 0,
+    "above": 0
+   }
+  },
+  "cct": {
+   "logit": {
+    "covered": 28,
+    "cases": 30,
+    "mean_width": 0.287,
+    "mean_interval_score": 0.2932,
+    "below": 0,
+    "above": 2
+   },
+   "normal": {
+    "covered": 30,
+    "cases": 30,
+    "mean_width": 0.3411,
+    "mean_interval_score": 0.3411,
+    "below": 0,
+    "above": 0
+   },
+   "percentile": {
+    "covered": 23,
+    "cases": 30,
+    "mean_width": 0.2007,
+    "mean_interval_score": 0.2666,
+    "below": 2,
+    "above": 5
+   },
+   "range": {
+    "covered": 26,
+    "cases": 30,
+    "mean_width": 0.3889,
+    "mean_interval_score": 0.4134,
+    "below": 0,
+    "above": 4
+   },
+   "tolerance": {
+    "covered": 30,
+    "cases": 30,
+    "mean_width": 0.4624,
+    "mean_interval_score": 0.4624,
+    "below": 0,
+    "above": 0
+   }
+  }
+ },
+ "point_mae": {
+  "durian": {
+   "mean": 0.07260245092,
+   "median": 0.07376102235,
+   "random_split": 0.2435140442,
+   "cases": 35
+  },
+  "cct": {
+   "mean": 0.06582441125,
+   "median": 0.06117308111,
+   "random_split": 0.08921579692,
+   "cases": 30
+  }
+ },
+ "yolo11n_sites": {
+  "durian:Seremban": {
+   "y": 0.2978139113,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.07441391126,
+   "err_random": 0.1302860887
+  },
+  "durian:Bentong": {
+   "y": 0.1298394959,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.09356050414,
+   "err_random": 0.2982605041
+  },
+  "durian:Penang": {
+   "y": 0.15410612,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.06929388005,
+   "err_random": 0.27399388
+  },
+  "durian:Tangkak": {
+   "y": 0.1321361516,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.09126384837,
+   "err_random": 0.2959638484
+  },
+  "durian:Labis": {
+   "y": 0.1466851008,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.07671489924,
+   "err_random": 0.2814148992
+  },
+  "durian:Sabah O1": {
+   "y": 0.2639538058,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.04055380575,
+   "err_random": 0.1641461942
+  },
+  "durian:Sabah O2": {
+   "y": 0.3146545457,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.09125454569,
+   "err_random": 0.1134454543
+  },
+  "cct:loc0": {
+   "y": 0.9063710246,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.08223609688,
+   "err_random": 0.01937050842
+  },
+  "cct:loc100": {
+   "y": 0.937396313,
+   "inside": false,
+   "below": false,
+   "err_mean": -0.1132613853,
+   "err_random": -0.01165477996
+  },
+  "cct:loc105": {
+   "y": 0.7354348879,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.08870003982,
+   "err_random": 0.1903066451
+  },
+  "cct:loc125": {
+   "y": 0.8256646601,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.001529732428,
+   "err_random": 0.1000768729
+  },
+  "cct:loc130": {
+   "y": 0.7666478164,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.05748711132,
+   "err_random": 0.1590937166
+  },
+  "cct:loc28": {
+   "y": 0.903494501,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.07935957334,
+   "err_random": 0.02224703196
+  },
+  "cct:loc40": {
+   "y": 0.8814190517,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.05728412396,
+   "err_random": 0.04432248135
+  },
+  "cct:loc46": {
+   "y": 0.8956119549,
+   "inside": true,
+   "below": false,
+   "err_mean": -0.07147702719,
+   "err_random": 0.03012957811
+  },
+  "cct:loc7": {
+   "y": 0.9392504805,
+   "inside": false,
+   "below": false,
+   "err_mean": -0.1151155528,
+   "err_random": -0.01350894751
+  },
+  "cct:loc78": {
+   "y": 0.7358074719,
+   "inside": true,
+   "below": false,
+   "err_mean": 0.08832745577,
+   "err_random": 0.1899340611
+  }
+ },
+ "locked_yolo11n": {
+  "sites": 15,
+  "inside": 13,
+  "below": 0,
+  "above": 2
+ },
+ "all_detector_site_cases": {
+  "cases": 65,
+  "below": 0
+ },
+ "p_no_site_below": {
+  "expected_below": 1.464646465,
+  "p_zero": 0.3076923077
+ },
+ "durian_yolo11n_errors": {
+  "random_split_error_range": [
+   0.1134454543,
+   0.2982605041
+  ],
+  "heldout_mean_error_by_site": {
+   "Seremban": -0.0744,
+   "Bentong": 0.0936,
+   "Penang": 0.0693,
+   "Tangkak": 0.0913,
+   "Labis": 0.0767,
+   "Sabah O1": -0.0406,
+   "Sabah O2": -0.0913
+  }
+ },
+ "louo": {
+  "durian": {
+   "range": 0.7708333333,
+   "normal": 0.7083333333,
+   "logit": 0.7083333333,
+   "percentile": 0.5416666667,
+   "tolerance": 0.8958333333,
+   "nominal_K_minus_1": 0.75
+  },
+  "gwhd": {
+   "range": 0.9574468085,
+   "normal": 0.9361702128,
+   "logit": 0.9468085106,
+   "percentile": 0.9361702128,
+   "tolerance": 0.9574468085,
+   "nominal_K_minus_1": 0.9574468085
+  },
+  "breakhis": {
+   "range": 0.987654321,
+   "normal": 0.9382716049,
+   "logit": 0.8024691358,
+   "percentile": 0.975308642,
+   "tolerance": 0.9444444444,
+   "nominal_K_minus_1": 0.975308642
+  },
+  "har": {
+   "range": 0.9333333333,
+   "normal": 0.95,
+   "logit": 0.9333333333,
+   "percentile": 0.8666666667,
+   "tolerance": 0.9666666667,
+   "nominal_K_minus_1": 0.9333333333
+  },
+  "cct": {
+   "range": 0.8,
+   "normal": 0.9,
+   "logit": 0.8666666667,
+   "percentile": 0.6666666667,
+   "tolerance": 0.9,
+   "nominal_K_minus_1": 0.8
+  },
+  "rdd": {
+   "range": 0.7142857143,
+   "normal": 0.7142857143,
+   "logit": 0.7142857143,
+   "percentile": 0.4285714286,
+   "tolerance": 0.8571428571,
+   "nominal_K_minus_1": 0.7142857143
+  }
+ },
+ "louo_percentile_shortfall": {
+  "durian": 0.2083,
+  "gwhd": 0.0213,
+  "breakhis": 0.0,
+  "har": 0.0667,
+  "cct": 0.1333,
+  "rdd": 0.2857
+ },
+ "subsampling": {
+  "5": {
+   "coverage": {
+    "order_statistic": 0.6828482143,
+    "normal": 0.8181900376,
+    "logit": 0.7682141604,
+    "percentile": 0.553061038,
+    "tolerance": 0.9039888471
+   },
+   "sd_avg_over_datasets": {
+    "order_statistic": 0.2002064901,
+    "normal": 0.1703436583,
+    "logit": 0.1593764577,
+    "percentile": 0.1941917016,
+    "tolerance": 0.1279970686
+   },
+   "order_statistic_nominal": 0.6666666667
+  },
+  "8": {
+   "coverage": {
+    "order_statistic": 0.8021874568,
+    "normal": 0.845479186,
+    "logit": 0.7841512996,
+    "percentile": 0.6641618104,
+    "tolerance": 0.9069181275
+   },
+   "sd_avg_over_datasets": {
+    "order_statistic": 0.1493088946,
+    "normal": 0.1309652662,
+    "logit": 0.1252687813,
+    "percentile": 0.1695841737,
+    "tolerance": 0.09735658359
+   },
+   "order_statistic_nominal": 0.7777777778
+  },
+  "10": {
+   "coverage": {
+    "order_statistic": 0.8411640417,
+    "normal": 0.8502715391,
+    "logit": 0.7934306798,
+    "percentile": 0.6920633248,
+    "tolerance": 0.9048968167
+   },
+   "sd_avg_over_datasets": {
+    "order_statistic": 0.1249016794,
+    "normal": 0.118702647,
+    "logit": 0.111032745,
+    "percentile": 0.1586925442,
+    "tolerance": 0.08897686856
+   },
+   "order_statistic_nominal": 0.8181818182
+  },
+  "15": {
+   "coverage": {
+    "order_statistic": 0.891884154,
+    "normal": 0.8619225063,
+    "logit": 0.8009367898,
+    "percentile": 0.7206921559,
+    "tolerance": 0.9045290404
+   },
+   "sd_avg_over_datasets": {
+    "order_statistic": 0.09855321706,
+    "normal": 0.1032845886,
+    "logit": 0.09770958155,
+    "percentile": 0.1436690377,
+    "tolerance": 0.08331633974
+   },
+   "order_statistic_nominal": 0.875
+  },
+  "20": {
+   "coverage": {
+    "order_statistic": 0.8351297308,
+    "normal": 0.8734461394,
+    "logit": 0.8092364147,
+    "percentile": 0.7583612882,
+    "tolerance": 0.9086491348
+   },
+   "sd_avg_over_datasets": {
+    "order_statistic": 0.1161680406,
+    "normal": 0.09551248467,
+    "logit": 0.0949119528,
+    "percentile": 0.1360395855,
+    "tolerance": 0.07731436688
+   },
+   "order_statistic_nominal": 0.8095238095
+  }
+ }
+}

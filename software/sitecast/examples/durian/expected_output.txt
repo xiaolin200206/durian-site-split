@@ -1,0 +1,39 @@
+== 1-2  forecast from the eight held-out farms (YOLO11n), random split reported for comparison
+K=8  range [0.0932, 0.3982]  nominal level 0.778  P(below lower end) 0.111  median 0.2112  random split 0.4280
+
+== 3a  prelock before the farm is visited (no test set yet)
+prelock written: <demo_output>/bentong_prelock.json
+lock_digest af952c0ffe9f39378b407a001f95a9bb6e02d0e74c28325404a7dace52e26ec2
+8 model files hashed; no test set (prelock)
+Commit or deposit this file now, before scoring.
+
+== 3b  lock after the photographs are labelled, checked against the public prelock
+prelock comparison: identical predictions, models and forecast
+lock written: <demo_output>/bentong_lock.json
+lock_digest b37c093f5d208c5b0e4ad2be20fbf4d4a4d2793dedcaed3b09c987207bda2282
+8 model files hashed; test set 6 files, fingerprint c47d310817843777...
+Commit or deposit this file now, before scoring.
+
+== 4   verify, then score once (observed = released Bentong scores)
+OK: lock b37c093f5d208c5b... matches models, test set
+# SiteCast outcome: bentong
+
+- lock digest: `b37c093f5d208c5b0e4ad2be20fbf4d4a4d2793dedcaed3b09c987207bda2282`
+- scored (UTC): 2026-12-19T04:37:49+00:00
+- verified before scoring: models=True, test set=True
+- predictions held / failed / not applicable: 3 / 1 / 0
+
+| prediction | outcome | detail |
+|---|---|---|
+| P1 | held | observed 0.1298; criterion < 0.3255 |
+| P2 | held | observed 0.1298; criterion within [0.094, 0.356] |
+| P3 | **failed** | spread 0.0519; criterion <= 0.05 |
+| P4 | held | lowest 2: ['Psyllid', 'Psyllid_damage']; targets present: ['Psyllid', 'Psyllid_damage'] |
+
+Forecast for `yolo11n`: observed 0.1298; inside range: True; below lower end: False; median error +0.0814; random-split error +0.2982
+
+== a second scoring is refused (even to another output file), and so is an edited label
+REFUSED: this lock was already scored (1 time(s); see <demo_output>/bentong_lock.json.scorelog). Re-scoring needs --deviation explaining why; every scoring is kept in the ledger.
+MISMATCH test set changed: 6 files now vs 6 locked
+
+outputs in <demo_output>

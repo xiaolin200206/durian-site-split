@@ -1,0 +1,45 @@
+# RxRx1 replication config. Paths are relative to this file. This file is part of the protocol hash.
+
+data_root: ./data
+runs_root: ./runs            # weights (large, not committed)
+results_root: ./results      # one small json per scored batch set (committed)
+manifest_root: ./manifest    # batch lists and sealed fingerprint (committed before training)
+locks_root: ./locks
+
+archive:
+  url: https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  size_bytes: 7407885783
+  name: rxrx1_v1.0.tar.gz
+
+cell_types: [HUVEC, RPE, HEPG2]   # analysed; U2OS is not (expected K = 3)
+primary_cell_type: HUVEC
+min_dev_batches_primary: 10
+min_new_batches_primary: 5
+dev_splits: [train]               # WILDS 'dataset' column values that define development batches
+new_splits: [val, test]           # WILDS 'dataset' column values that define new batches
+train_imaging_site: 1             # imaging site used for training
+inbatch_imaging_site: 2           # imaging site of development batches used for the in-batch figure
+n_classes: 1139
+
+models:                           # order = run order
+  resnet50:    {arch: resnet50,    weights: IMAGENET1K_V1}
+  resnet18:    {arch: resnet18,    weights: IMAGENET1K_V1}
+  densenet121: {arch: densenet121, weights: IMAGENET1K_V1}
+primary_model: resnet50
+
+train:                            # WILDS ERM recipe for RxRx1
+  epochs: 90
+  batch_size: 72
+  lr: 0.001
+  weight_decay: 0.00001
+  warmup_epochs: 10
+  seed: 0
+  workers: 8
+  amp_dtype: bfloat16             # null for full precision
+  eval_batch_size: 256
+
+predictions:
+  alpha: 0.05
+  r2_min_batch_share: 0.5
+
+budget_days: 7

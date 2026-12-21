@@ -1,0 +1,9 @@
+{
+ "fingerprint": {
+  "n_bytes": 2241302481,
+  "n_files": 39384,
+  "sha256": "7afdf00d30838bf8b96bf486846e65990aaed4cf2e6f2b0e1d0d3683b1d37fb0"
+ },
+ "sealed_dir": "data/sealed",
+ "written_utc": "2026-12-21T06:59:43Z"
+}

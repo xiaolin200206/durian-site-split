@@ -1,0 +1,151 @@
+{
+ "archive": {
+  "extracted_to": "/root/autodl-tmp/rxrx1_repo/external_validation/rxrx1/data/extracted",
+  "fetched_utc": "2026-12-21T06:59:29Z",
+  "sha256": "56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa",
+  "size_bytes": 7407885783,
+  "url": "https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz"
+ },
+ "cells": {
+  "HEPG2": {
+   "dev": [
+    "HEPG2-01",
+    "HEPG2-02",
+    "HEPG2-03",
+    "HEPG2-04",
+    "HEPG2-05",
+    "HEPG2-06",
+    "HEPG2-07"
+   ],
+   "n_images_dev": {
+    "HEPG2-01": 2464,
+    "HEPG2-02": 2464,
+    "HEPG2-03": 2464,
+    "HEPG2-04": 2464,
+    "HEPG2-05": 2464,
+    "HEPG2-06": 2464,
+    "HEPG2-07": 2460
+   },
+   "n_images_new": {
+    "HEPG2-08": 2462,
+    "HEPG2-09": 2464,
+    "HEPG2-10": 2464,
+    "HEPG2-11": 2460
+   },
+   "new": [
+    "HEPG2-08",
+    "HEPG2-09",
+    "HEPG2-10",
+    "HEPG2-11"
+   ]
+  },
+  "HUVEC": {
+   "dev": [
+    "HUVEC-01",
+    "HUVEC-02",
+    "HUVEC-03",
+    "HUVEC-04",
+    "HUVEC-05",
+    "HUVEC-06",
+    "HUVEC-07",
+    "HUVEC-08",
+    "HUVEC-09",
+    "HUVEC-10",
+    "HUVEC-11",
+    "HUVEC-12",
+    "HUVEC-13",
+    "HUVEC-14",
+    "HUVEC-15",
+    "HUVEC-16"
+   ],
+   "n_images_dev": {
+    "HUVEC-01": 2464,
+    "HUVEC-02": 2464,
+    "HUVEC-03": 2464,
+    "HUVEC-04": 2464,
+    "HUVEC-05": 2464,
+    "HUVEC-06": 2462,
+    "HUVEC-07": 2464,
+    "HUVEC-08": 2464,
+    "HUVEC-09": 2464,
+    "HUVEC-10": 2464,
+    "HUVEC-11": 2464,
+    "HUVEC-12": 2464,
+    "HUVEC-13": 2448,
+    "HUVEC-14": 2432,
+    "HUVEC-15": 2432,
+    "HUVEC-16": 2464
+   },
+   "n_images_new": {
+    "HUVEC-17": 2464,
+    "HUVEC-18": 2462,
+    "HUVEC-19": 2464,
+    "HUVEC-20": 2464,
+    "HUVEC-21": 2464,
+    "HUVEC-22": 2464,
+    "HUVEC-23": 2462,
+    "HUVEC-24": 2464
+   },
+   "new": [
+    "HUVEC-17",
+    "HUVEC-18",
+    "HUVEC-19",
+    "HUVEC-20",
+    "HUVEC-21",
+    "HUVEC-22",
+    "HUVEC-23",
+    "HUVEC-24"
+   ]
+  },
+  "RPE": {
+   "dev": [
+    "RPE-01",
+    "RPE-02",
+    "RPE-03",
+    "RPE-04",
+    "RPE-05",
+    "RPE-06",
+    "RPE-07"
+   ],
+   "n_images_dev": {
+    "RPE-01": 2464,
+    "RPE-02": 2464,
+    "RPE-03": 2464,
+    "RPE-04": 2462,
+    "RPE-05": 2464,
+    "RPE-06": 2464,
+    "RPE-07": 2464
+   },
+   "n_images_new": {
+    "RPE-08": 2464,
+    "RPE-09": 2462,
+    "RPE-10": 2464,
+    "RPE-11": 2434
+   },
+   "new": [
+    "RPE-08",
+    "RPE-09",
+    "RPE-10",
+    "RPE-11"
+   ]
+  }
+ },
+ "protocol": {
+  "files": {
+   "PREREGISTRATION.md": "ed56545b1bff5ba8e485df060c9367e604ec7dfefd78491dc39ad56fef3e70f3",
+   "analyze.py": "7316d422b3ab54bab08ba33cfc5ce069f75f9f36baccc4d962f5437e441bd71d",
+   "common.py": "741da1a8ff908bbb8190db9c75d92432c259dd17dd680e517a0817607590b7bf",
+   "config.yaml": "eb5b6091e50810b4d8e8266bbee0da100dafda5d8376a3645dba22658d20ecb2",
+   "fetch.py": "7a700f378efe00136ed637b662925dff34f42e5bb78d5bbdd5e14d6fd152918e",
+   "lock_forecast.py": "d0292246ba1774a9e5565835c252628d40c7b38c9374edf77a5ccc2b9a6463b1",
+   "make_synthetic.py": "4697ef778ec07a359dc60af04ae59a5e7b1414c3dd3195d851a8fcf62e79f927",
+   "prepare.py": "ec60a4fa0cbc8ae8755180e5453ff47aa119b9630ea1697b163849a0edb3bc40",
+   "run_score.sh": "5be20390105ffc171260223141458c9d3d980d7b3a9bedf82f8b420ede7fefb4",
+   "score_new.py": "ed7208b78a52f89dc8e9aa211c286c5b68e90a23b824ae93b7f9342ee20c39d6",
+   "selftest.sh": "a071f5650b4f2a06a6b1c6ee5b5492cdcafe1443063fc370222dda927380ed56",
+   "train.py": "92f0e39f2d6032cf5c278e7bc5f48869ab1c268b3095e4ce6a88fcffe59a5a6b"
+  },
+  "protocol_sha256": "35efdc9aa45f3520c9b2b0b01407099de270313ba09e1ee827806e736cdfaaf6"
+ },
+ "written_utc": "2026-12-21T06:59:43Z"
+}

@@ -27,3 +27,17 @@ Changes to `adapters.py`:
   the protocol states.
 
 `sweep_g2f_colab.ipynb` downloads the seven G2F files, checks them and runs `sweep.py` in Colab.
+
+## 3. FLUXNET2015 inputs, 22 December 2026, before any FLUXNET2015 model was trained or scored
+The G2F results (commit 93d5439) were known at this point. No rule, model, threshold or code file was changed in
+response; `sweep.py`, `PROTOCOL.md` and `adapters.py` stay as they were for G2F.
+- Data: the 206 towers offered as "FLUXNET2015 CC-BY-4.0 Data" (the portal's current name for Tier One), SUBSET
+  product, all towers selected, daily files only. The portal now calls FLUXNET2015 outdated and offers a newer
+  system; the preregistered release is kept.
+- `sites.csv` is built from the BADM file of the release: LOCATION_LAT and IGBP, the first listed value where a tower has
+  several; TIER is 1 for all 206 towers.
+- The first year of record is the first year in a tower's daily file, as coded before the download. At some towers the
+  carbon flux starts later than the weather record.
+- Seen so far: the file list with record years and versions. No flux value, summary or score has been displayed.
+
+`sweep_fluxnet_colab.ipynb` builds `sites.csv`, checks the files and runs `sweep.py` in Colab.

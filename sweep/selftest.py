@@ -19,7 +19,7 @@ for yr in range(2017, 2025):
 w = pd.DataFrame(w); q = w.Env.str.endswith("2024")
 pd.DataFrame(tr).to_csv(g / "1_Training_Trait_Data_2014_2023.csv", index=False); pd.DataFrame(tm).to_csv(g / "2_Testing_Meta_Data_2024.csv", index=False)
 pd.DataFrame(te).drop(columns="Date_Planted").to_csv(g / "Test_Set_Observed_Values_ANSWER.csv", index=False)
-w[~q].to_csv(g / "4_Training_Weather_Data_2014_2023.csv", index=False); w[q].to_csv(g / "4_Testing_Weather_Data_2024.csv", index=False)
+w[~q].to_csv(g / "4_Training_Weather_Data_2014_2023_full_year.csv", index=False); w[q].to_csv(g / "4_Testing_Weather_Data_2024_full_year.csv", index=False)
 with open(g / "5_Genotype_Data_All_Years.vcf", "w") as f:
     f.write("##x\n" + "\t".join(["#CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO", "FORMAT"] + H) + "\n")
     for j in range(300): f.write("\t".join(["1", str(j), ".", "A", "C", ".", ".", ".", "GT"] + [["0/0", "0/1", "1/1"][x] for x in G[:, j]]) + "\n")

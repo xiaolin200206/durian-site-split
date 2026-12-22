@@ -56,9 +56,10 @@ def g2f(d: Path) -> dict:
     tm = need(pd.read_csv(one(d, r"^2_Testing_Meta")), ["Env", "Date_Planted"], "testing metadata")
     plant = pd.concat([tr[["Env", "Date_Planted"]], tm[["Env", "Date_Planted"]]])
     plant = pd.to_datetime(plant.set_index("Env").Date_Planted, format="mixed", errors="coerce").groupby(level=0).median()
-    w = pd.concat([pd.read_csv(one(d, r"^4_Training_Weather")), pd.read_csv(one(d, r"^4_Testing_Weather"))],
+    w = pd.concat([pd.read_csv(one(d, r"^4_Training_Weather.*full_year")), pd.read_csv(one(d, r"^4_Testing_Weather.*full_year"))],
                   ignore_index=True)
     need(w, ["Env", "Date"], "weather")
+    w = w.replace([-999, -999.0], np.nan)                    # NASA POWER fill value
     dap = (pd.to_datetime(w.Date.astype(str), format="mixed") - w.Env.map(plant)).dt.days
     w = w[(dap >= 0) & (dap < 150)].assign(win=(dap // 30))
     wx = w.drop(columns="Date").groupby(["Env", "win"]).mean(numeric_only=True).unstack()
@@ -67,7 +68,8 @@ def g2f(d: Path) -> dict:
     df = df.groupby(["Env", "Hybrid"], as_index=False).Yield_Mg_ha.mean()
     df = df.join(wx, on="Env").rename(columns={"Env": "site", "Hybrid": "hybrid", "Yield_Mg_ha": "y"})
     df["start"] = df["year"] = df["fold"] = df.site.str.extract(r"_(\d{4})")[0].astype(int)
-    df["place"] = df.site.str.replace(r"_\d{4}.*", "", regex=True)
+    # one location under several labels: IAH1a/b/c, MOH1_1/_2, TXH1-Dry/-Early/-Late
+    df["place"] = df.site.str.replace(r"_\d{4}.*", "", regex=True).str.replace(r"(-(Dry|Early|Late)|_\d+|(?<=\d)[a-c])$", "", regex=True)
     geno = read_vcf(one(d, r"^5_Genotype.*\.vcf"))
     df = df[df.hybrid.isin(geno.index)]
     return dict(df=df, num=list(wx.columns), cat=[], geno=geno, min_rows=30, min_seasons=3)

@@ -32,3 +32,9 @@ Not a deviation, recorded for completeness: the batch counts found by `prepare.p
      HUVEC-05 (reference level 14/16 = 0.875; for resnet50, [0.2792, 0.5666]), and the number of new HUVEC batches
      inside it is reported with the same one-sided binomial calculation as R3. Because HUVEC-05 was singled out
      after its result was seen, this analysis is exploratory and does not replace R3.
+
+4. **Added exploratory sensitivity analysis: R2 without HUVEC-05 (22 December 2026, after the resnet50 and 13 of
+   the 16 resnet18 HUVEC development results were seen, before any densenet121 result, before the lock and before
+   any new batch was scored).** resnet18 also collapses on HUVEC-05 (0.0101; its other 12 completed batches lie
+   between 0.3612 and 0.5296). A single extreme batch can inflate the batch share in R2, so the same variance
+   decomposition is also reported without HUVEC-05. The decision on R2 uses all 16 batches as pre-registered.

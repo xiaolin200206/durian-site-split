@@ -17,3 +17,18 @@ protocol hash.
 
 Not a deviation, recorded for completeness: the batch counts found by `prepare.py` equal the expected counts
 (HUVEC 16 development / 8 new, RPE 7 / 4, HepG2 7 / 4).
+
+3. **Added exploratory sensitivity analysis: forecast without HUVEC-05 (22 December 2026, after the resnet50
+   development results were seen, before the lock and before any new batch was scored).** The resnet50
+   leave-one-batch-out accuracy of HUVEC-05 is 0.0073; the other 15 HUVEC development batches lie between 0.2792
+   and 0.5666. The training run itself converged (final loss 0.001, no resumption, no undecodable image), and the
+   frozen model, trained with imaging site 1 of HUVEC-05, reaches 0.1981 on its imaging site 2 against
+   0.4927-0.6250 for the other batches, so the batch itself is atypical; the cause is not known.
+   - **Unchanged:** HUVEC-05 stays in the data, the fold is not rerun, and the locked forecast and the decisions
+     on R1-R4 use all 16 development batches as pre-registered. With HUVEC-05 the lower end of the resnet50 range
+     is close to zero, so R3 can fail in practice only through batches above the upper end, and a "consistent"
+     R3 is weak evidence. This will be stated wherever R3 is reported.
+   - **Added:** for each model, the HUVEC range is also computed from the 15 development batches other than
+     HUVEC-05 (reference level 14/16 = 0.875; for resnet50, [0.2792, 0.5666]), and the number of new HUVEC batches
+     inside it is reported with the same one-sided binomial calculation as R3. Because HUVEC-05 was singled out
+     after its result was seen, this analysis is exploratory and does not replace R3.

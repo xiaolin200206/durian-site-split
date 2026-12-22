@@ -1,0 +1,30 @@
+cut 2014: skipped (0 earlier, 24 later)
+cut 2015: skipped (24 earlier, 27 later)
+cut 2016: skipped (51 earlier, 27 later)
+cut 2017 hgb: K=78 later=30
+cut 2017 ridge: K=78 later=30
+cut 2017 rf: K=78 later=30
+cut 2018 hgb: K=108 later=29
+cut 2018 ridge: K=108 later=29
+cut 2018 rf: K=108 later=29
+cut 2019 hgb: K=137 later=28
+cut 2019 ridge: K=137 later=28
+cut 2019 rf: K=137 later=28
+cut 2020 hgb: K=165 later=24
+cut 2020 ridge: K=165 later=24
+cut 2020 rf: K=165 later=24
+cut 2021 hgb: K=189 later=25
+cut 2021 ridge: K=189 later=25
+cut 2021 rf: K=189 later=25
+cut 2022 hgb: K=214 later=27
+cut 2022 ridge: K=214 later=27
+cut 2022 rf: K=214 later=27
+cut 2023 hgb: K=241 later=26
+cut 2023 ridge: K=241 later=26
+cut 2023 rf: K=241 later=26
+cut 2024 hgb: K=267 later=22
+cut 2024 ridge: K=267 later=22
+cut 2024 rf: K=267 later=22
+hgb {'n_later': 211, 'coverage': 0.7535545023696683, 'mean_level': 0.8092913503742739, 'coverage_90ci_by_year': [0.6606334841628959, 0.8461538461538461], 'S1_cuts_over': 7, 'S1_supported': True, 'mean_gap': 0.1682305047795139, 'S2_supported': True}
+ridge {'n_later': 211, 'coverage': 0.7014218009478673, 'mean_level': 0.8092913503742739, 'coverage_90ci_by_year': [0.5960591133004927, 0.8027624621503141], 'S1_cuts_over': 6, 'S1_supported': True, 'mean_gap': 0.06399855959341538, 'S2_supported': False}
+rf {'n_later': 211, 'coverage': 0.7725118483412322, 'mean_level': 0.8092913503742739, 'coverage_90ci_by_year': [0.6697674418604651, 0.8720379146919431], 'S1_cuts_over': 8, 'S1_supported': True, 'mean_gap': 0.18811363620718238, 'S2_supported': True}

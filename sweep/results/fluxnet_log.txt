@@ -1,0 +1,15 @@
+cut 1991: skipped (0 earlier, 1 later)
+cut 1994: skipped (1 earlier, 1 later)
+cut 1995: skipped (2 earlier, 1 later)
+cut 1996: skipped (3 earlier, 10 later)
+cut 1997: skipped (6 earlier, 5 later)
+cut 1998: skipped (14 earlier, 3 later)
+cut 1999: skipped (15 earlier, 4 later)
+cut 2012 rf: K=178 later=8
+cut 2013 hgb: K=188 later=6
+cut 2013 ridge: K=188 later=6
+cut 2013 rf: K=188 later=6
+cut 2014: skipped (199 earlier, 1 later)
+hgb {'n_later': 176, 'coverage': 0.7784090909090909, 'mean_level': 0.8102453387618958, 'coverage_90ci_by_year': [0.7142857142857143, 0.8342557221783741], 'S1_cuts_over': 14, 'S1_supported': True, 'mean_gap': 0.22558949159274425, 'S2_supported': True}
+ridge {'n_later': 176, 'coverage': 0.7897727272727273, 'mean_level': 0.8102453387618958, 'coverage_90ci_by_year': [0.7228814417333198, 0.8514851485148515], 'S1_cuts_over': 12, 'S1_supported': True, 'mean_gap': 0.08954269425346859, 'S2_supported': True}
+rf {'n_later': 176, 'coverage': 0.7840909090909091, 'mean_level': 0.8102453387618958, 'coverage_90ci_by_year': [0.7324718944693884, 0.828403817148161], 'S1_cuts_over': 14, 'S1_supported': True, 'mean_gap': 0.3076486425167511, 'S2_supported': True}

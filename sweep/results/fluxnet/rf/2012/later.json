@@ -1,0 +1,24 @@
+{
+ "forecast_sha256": "1e63283a7f422c65f930395e947b53f5c2e7f0de901f60673687b03073b2625a",
+ "later": {
+  "AU-Cum": 0.2554789833535807,
+  "AU-TTE": 0.098868216581865,
+  "AU-Ync": -0.29457413609146427,
+  "CA-TPD": 0.8747707333938127,
+  "DE-SfN": 0.6223175059608415,
+  "IT-Cp2": 0.6959330856233952,
+  "US-Tw1": 0.8163582178111037,
+  "US-Tw2": 0.6778112267492598
+ },
+ "new_place": {
+  "AU-Cum": true,
+  "AU-TTE": true,
+  "AU-Ync": true,
+  "CA-TPD": true,
+  "DE-SfN": true,
+  "IT-Cp2": true,
+  "US-Tw1": true,
+  "US-Tw2": true
+ },
+ "too_small": []
+}

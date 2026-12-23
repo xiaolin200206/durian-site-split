@@ -1,0 +1,16 @@
+{
+ "forecast_sha256": "e2fd8f16aefa52eecb1d1babae23bb114184ffccc344505127098a728f9083e3",
+ "later": {
+  "AU-Fog": 0.5648997315741271,
+  "CG-Tch": 0.4631256443157001,
+  "CN-Du2": 0.09216542503302055,
+  "CZ-wet": 0.7481953542125407
+ },
+ "new_place": {
+  "AU-Fog": true,
+  "CG-Tch": true,
+  "CN-Du2": true,
+  "CZ-wet": true
+ },
+ "too_small": []
+}

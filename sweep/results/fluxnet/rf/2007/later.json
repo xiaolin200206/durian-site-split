@@ -1,0 +1,30 @@
+{
+ "forecast_sha256": "f60cbc4ba7c5dd007986003d04b6b58993cfa601dc14d8200e19118663c95dac",
+ "later": {
+  "AU-Ade": 0.5141070408550522,
+  "AU-DaP": 0.5200238777642812,
+  "CN-Cng": 0.38763071022335877,
+  "DE-Seh": 0.6276559941345861,
+  "ES-Amo": -0.3404375248122599,
+  "ES-LgS": 0.6395767240859211,
+  "FI-Lom": 0.8712894663259654,
+  "PA-SPn": 0.48162599314215676,
+  "PA-SPs": 0.5074461959560433,
+  "US-UMd": 0.910448754052488,
+  "US-Whs": 0.22142541700496654
+ },
+ "new_place": {
+  "AU-Ade": true,
+  "AU-DaP": true,
+  "CN-Cng": true,
+  "DE-Seh": true,
+  "ES-Amo": true,
+  "ES-LgS": true,
+  "FI-Lom": true,
+  "PA-SPn": true,
+  "PA-SPs": true,
+  "US-UMd": true,
+  "US-Whs": true
+ },
+ "too_small": []
+}

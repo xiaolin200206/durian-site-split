@@ -41,3 +41,9 @@ response; `sweep.py`, `PROTOCOL.md` and `adapters.py` stay as they were for G2F.
 - Seen so far: the file list with record years and versions. No flux value, summary or score has been displayed.
 
 `sweep_fluxnet_colab.ipynb` builds `sites.csv`, checks the files and runs `sweep.py` in Colab.
+
+## 4. FLUXNET2015 run interrupted once, 23 December 2026
+The Colab session disconnected after 38 of 42 cut-model runs. The run was restarted with the same commit, package
+versions and command; finished cuts were skipped, as `sweep.py` was written to do, and 2012 rf and all of 2013 were
+computed in the second session. The screen log of the first session was lost, so `fluxnet_log.txt` covers the second
+session only. Every `later.json` holds the SHA-256 of its `forecast.json`, and all 42 match.

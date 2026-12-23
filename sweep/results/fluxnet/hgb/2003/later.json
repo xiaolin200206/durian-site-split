@@ -1,0 +1,41 @@
+{
+ "forecast_sha256": "03018b79b98621e2dabfb7a43570356f383b7c9874f7331c74aacb1550d37563",
+ "later": {
+  "CA-Gro": 0.83600901455025,
+  "CA-Qfo": 0.7973469213643671,
+  "CA-SF1": 0.7611024640292955,
+  "CN-Cha": 0.747429727067124,
+  "CN-Din": 0.6186803057580674,
+  "CN-Ha2": 0.7995796387941756,
+  "CN-Qia": 0.730457692766453,
+  "IT-Lav": 0.8800380893106572,
+  "IT-MBo": 0.5032213340998186,
+  "JP-MBF": 0.7396368712092866,
+  "MY-PSO": 0.42548378251102315,
+  "RU-Cok": 0.41020933402598736,
+  "US-ARM": -0.2393075762684514,
+  "US-Atq": 0.5090413525275347,
+  "US-KS2": 0.46159995440246276
+ },
+ "new_place": {
+  "CA-Gro": true,
+  "CA-Qfo": true,
+  "CA-SF1": true,
+  "CN-Cha": true,
+  "CN-Din": true,
+  "CN-Ha2": true,
+  "CN-Qia": true,
+  "IT-Lav": true,
+  "IT-MBo": true,
+  "JP-MBF": true,
+  "MY-PSO": true,
+  "RU-Cok": true,
+  "US-ARM": true,
+  "US-Atq": true,
+  "US-KS2": true
+ },
+ "too_small": [
+  "US-Wi1",
+  "US-Wi2"
+ ]
+}

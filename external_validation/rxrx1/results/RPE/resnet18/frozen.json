@@ -1,0 +1,64 @@
+{
+ "cell": "RPE",
+ "env": {
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA vGPU-32GB",
+  "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.35",
+  "protocol_sha256": "35efdc9aa45f3520c9b2b0b01407099de270313ba09e1ee827806e736cdfaaf6",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+ },
+ "epochs": 90,
+ "final_weights_sha256": "1b2882cd66f43957cc129da36008ca4abe173132eabb081121ddf7c37eb9d097",
+ "finished_utc": "2026-12-22T11:20:16Z",
+ "fold": "frozen",
+ "model": "resnet18",
+ "n_train_images": 8623,
+ "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+ "protocol": "frozen_inbatch",
+ "resumptions": [],
+ "scores": {
+  "RPE-01": {
+   "accuracy": 0.2727272727272727,
+   "n_images": 1232
+  },
+  "RPE-02": {
+   "accuracy": 0.26866883116883117,
+   "n_images": 1232
+  },
+  "RPE-03": {
+   "accuracy": 0.24107142857142858,
+   "n_images": 1232
+  },
+  "RPE-04": {
+   "accuracy": 0.2347684809098294,
+   "n_images": 1231
+  },
+  "RPE-05": {
+   "accuracy": 0.21022727272727273,
+   "n_images": 1232
+  },
+  "RPE-06": {
+   "accuracy": 0.24431818181818182,
+   "n_images": 1232
+  },
+  "RPE-07": {
+   "accuracy": 0.1663961038961039,
+   "n_images": 1232
+  }
+ },
+ "steps": 10710,
+ "train_batches": [
+  "RPE-01",
+  "RPE-02",
+  "RPE-03",
+  "RPE-04",
+  "RPE-05",
+  "RPE-06",
+  "RPE-07"
+ ],
+ "train_minutes": 14.4,
+ "undecodable": []
+}

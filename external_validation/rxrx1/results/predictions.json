@@ -1,0 +1,722 @@
+[
+ {
+  "hi": 0.2544642857142857,
+  "id": "W|HEPG2|densenet121|HEPG2-08",
+  "key": "densenet121/HEPG2-08",
+  "kind": "within",
+  "lo": 0.12094155844155845,
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|densenet121|HEPG2-08",
+  "key": "densenet121/HEPG2-08",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-08 is below its in-batch figure",
+  "threshold": 0.32372147306816296
+ },
+ {
+  "hi": 0.2544642857142857,
+  "id": "W|HEPG2|densenet121|HEPG2-09",
+  "key": "densenet121/HEPG2-09",
+  "kind": "within",
+  "lo": 0.12094155844155845,
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|densenet121|HEPG2-09",
+  "key": "densenet121/HEPG2-09",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-09 is below its in-batch figure",
+  "threshold": 0.32372147306816296
+ },
+ {
+  "hi": 0.2544642857142857,
+  "id": "W|HEPG2|densenet121|HEPG2-10",
+  "key": "densenet121/HEPG2-10",
+  "kind": "within",
+  "lo": 0.12094155844155845,
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|densenet121|HEPG2-10",
+  "key": "densenet121/HEPG2-10",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-10 is below its in-batch figure",
+  "threshold": 0.32372147306816296
+ },
+ {
+  "hi": 0.2544642857142857,
+  "id": "W|HEPG2|densenet121|HEPG2-11",
+  "key": "densenet121/HEPG2-11",
+  "kind": "within",
+  "lo": 0.12094155844155845,
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|densenet121|HEPG2-11",
+  "key": "densenet121/HEPG2-11",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HEPG2 batch HEPG2-11 is below its in-batch figure",
+  "threshold": 0.32372147306816296
+ },
+ {
+  "hi": 0.18790584415584416,
+  "id": "W|HEPG2|resnet18|HEPG2-08",
+  "key": "resnet18/HEPG2-08",
+  "kind": "within",
+  "lo": 0.09090909090909091,
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet18|HEPG2-08",
+  "key": "resnet18/HEPG2-08",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-08 is below its in-batch figure",
+  "threshold": 0.2641071617116913
+ },
+ {
+  "hi": 0.18790584415584416,
+  "id": "W|HEPG2|resnet18|HEPG2-09",
+  "key": "resnet18/HEPG2-09",
+  "kind": "within",
+  "lo": 0.09090909090909091,
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet18|HEPG2-09",
+  "key": "resnet18/HEPG2-09",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-09 is below its in-batch figure",
+  "threshold": 0.2641071617116913
+ },
+ {
+  "hi": 0.18790584415584416,
+  "id": "W|HEPG2|resnet18|HEPG2-10",
+  "key": "resnet18/HEPG2-10",
+  "kind": "within",
+  "lo": 0.09090909090909091,
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet18|HEPG2-10",
+  "key": "resnet18/HEPG2-10",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-10 is below its in-batch figure",
+  "threshold": 0.2641071617116913
+ },
+ {
+  "hi": 0.18790584415584416,
+  "id": "W|HEPG2|resnet18|HEPG2-11",
+  "key": "resnet18/HEPG2-11",
+  "kind": "within",
+  "lo": 0.09090909090909091,
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet18|HEPG2-11",
+  "key": "resnet18/HEPG2-11",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HEPG2 batch HEPG2-11 is below its in-batch figure",
+  "threshold": 0.2641071617116913
+ },
+ {
+  "hi": 0.20008116883116883,
+  "id": "W|HEPG2|resnet50|HEPG2-08",
+  "key": "resnet50/HEPG2-08",
+  "kind": "within",
+  "lo": 0.09131493506493507,
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet50|HEPG2-08",
+  "key": "resnet50/HEPG2-08",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-08 is below its in-batch figure",
+  "threshold": 0.25482638731767654
+ },
+ {
+  "hi": 0.20008116883116883,
+  "id": "W|HEPG2|resnet50|HEPG2-09",
+  "key": "resnet50/HEPG2-09",
+  "kind": "within",
+  "lo": 0.09131493506493507,
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet50|HEPG2-09",
+  "key": "resnet50/HEPG2-09",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-09 is below its in-batch figure",
+  "threshold": 0.25482638731767654
+ },
+ {
+  "hi": 0.20008116883116883,
+  "id": "W|HEPG2|resnet50|HEPG2-10",
+  "key": "resnet50/HEPG2-10",
+  "kind": "within",
+  "lo": 0.09131493506493507,
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet50|HEPG2-10",
+  "key": "resnet50/HEPG2-10",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-10 is below its in-batch figure",
+  "threshold": 0.25482638731767654
+ },
+ {
+  "hi": 0.20008116883116883,
+  "id": "W|HEPG2|resnet50|HEPG2-11",
+  "key": "resnet50/HEPG2-11",
+  "kind": "within",
+  "lo": 0.09131493506493507,
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|HEPG2|resnet50|HEPG2-11",
+  "key": "resnet50/HEPG2-11",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HEPG2 batch HEPG2-11 is below its in-batch figure",
+  "threshold": 0.25482638731767654
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-17",
+  "key": "densenet121/HUVEC-17",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-17 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-17",
+  "key": "densenet121/HUVEC-17",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-17 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-18",
+  "key": "densenet121/HUVEC-18",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-18 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-18",
+  "key": "densenet121/HUVEC-18",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-18 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-19",
+  "key": "densenet121/HUVEC-19",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-19 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-19",
+  "key": "densenet121/HUVEC-19",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-19 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-20",
+  "key": "densenet121/HUVEC-20",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-20 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-20",
+  "key": "densenet121/HUVEC-20",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-20 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-21",
+  "key": "densenet121/HUVEC-21",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-21 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-21",
+  "key": "densenet121/HUVEC-21",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-21 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-22",
+  "key": "densenet121/HUVEC-22",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-22 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-22",
+  "key": "densenet121/HUVEC-22",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-22 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-23",
+  "key": "densenet121/HUVEC-23",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-23 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-23",
+  "key": "densenet121/HUVEC-23",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-23 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.6351461038961039,
+  "id": "W|HUVEC|densenet121|HUVEC-24",
+  "key": "densenet121/HUVEC-24",
+  "kind": "within",
+  "lo": 0.01176948051948052,
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-24 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|densenet121|HUVEC-24",
+  "key": "densenet121/HUVEC-24",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new HUVEC batch HUVEC-24 is below its in-batch figure",
+  "threshold": 0.5893088322834292
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-17",
+  "key": "resnet18/HUVEC-17",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-17 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-17",
+  "key": "resnet18/HUVEC-17",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-17 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-18",
+  "key": "resnet18/HUVEC-18",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-18 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-18",
+  "key": "resnet18/HUVEC-18",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-18 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-19",
+  "key": "resnet18/HUVEC-19",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-19 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-19",
+  "key": "resnet18/HUVEC-19",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-19 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-20",
+  "key": "resnet18/HUVEC-20",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-20 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-20",
+  "key": "resnet18/HUVEC-20",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-20 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-21",
+  "key": "resnet18/HUVEC-21",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-21 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-21",
+  "key": "resnet18/HUVEC-21",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-21 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-22",
+  "key": "resnet18/HUVEC-22",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-22 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-22",
+  "key": "resnet18/HUVEC-22",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-22 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-23",
+  "key": "resnet18/HUVEC-23",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-23 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-23",
+  "key": "resnet18/HUVEC-23",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-23 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5296266233766234,
+  "id": "W|HUVEC|resnet18|HUVEC-24",
+  "key": "resnet18/HUVEC-24",
+  "kind": "within",
+  "lo": 0.010146103896103896,
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-24 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet18|HUVEC-24",
+  "key": "resnet18/HUVEC-24",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new HUVEC batch HUVEC-24 is below its in-batch figure",
+  "threshold": 0.5029048519984759
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-17",
+  "key": "resnet50/HUVEC-17",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-17 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-17",
+  "key": "resnet50/HUVEC-17",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-17 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-18",
+  "key": "resnet50/HUVEC-18",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-18 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-18",
+  "key": "resnet50/HUVEC-18",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-18 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-19",
+  "key": "resnet50/HUVEC-19",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-19 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-19",
+  "key": "resnet50/HUVEC-19",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-19 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-20",
+  "key": "resnet50/HUVEC-20",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-20 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-20",
+  "key": "resnet50/HUVEC-20",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-20 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-21",
+  "key": "resnet50/HUVEC-21",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-21 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-21",
+  "key": "resnet50/HUVEC-21",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-21 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-22",
+  "key": "resnet50/HUVEC-22",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-22 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-22",
+  "key": "resnet50/HUVEC-22",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-22 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-23",
+  "key": "resnet50/HUVEC-23",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-23 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-23",
+  "key": "resnet50/HUVEC-23",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-23 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.5665584415584416,
+  "id": "W|HUVEC|resnet50|HUVEC-24",
+  "key": "resnet50/HUVEC-24",
+  "kind": "within",
+  "lo": 0.007305194805194805,
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-24 lies within the range of its 16 LOSO accuracies"
+ },
+ {
+  "id": "B|HUVEC|resnet50|HUVEC-24",
+  "key": "resnet50/HUVEC-24",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new HUVEC batch HUVEC-24 is below its in-batch figure",
+  "threshold": 0.5327834347387044
+ },
+ {
+  "hi": 0.2556818181818182,
+  "id": "W|RPE|densenet121|RPE-08",
+  "key": "densenet121/RPE-08",
+  "kind": "within",
+  "lo": 0.11647727272727272,
+  "statement": "densenet121 accuracy on new RPE batch RPE-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|densenet121|RPE-08",
+  "key": "densenet121/RPE-08",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new RPE batch RPE-08 is below its in-batch figure",
+  "threshold": 0.29305480407952267
+ },
+ {
+  "hi": 0.2556818181818182,
+  "id": "W|RPE|densenet121|RPE-09",
+  "key": "densenet121/RPE-09",
+  "kind": "within",
+  "lo": 0.11647727272727272,
+  "statement": "densenet121 accuracy on new RPE batch RPE-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|densenet121|RPE-09",
+  "key": "densenet121/RPE-09",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new RPE batch RPE-09 is below its in-batch figure",
+  "threshold": 0.29305480407952267
+ },
+ {
+  "hi": 0.2556818181818182,
+  "id": "W|RPE|densenet121|RPE-10",
+  "key": "densenet121/RPE-10",
+  "kind": "within",
+  "lo": 0.11647727272727272,
+  "statement": "densenet121 accuracy on new RPE batch RPE-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|densenet121|RPE-10",
+  "key": "densenet121/RPE-10",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new RPE batch RPE-10 is below its in-batch figure",
+  "threshold": 0.29305480407952267
+ },
+ {
+  "hi": 0.2556818181818182,
+  "id": "W|RPE|densenet121|RPE-11",
+  "key": "densenet121/RPE-11",
+  "kind": "within",
+  "lo": 0.11647727272727272,
+  "statement": "densenet121 accuracy on new RPE batch RPE-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|densenet121|RPE-11",
+  "key": "densenet121/RPE-11",
+  "kind": "below",
+  "statement": "densenet121 accuracy on new RPE batch RPE-11 is below its in-batch figure",
+  "threshold": 0.29305480407952267
+ },
+ {
+  "hi": 0.2150974025974026,
+  "id": "W|RPE|resnet18|RPE-08",
+  "key": "resnet18/RPE-08",
+  "kind": "within",
+  "lo": 0.10430194805194805,
+  "statement": "resnet18 accuracy on new RPE batch RPE-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet18|RPE-08",
+  "key": "resnet18/RPE-08",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new RPE batch RPE-08 is below its in-batch figure",
+  "threshold": 0.2340253674027029
+ },
+ {
+  "hi": 0.2150974025974026,
+  "id": "W|RPE|resnet18|RPE-09",
+  "key": "resnet18/RPE-09",
+  "kind": "within",
+  "lo": 0.10430194805194805,
+  "statement": "resnet18 accuracy on new RPE batch RPE-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet18|RPE-09",
+  "key": "resnet18/RPE-09",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new RPE batch RPE-09 is below its in-batch figure",
+  "threshold": 0.2340253674027029
+ },
+ {
+  "hi": 0.2150974025974026,
+  "id": "W|RPE|resnet18|RPE-10",
+  "key": "resnet18/RPE-10",
+  "kind": "within",
+  "lo": 0.10430194805194805,
+  "statement": "resnet18 accuracy on new RPE batch RPE-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet18|RPE-10",
+  "key": "resnet18/RPE-10",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new RPE batch RPE-10 is below its in-batch figure",
+  "threshold": 0.2340253674027029
+ },
+ {
+  "hi": 0.2150974025974026,
+  "id": "W|RPE|resnet18|RPE-11",
+  "key": "resnet18/RPE-11",
+  "kind": "within",
+  "lo": 0.10430194805194805,
+  "statement": "resnet18 accuracy on new RPE batch RPE-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet18|RPE-11",
+  "key": "resnet18/RPE-11",
+  "kind": "below",
+  "statement": "resnet18 accuracy on new RPE batch RPE-11 is below its in-batch figure",
+  "threshold": 0.2340253674027029
+ },
+ {
+  "hi": 0.2171266233766234,
+  "id": "W|RPE|resnet50|RPE-08",
+  "key": "resnet50/RPE-08",
+  "kind": "within",
+  "lo": 0.11038961038961038,
+  "statement": "resnet50 accuracy on new RPE batch RPE-08 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet50|RPE-08",
+  "key": "resnet50/RPE-08",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new RPE batch RPE-08 is below its in-batch figure",
+  "threshold": 0.24237397307346242
+ },
+ {
+  "hi": 0.2171266233766234,
+  "id": "W|RPE|resnet50|RPE-09",
+  "key": "resnet50/RPE-09",
+  "kind": "within",
+  "lo": 0.11038961038961038,
+  "statement": "resnet50 accuracy on new RPE batch RPE-09 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet50|RPE-09",
+  "key": "resnet50/RPE-09",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new RPE batch RPE-09 is below its in-batch figure",
+  "threshold": 0.24237397307346242
+ },
+ {
+  "hi": 0.2171266233766234,
+  "id": "W|RPE|resnet50|RPE-10",
+  "key": "resnet50/RPE-10",
+  "kind": "within",
+  "lo": 0.11038961038961038,
+  "statement": "resnet50 accuracy on new RPE batch RPE-10 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet50|RPE-10",
+  "key": "resnet50/RPE-10",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new RPE batch RPE-10 is below its in-batch figure",
+  "threshold": 0.24237397307346242
+ },
+ {
+  "hi": 0.2171266233766234,
+  "id": "W|RPE|resnet50|RPE-11",
+  "key": "resnet50/RPE-11",
+  "kind": "within",
+  "lo": 0.11038961038961038,
+  "statement": "resnet50 accuracy on new RPE batch RPE-11 lies within the range of its 7 LOSO accuracies"
+ },
+ {
+  "id": "B|RPE|resnet50|RPE-11",
+  "key": "resnet50/RPE-11",
+  "kind": "below",
+  "statement": "resnet50 accuracy on new RPE batch RPE-11 is below its in-batch figure",
+  "threshold": 0.24237397307346242
+ }
+]

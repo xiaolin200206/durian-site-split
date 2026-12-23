@@ -1,0 +1,109 @@
+{
+ "cell": "HUVEC",
+ "env": {
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA vGPU-32GB",
+  "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.35",
+  "protocol_sha256": "35efdc9aa45f3520c9b2b0b01407099de270313ba09e1ee827806e736cdfaaf6",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+ },
+ "epochs": 90,
+ "final_weights_sha256": "8250e302ec958e4950f8e0639b2e9d3f790101226633a00ad4fefbb6e3a386cc",
+ "finished_utc": "2026-12-21T20:06:31Z",
+ "fold": "frozen",
+ "model": "resnet50",
+ "n_train_images": 19671,
+ "pretrained_sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a",
+ "protocol": "frozen_inbatch",
+ "resumptions": [],
+ "scores": {
+  "HUVEC-01": {
+   "accuracy": 0.5608766233766234,
+   "n_images": 1232
+  },
+  "HUVEC-02": {
+   "accuracy": 0.547077922077922,
+   "n_images": 1232
+  },
+  "HUVEC-03": {
+   "accuracy": 0.5633116883116883,
+   "n_images": 1232
+  },
+  "HUVEC-04": {
+   "accuracy": 0.622564935064935,
+   "n_images": 1232
+  },
+  "HUVEC-05": {
+   "accuracy": 0.19805194805194806,
+   "n_images": 1232
+  },
+  "HUVEC-06": {
+   "accuracy": 0.5215272136474411,
+   "n_images": 1231
+  },
+  "HUVEC-07": {
+   "accuracy": 0.625,
+   "n_images": 1232
+  },
+  "HUVEC-08": {
+   "accuracy": 0.5300324675324676,
+   "n_images": 1232
+  },
+  "HUVEC-09": {
+   "accuracy": 0.4967532467532468,
+   "n_images": 1232
+  },
+  "HUVEC-10": {
+   "accuracy": 0.6038961038961039,
+   "n_images": 1232
+  },
+  "HUVEC-11": {
+   "accuracy": 0.5462662337662337,
+   "n_images": 1232
+  },
+  "HUVEC-12": {
+   "accuracy": 0.5,
+   "n_images": 1232
+  },
+  "HUVEC-13": {
+   "accuracy": 0.5947712418300654,
+   "n_images": 1224
+  },
+  "HUVEC-14": {
+   "accuracy": 0.5649671052631579,
+   "n_images": 1216
+  },
+  "HUVEC-15": {
+   "accuracy": 0.5567434210526315,
+   "n_images": 1216
+  },
+  "HUVEC-16": {
+   "accuracy": 0.4926948051948052,
+   "n_images": 1232
+  }
+ },
+ "steps": 24570,
+ "train_batches": [
+  "HUVEC-01",
+  "HUVEC-02",
+  "HUVEC-03",
+  "HUVEC-04",
+  "HUVEC-05",
+  "HUVEC-06",
+  "HUVEC-07",
+  "HUVEC-08",
+  "HUVEC-09",
+  "HUVEC-10",
+  "HUVEC-11",
+  "HUVEC-12",
+  "HUVEC-13",
+  "HUVEC-14",
+  "HUVEC-15",
+  "HUVEC-16"
+ ],
+ "train_minutes": 49.9,
+ "undecodable": []
+}

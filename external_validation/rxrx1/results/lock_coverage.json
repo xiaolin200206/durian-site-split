@@ -1,0 +1,14 @@
+{
+ "locked": [
+  "HEPG2/densenet121",
+  "HEPG2/resnet18",
+  "HEPG2/resnet50",
+  "HUVEC/densenet121",
+  "HUVEC/resnet18",
+  "HUVEC/resnet50",
+  "RPE/densenet121",
+  "RPE/resnet18",
+  "RPE/resnet50"
+ ],
+ "missing": []
+}

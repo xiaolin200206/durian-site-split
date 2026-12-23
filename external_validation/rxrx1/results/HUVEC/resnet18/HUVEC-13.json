@@ -1,0 +1,48 @@
+{
+ "cell": "HUVEC",
+ "env": {
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA vGPU-32GB",
+  "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.35",
+  "protocol_sha256": "35efdc9aa45f3520c9b2b0b01407099de270313ba09e1ee827806e736cdfaaf6",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+ },
+ "epochs": 90,
+ "final_weights_sha256": "746c063e13de516c557275e95a25dbaf17d072e1c9758d931184ef71ca7439f1",
+ "finished_utc": "2026-12-22T07:38:04Z",
+ "fold": "HUVEC-13",
+ "model": "resnet18",
+ "n_train_images": 18447,
+ "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+ "protocol": "loso",
+ "resumptions": [],
+ "scores": {
+  "HUVEC-13": {
+   "accuracy": 0.4869281045751634,
+   "n_images": 2448
+  }
+ },
+ "steps": 23040,
+ "train_batches": [
+  "HUVEC-01",
+  "HUVEC-02",
+  "HUVEC-03",
+  "HUVEC-04",
+  "HUVEC-05",
+  "HUVEC-06",
+  "HUVEC-07",
+  "HUVEC-08",
+  "HUVEC-09",
+  "HUVEC-10",
+  "HUVEC-11",
+  "HUVEC-12",
+  "HUVEC-14",
+  "HUVEC-15",
+  "HUVEC-16"
+ ],
+ "train_minutes": 29.1,
+ "undecodable": []
+}

@@ -1,0 +1,39 @@
+{
+ "cell": "RPE",
+ "env": {
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA vGPU-32GB",
+  "platform": "Linux-5.4.0-155-generic-x86_64-with-glibc2.35",
+  "protocol_sha256": "35efdc9aa45f3520c9b2b0b01407099de270313ba09e1ee827806e736cdfaaf6",
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+ },
+ "epochs": 90,
+ "final_weights_sha256": "1b75718c2fab4b137ef7ad31dafd85412dde1d96e9456cebabdff689e5a0735b",
+ "finished_utc": "2026-12-23T05:44:33Z",
+ "fold": "RPE-05",
+ "model": "densenet121",
+ "n_train_images": 7391,
+ "pretrained_sha256": "a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395",
+ "protocol": "loso",
+ "resumptions": [],
+ "scores": {
+  "RPE-05": {
+   "accuracy": 0.17816558441558442,
+   "n_images": 2464
+  }
+ },
+ "steps": 9180,
+ "train_batches": [
+  "RPE-01",
+  "RPE-02",
+  "RPE-03",
+  "RPE-04",
+  "RPE-06",
+  "RPE-07"
+ ],
+ "train_minutes": 22.0,
+ "undecodable": []
+}

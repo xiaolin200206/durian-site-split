@@ -193,5 +193,43 @@ for key, mult in cnt.items():
     hit += mult * int((s >= need - 1e-9).sum())
 p = hit / (math.factorial(8) ** 2)
 ok("P(W >= 0.80) = 0.0013", f"{p:.4f}" == "0.0013", p)
+q = N["new_place"]
+ok(
+    "204 maize trials at known locations; other 214 sites: 79% inside against 81%, 18% reached",
+    N["maize"]["known_loc"] == 204
+    and q["n"] == 214
+    and round(q["inside_pct"]) == 79
+    and round(q["level_pct"]) == 81
+    and round(q["reach_pct"]) == 18,
+    (q["inside"], q["reach"]),
+)
+ok(
+    "past record of a location 0.05, within seasons 0.21",
+    round(N["maize"]["track_rho"], 2) == 0.05 and round(N["maize"]["track_rho_within"], 2) == 0.21,
+)
+b = N["batch_statements"]
+ok("96 batch statements, 81 held", b["n"] == 96 and b["held"] == 81)
+ok("E3 fails at 5 of 10, R3 at 4 of 8", N["fail_at"] == {"E3": 5, "R3": 4})
+ok("26 of 31 sealed inside without HUVEC-05", N["sealed"]["inside_no05"] == 26)
+ok(
+    "usual test farm by farm is higher than pooled",
+    round(N["durian"]["usual_farmwise"], 2) == 0.49 and N["durian"]["usual_farmwise"] > N["durian"]["usual"],
+    N["durian"]["usual_farmwise"],
+)
+ok(
+    "year by year: towers 10 against 3 of 14, maize 7 of 8 both",
+    (N["towers"]["choice_held"], N["towers"]["choice_usual"], N["towers"]["cuts"]) == (10, 3, 14)
+    and (N["maize"]["choice_held"], N["maize"]["choice_usual"], N["maize"]["cuts"]) == (7, 7, 8),
+)
+ok(
+    "tower width between 0.45 and 0.65",
+    round(N["towers"]["width_min"], 2) == 0.45 and round(N["towers"]["width_max"], 2) == 0.65,
+)
+rng = np.random.default_rng(1)
+sim = []
+for _ in range(3000):
+    R = np.array([rng.permutation(8) + 1 for _ in range(3)])
+    sim.append(12 * ((R.sum(0) - 13.5) ** 2).sum() / (9 * (512 - 8)))
+ok("W averages 1/m for m unrelated rankings", abs(np.mean(sim) - 1 / 3) < 0.02, round(float(np.mean(sim)), 3))
 print(f"\n{k} checks, {bad} failed")
 sys.exit(bool(bad))

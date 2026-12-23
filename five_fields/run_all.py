@@ -1,4 +1,4 @@
-"""Recompute every number, test every statement and redraw every figure. One CPU, about three minutes."""
+"""Recompute every number, test every statement and redraw every figure. One CPU, about one minute."""
 
 import subprocess
 import sys

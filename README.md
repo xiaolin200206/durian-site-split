@@ -12,7 +12,7 @@ of these scores is the forecast for a new site, with a stated level that follows
 data that produce them) were sealed with cryptographic hashes and each new site was scored once. In two replays, every
 forecast was made only from sites that came earlier in time.
 
-| Test | Folder | New sites | Inside the forecast | Expected | Reached the usual test accuracy |
+| Test | Folder | New sites | Inside the forecast | Implied by the stated level | Reached the usual test accuracy |
 |---|---|---:|---:|---:|---:|
 | Durian farms, photographed after the models were frozen (sealed) | `prospective/` | 5 | 5 | 3.9 | 0 |
 | Camera-trap locations, CCT-20 (sealed) | `external_validation/` | 10 | 8 | 8.2 | 2 |
@@ -21,10 +21,15 @@ forecast was made only from sites that came earlier in time.
 | Flux towers, FLUXNET2015, 2000–2013 (replayed) | `sweep/` | 176 | 137 | 142.6 | 34 |
 | **All** | `five_fields/` | **418** | **323** | **338.5** | **75** |
 
-The usual test accuracy is the one measured on data held back at random from the training sites. Of 35 registered
-predictions 31 held; `five_fields/predictions.py` recomputes all of them.
+The usual test accuracy is the one measured on data held back at random from the training sites. In 204 of the maize
+trials only the season was new, because their locations had held trials before; among the other 214 sites 170 (79%) fell
+inside, against a stated level of 81%.
 
-### Recompute every number and figure
+Of 35 registered predictions (15 statements, some of them tested at five farms or in two datasets) 31 met their
+criteria; `five_fields/predictions.py` recomputes all of them. The microscopy lock also holds 96 statements on single
+batches, of which 81 held.
+
+### Recompute the results and figures
 
 ```bash
 pip install -r requirements.txt

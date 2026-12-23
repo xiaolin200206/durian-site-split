@@ -15,7 +15,7 @@ panels = [
     ("b", "Camera locations", ["CCT-20"], (0.5, 1.0), [0.6, 0.8, 1.0], "YOLO11n", "two other detectors"),
     (
         "c",
-        "Cell batches",
+        "Microscopy batches",
         ["RxRx1 HUVEC", "RxRx1 RPE", "RxRx1 HEPG2"],
         (0, 0.65),
         [0, 0.2, 0.4, 0.6],

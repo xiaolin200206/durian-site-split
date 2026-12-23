@@ -1,9 +1,10 @@
 """Shared look of all figures: Arial metrics (Liberation Sans), 180 mm wide, text 5-7 pt, panel letters 8 pt bold."""
 
 from paths import FIGS
-import matplotlib
+import logging, matplotlib
 
 matplotlib.use("Agg")
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 import matplotlib.pyplot as plt
 from pathlib import Path
 
@@ -42,12 +43,12 @@ FIELDS = ["durian", "camera", "cells", "maize", "towers"]
 NAME = {
     "durian": "Durian farms",
     "camera": "Camera locations",
-    "cells": "Cell batches",
+    "cells": "Microscopy batches",
     "maize": "Maize trials",
     "towers": "Flux towers",
-    "huvec": "Cell batches, HUVEC",
-    "rpe": "Cell batches, RPE",
-    "hepg2": "Cell batches, HepG2",
+    "huvec": "Microscopy, HUVEC",
+    "rpe": "Microscopy, RPE",
+    "hepg2": "Microscopy, HepG2",
 }
 
 

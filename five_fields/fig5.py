@@ -45,7 +45,7 @@ for k, (ds, nm) in enumerate(rows):
         a.scatter(m, y + dy, s=17, facecolor=mf, edgecolor=c, lw=1.1, zorder=4)
 a.axvline(0, color=SEC, lw=0.8, zorder=2)
 a.set_yticks(range(len(rows)))
-a.set_yticklabels([NAME[n].replace("Cell batches", "Cells") for _, n in rows][::-1], fontsize=6.4, color=INK)
+a.set_yticklabels([NAME[n] for _, n in rows][::-1], fontsize=6.4, color=INK)
 a.tick_params(axis="y", length=0, pad=4)
 a.set_ylim(-0.6, len(rows) - 0.4)
 a.set_xlim(-0.2, 0.42)

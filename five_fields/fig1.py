@@ -283,7 +283,7 @@ def tower(x, y):
 for f, x in zip((leaf, cam, cells, maize, tower), cx):
     f(x, top + 0.6)
 rows = [
-    ("Site", ["a farm", "a camera location", "a laboratory batch", "a trial in one season", "a flux tower"]),
+    ("Site", ["a farm", "a camera location", "a microscopy batch", "a trial in one season", "a flux tower"]),
     (
         "Predicted",
         [

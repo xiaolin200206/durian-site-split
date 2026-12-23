@@ -68,10 +68,12 @@ under which fungicides are registered.
 
 ## How it was collected
 
-All images were captured hand-held under natural light by one person, and
-annotated and quality-controlled by the same person. **No background removal
-or colour correction was applied at any stage.** Annotation is lesion-level:
-each visible lesion or insect has its own box.
+All images were captured hand-held under natural light by one person. The
+boxes were drawn by a commercial annotation service, and the photographer
+checked every image. **No background removal or colour correction was applied
+at any stage.** Annotation is lesion-level: each visible lesion or insect has
+its own box. (Corrected on 23 December 2026: version 1.0.0 of this file, in
+Zenodo record 22030623, said that the photographer had also drawn the boxes.)
 
 **Images are released at 640 x 640.** That is the resolution and aspect ratio
 used for training, and it is the form on which every number in the paper was
@@ -117,9 +119,9 @@ Read these before using the data.
   with location services off.
 - **Two farm clusters contain a single image each.** Five farms are of
   usable size.
-- **One annotator, no inter-annotator agreement.** Protocol consistency is a
-  strength; the absence of a second opinion is a weakness. For two classes we
-  expect disagreement would be high. Images whose only annotation was a
+- **No inter-annotator agreement.** One person checked every image, which keeps
+  the standard consistent, but no image was labelled independently by two
+  people. For two classes we expect disagreement would be high. Images whose only annotation was a
   single psyllid egg were withdrawn during quality control, because at the
   magnification needed to see one it was not separable from reflections,
   trichomes and water droplets. Those photographs are retained; only the

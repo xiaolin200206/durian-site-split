@@ -41,9 +41,9 @@ TT = {
     "gwhd": "Wheat heads (mAP50), 47 sessions",
     "breakhis": "Breast histology (accuracy), 81 patients",
     "har": "Wearable sensors (accuracy), 30 people",
-    "huvec": "Cells, HUVEC (accuracy), 16 batches",
-    "rpe": "Cells, RPE (accuracy), 7 batches",
-    "hepg2": "Cells, HepG2 (accuracy), 7 batches",
+    "huvec": "Microscopy, HUVEC (accuracy), 16 batches",
+    "rpe": "Microscopy, RPE (accuracy), 7 batches",
+    "hepg2": "Microscopy, HepG2 (accuracy), 7 batches",
     "maize": "Maize yield (correlation), 267 trials",
     "towers": "Carbon exchange (correlation), 188 towers",
 }
@@ -109,7 +109,7 @@ fig.legend(
     handletextpad=0.2,
     columnspacing=1.6,
 )
-save(fig, "EDFig1")
+save(fig, "EDFig2")
 # ---------------------------------------------------------------- ED Fig. 2: every model at the new sites
 fig = plt.figure(figsize=(180 * MM, 112 * MM))
 a = fig.add_axes([0.275, 0.085, 0.275, 0.835])
@@ -129,7 +129,7 @@ for ds, k in (
     prim = T[(T.ds == ds) & T.prim].model.iloc[0]
     ms = [prim] + [m for m in N["bymodel"][k] if m != prim]
     a.annotate(
-        NAME[k].replace("Cell batches", "Cells"),
+        NAME[k],
         (0, y),
         xycoords=("figure fraction", "data"),
         xytext=(0.012, y),
@@ -178,7 +178,7 @@ b.legend(
     bbox_to_anchor=(-0.02, 0),
     handletextpad=0.2,
 )
-save(fig, "EDFig2")
+save(fig, "EDFig1")
 
 # ---------------------------------------------------------------- ED Fig. 3: every batch of the sealed microscopy test
 R = str(REPO / "external_validation/rxrx1/results") + "/"
@@ -435,7 +435,7 @@ fig.legend(
     handletextpad=0.2,
     columnspacing=1.6,
 )
-save(fig, "EDFig5")
+save(fig, "EDFig6")
 # ---------------------------------------------------------------- ED Fig. 6: maize, the season against the location, and the number of independent sites
 col = {"hgb": (BLUE, "-", "o"), "rf": ("#6b6b6b", "-", "s"), "ridge": ("#6b6b6b", (0, (3, 2)), "^")}
 NMs = {"hgb": "gradient boosting", "rf": "random forest", "ridge": "ridge regression"}
@@ -600,4 +600,4 @@ d.legend(
     borderaxespad=0.1,
 )
 tag(d, "d", "Coverage with and without 2024", dx=-68, dy=15)
-save(fig, "EDFig6")
+save(fig, "EDFig5")

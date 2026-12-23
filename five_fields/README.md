@@ -1,7 +1,6 @@
 # Five fields, 418 new sites
 
-This folder pools the five tests of the repository and recomputes every number, table and figure from the released
-score files. It trains nothing and needs no images, weights or GPU.
+This folder pools the five tests of the repository and recomputes the results and figures from the released score files. It trains nothing and needs no images, weights or GPU.
 
 ```bash
 pip install -r requirements.txt        # pandas, numpy, scipy, matplotlib
@@ -16,7 +15,7 @@ predictions and their outcomes), tidy tables, and the figures as PDF and PNG in 
 | `table.py` | one table of every score at a new site, with its forecast, stated level and usual test accuracy |
 | `predictions.py` | recomputes the 35 registered predictions from the raw score tables |
 | `compute_numbers.py` | pooled counts, intervals, agreement between models, clustering of misses, distance and land at towers |
-| `check_claims.py` | tests 37 statements about the results; fails if one is not supported by the scores |
+| `check_claims.py` | tests 46 statements about the results; fails if one is not supported by the scores |
 | `fig1.py` to `fig5.py`, `extended_data_figures.py` | figures |
 | `tower_coordinates.csv` | positions of the 206 FLUXNET2015 towers (see below) |
 
@@ -24,7 +23,7 @@ predictions and their outcomes), tidy tables, and the figures as PDF and PNG in 
 score for each training site, from a model trained without it. *Forecast*: the central range of the held-out scores,
 [s(j), s(K+1−j)], with stated level (K+1−2j)/(K+1). *New site*: a site that no model was trained on and no forecast used.
 
-**Primary models.** YOLO11n (durian farms, camera locations), ResNet-50 (cell batches), gradient boosting (maize
+**Primary models.** YOLO11n (durian farms, camera locations), ResNet-50 (microscopy batches), gradient boosting (maize
 trials, flux towers). Pooled counts use primary models only; every other model is in the tables.
 
 **Tower positions.** Latitudes are those of the FLUXNET2015 release. Its longitudes were not kept when the inputs were

@@ -542,6 +542,39 @@ for d in ("G2F maize", "FLUXNET2015"):
         width_max=float(w_.w.max()),
     )
 N["pred"] = TALLY
+# sites that are new in place, that is, all but the maize trials at locations with earlier trials
+mt = q_ = pd.read_csv(OUTDIR / "maize_track.csv")
+kn = set(mt[mt.prev.notna()].unit)
+ot = P[~((P.ds == "G2F maize") & P.unit.isin(kn))]
+N["new_place"] = block(ot)
+mm = P[P.ds == "G2F maize"].groupby("cut").agg(d=("devmean", "first"), y=("y", "mean"))
+N["maize"]["season_centre_r"] = float(np.corrcoef(mm.d, mm.y)[0, 1])
+# the 96 statements on single microscopy batches in the lock
+oc = json.loads((G / "external_validation/rxrx1/results/new/outcome.json").read_text())
+bs = pd.DataFrame(
+    [
+        dict(
+            kind=x["id"].split("|")[0], cell=x["id"].split("|")[1], model=x["id"].split("|")[2], held=bool(x["held"])
+        )
+        for x in oc["predictions"]
+    ]
+)
+N["batch_statements"] = dict(
+    n=len(bs),
+    held=int(bs.held.sum()),
+    failed=int((~bs.held).sum()),
+    table={f"{c}/{m}/{k}": [int(h.held.sum()), len(h)] for (c, m, k), h in bs.groupby(["cell", "model", "kind"])},
+)
+# usual test of the durian detectors scored farm by farm instead of over all test images together
+N["durian"]["usual_farmwise"] = json.loads((G / "results_applied/paper_numbers.json").read_text())[
+    "random_split_farm_weighted"
+]["yolo11n"]
+N["sealed"]["inside_no05"] = N["sealed"]["inside"] - N["huvec"]["inside"] + N["rx"]["no05_inside"]
+low = lambda k, n, p: sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1))
+N["fail_at"] = dict(
+    E3=max(k for k in range(11) if low(k, 10, 9 / 11) < 0.05),
+    R3=max(k for k in range(9) if low(k, 8, 15 / 17) < 0.05),
+)
 
 
 def clean(o):

@@ -1,0 +1,307 @@
+{
+ "R1": {
+  "per_model": {
+   "densenet121": {
+    "inbatch": 0.5893088322834292,
+    "loso_mean": 0.47820065235391584
+   },
+   "resnet18": {
+    "inbatch": 0.5029048519984759,
+    "loso_mean": 0.40153325347595326
+   },
+   "resnet50": {
+    "inbatch": 0.5327834347387044,
+    "loso_mean": 0.43272557893506647
+   }
+  },
+  "supported": true
+ },
+ "R2": {
+  "batch_share": 0.9162557610993953,
+  "model_share": 0.07496140445160343,
+  "models": [
+   "resnet50",
+   "resnet18",
+   "densenet121"
+  ],
+  "residual_share": 0.008782834449001286,
+  "supported": true
+ },
+ "R3_R4": {
+  "K": 16,
+  "R3_binomial_p": 1.0,
+  "R3_consistent": true,
+  "R4_sign_p": 0.03515625,
+  "R4_supported": true,
+  "above_upper_end": 0,
+  "alternative_intervals_inside": {
+   "logit": 8,
+   "normal": 8,
+   "percentile": 6,
+   "range": 8,
+   "tolerance": 8
+  },
+  "below_inbatch": 7,
+  "below_lower_end": 0,
+  "inbatch": 0.5327834347387044,
+  "inside": 8,
+  "level": 0.8823529411764706,
+  "n_new": 8,
+  "range": [
+   0.007305194805194805,
+   0.5665584415584416
+  ]
+ },
+ "descriptive_other_models": {
+  "HEPG2/densenet121": {
+   "K": 7,
+   "R3_binomial_p": 0.05078125,
+   "R3_consistent": true,
+   "R4_sign_p": 0.6875,
+   "R4_supported": false,
+   "above_upper_end": 2,
+   "alternative_intervals_inside": {
+    "logit": 1,
+    "normal": 1,
+    "percentile": 0,
+    "range": 1,
+    "tolerance": 2
+   },
+   "below_inbatch": 2,
+   "below_lower_end": 1,
+   "inbatch": 0.32372147306816296,
+   "inside": 1,
+   "level": 0.75,
+   "n_new": 4,
+   "range": [
+    0.12094155844155845,
+    0.2544642857142857
+   ]
+  },
+  "HEPG2/resnet18": {
+   "K": 7,
+   "R3_binomial_p": 0.05078125,
+   "R3_consistent": true,
+   "R4_sign_p": 0.3125,
+   "R4_supported": false,
+   "above_upper_end": 2,
+   "alternative_intervals_inside": {
+    "logit": 1,
+    "normal": 0,
+    "percentile": 0,
+    "range": 1,
+    "tolerance": 2
+   },
+   "below_inbatch": 3,
+   "below_lower_end": 1,
+   "inbatch": 0.2641071617116913,
+   "inside": 1,
+   "level": 0.75,
+   "n_new": 4,
+   "range": [
+    0.09090909090909091,
+    0.18790584415584416
+   ]
+  },
+  "HUVEC/densenet121": {
+   "K": 16,
+   "R3_binomial_p": 1.0,
+   "R3_consistent": true,
+   "R4_sign_p": 0.03515625,
+   "R4_supported": true,
+   "above_upper_end": 0,
+   "alternative_intervals_inside": {
+    "logit": 8,
+    "normal": 8,
+    "percentile": 6,
+    "range": 8,
+    "tolerance": 8
+   },
+   "below_inbatch": 7,
+   "below_lower_end": 0,
+   "inbatch": 0.5893088322834292,
+   "inside": 8,
+   "level": 0.8823529411764706,
+   "n_new": 8,
+   "range": [
+    0.01176948051948052,
+    0.6351461038961039
+   ]
+  },
+  "HUVEC/resnet18": {
+   "K": 16,
+   "R3_binomial_p": 1.0,
+   "R3_consistent": true,
+   "R4_sign_p": 0.03515625,
+   "R4_supported": true,
+   "above_upper_end": 0,
+   "alternative_intervals_inside": {
+    "logit": 8,
+    "normal": 8,
+    "percentile": 7,
+    "range": 8,
+    "tolerance": 8
+   },
+   "below_inbatch": 7,
+   "below_lower_end": 0,
+   "inbatch": 0.5029048519984759,
+   "inside": 8,
+   "level": 0.8823529411764706,
+   "n_new": 8,
+   "range": [
+    0.010146103896103896,
+    0.5296266233766234
+   ]
+  },
+  "RPE/densenet121": {
+   "K": 7,
+   "R3_binomial_p": 1.0,
+   "R3_consistent": true,
+   "R4_sign_p": 0.0625,
+   "R4_supported": false,
+   "above_upper_end": 0,
+   "alternative_intervals_inside": {
+    "logit": 4,
+    "normal": 4,
+    "percentile": 2,
+    "range": 4,
+    "tolerance": 4
+   },
+   "below_inbatch": 4,
+   "below_lower_end": 0,
+   "inbatch": 0.29305480407952267,
+   "inside": 4,
+   "level": 0.75,
+   "n_new": 4,
+   "range": [
+    0.11647727272727272,
+    0.2556818181818182
+   ]
+  },
+  "RPE/resnet18": {
+   "K": 7,
+   "R3_binomial_p": 1.0,
+   "R3_consistent": true,
+   "R4_sign_p": 0.0625,
+   "R4_supported": false,
+   "above_upper_end": 0,
+   "alternative_intervals_inside": {
+    "logit": 4,
+    "normal": 4,
+    "percentile": 4,
+    "range": 4,
+    "tolerance": 4
+   },
+   "below_inbatch": 4,
+   "below_lower_end": 0,
+   "inbatch": 0.2340253674027029,
+   "inside": 4,
+   "level": 0.75,
+   "n_new": 4,
+   "range": [
+    0.10430194805194805,
+    0.2150974025974026
+   ]
+  }
+ },
+ "primary": {
+  "cell": "HUVEC",
+  "model": "resnet50"
+ },
+ "secondary": {
+  "HEPG2": {
+   "R1": {
+    "per_model": {
+     "densenet121": {
+      "inbatch": 0.32372147306816296,
+      "loso_mean": 0.1823302713546616
+     },
+     "resnet18": {
+      "inbatch": 0.2641071617116913,
+      "loso_mean": 0.13993600766248848
+     },
+     "resnet50": {
+      "inbatch": 0.25482638731767654,
+      "loso_mean": 0.14521650678009562
+     }
+    },
+    "supported": true
+   },
+   "R3_R4": {
+    "K": 7,
+    "R3_binomial_p": 0.26171875,
+    "R3_consistent": true,
+    "R4_sign_p": 0.3125,
+    "R4_supported": false,
+    "above_upper_end": 2,
+    "alternative_intervals_inside": {
+     "logit": 2,
+     "normal": 2,
+     "percentile": 1,
+     "range": 2,
+     "tolerance": 2
+    },
+    "below_inbatch": 3,
+    "below_lower_end": 0,
+    "inbatch": 0.25482638731767654,
+    "inside": 2,
+    "level": 0.75,
+    "n_new": 4,
+    "range": [
+     0.09131493506493507,
+     0.20008116883116883
+    ]
+   }
+  },
+  "RPE": {
+   "R1": {
+    "per_model": {
+     "densenet121": {
+      "inbatch": 0.29305480407952267,
+      "loso_mean": 0.18868187922092994
+     },
+     "resnet18": {
+      "inbatch": 0.2340253674027029,
+      "loso_mean": 0.15992040047685863
+     },
+     "resnet50": {
+      "inbatch": 0.24237397307346242,
+      "loso_mean": 0.15997757754604686
+     }
+    },
+    "supported": true
+   },
+   "R3_R4": {
+    "K": 7,
+    "R3_binomial_p": 1.0,
+    "R3_consistent": true,
+    "R4_sign_p": 0.0625,
+    "R4_supported": false,
+    "above_upper_end": 0,
+    "alternative_intervals_inside": {
+     "logit": 4,
+     "normal": 4,
+     "percentile": 4,
+     "range": 4,
+     "tolerance": 4
+    },
+    "below_inbatch": 4,
+    "below_lower_end": 0,
+    "inbatch": 0.24237397307346242,
+    "inside": 4,
+    "level": 0.75,
+    "n_new": 4,
+    "range": [
+     0.11038961038961038,
+     0.2171266233766234
+    ]
+   }
+  },
+  "pooled": {
+   "expected": 13.058823529411764,
+   "inside": 14,
+   "n_new": 16,
+   "poisson_binomial_p": 0.8259011516849607
+  }
+ }
+}

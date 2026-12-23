@@ -1,0 +1,656 @@
+{
+ "deviation": null,
+ "earlier_scorings": [],
+ "failed": 15,
+ "forecast_check": null,
+ "held": 81,
+ "lock_digest": "3cfaaf4246f2895f3ad49b384ed386f8e3cede437467eac3b278e567a5f7ab9e",
+ "not_applicable": 0,
+ "observed": {
+  "classes": {},
+  "scores": {
+   "densenet121/HEPG2-08": 0.22745735174654752,
+   "densenet121/HEPG2-09": 0.10349025974025974,
+   "densenet121/HEPG2-10": 0.3262987012987013,
+   "densenet121/HEPG2-11": 0.3439024390243902,
+   "densenet121/HUVEC-17": 0.44439935064935066,
+   "densenet121/HUVEC-18": 0.27822908204711616,
+   "densenet121/HUVEC-19": 0.48579545454545453,
+   "densenet121/HUVEC-20": 0.6006493506493507,
+   "densenet121/HUVEC-21": 0.40868506493506496,
+   "densenet121/HUVEC-22": 0.5186688311688312,
+   "densenet121/HUVEC-23": 0.45897644191714054,
+   "densenet121/HUVEC-24": 0.4967532467532468,
+   "densenet121/RPE-08": 0.1757305194805195,
+   "densenet121/RPE-09": 0.2331437855402112,
+   "densenet121/RPE-10": 0.21956168831168832,
+   "densenet121/RPE-11": 0.23336072308956451,
+   "resnet18/HEPG2-08": 0.18724614134849715,
+   "resnet18/HEPG2-09": 0.07913961038961038,
+   "resnet18/HEPG2-10": 0.25487012987012986,
+   "resnet18/HEPG2-11": 0.2890243902439024,
+   "resnet18/HUVEC-17": 0.38311688311688313,
+   "resnet18/HUVEC-18": 0.22095857026807472,
+   "resnet18/HUVEC-19": 0.4237012987012987,
+   "resnet18/HUVEC-20": 0.5097402597402597,
+   "resnet18/HUVEC-21": 0.34415584415584416,
+   "resnet18/HUVEC-22": 0.463474025974026,
+   "resnet18/HUVEC-23": 0.40089358245329,
+   "resnet18/HUVEC-24": 0.4074675324675325,
+   "resnet18/RPE-08": 0.13717532467532467,
+   "resnet18/RPE-09": 0.17465475223395613,
+   "resnet18/RPE-10": 0.17491883116883117,
+   "resnet18/RPE-11": 0.18611339359079704,
+   "resnet50/HEPG2-08": 0.18724614134849715,
+   "resnet50/HEPG2-09": 0.10186688311688312,
+   "resnet50/HEPG2-10": 0.25243506493506496,
+   "resnet50/HEPG2-11": 0.2890243902439024,
+   "resnet50/HUVEC-17": 0.38961038961038963,
+   "resnet50/HUVEC-18": 0.2388302193338749,
+   "resnet50/HUVEC-19": 0.442775974025974,
+   "resnet50/HUVEC-20": 0.5458603896103896,
+   "resnet50/HUVEC-21": 0.36810064935064934,
+   "resnet50/HUVEC-22": 0.4699675324675325,
+   "resnet50/HUVEC-23": 0.41551584077985376,
+   "resnet50/HUVEC-24": 0.4630681818181818,
+   "resnet50/RPE-08": 0.1534090909090909,
+   "resnet50/RPE-09": 0.19374492282696995,
+   "resnet50/RPE-10": 0.19074675324675325,
+   "resnet50/RPE-11": 0.1865242399342646
+  }
+ },
+ "observed_sha256": "a308270c6c32880ffb47d34861717e99da7626c3f7fac8bbba50e971084aca4d",
+ "outcome_digest": "8e51c08cad83324415230f89b3b3a14758757b99bed4ef4903f4888ca3e4d695",
+ "predictions": [
+  {
+   "detail": "observed 0.2275; criterion within [0.12094155844155845, 0.2544642857142857]",
+   "held": true,
+   "id": "W|HEPG2|densenet121|HEPG2-08",
+   "value": 0.22745735174654752
+  },
+  {
+   "detail": "observed 0.2275; criterion < 0.32372147306816296",
+   "held": true,
+   "id": "B|HEPG2|densenet121|HEPG2-08",
+   "value": 0.22745735174654752
+  },
+  {
+   "detail": "observed 0.1035; criterion within [0.12094155844155845, 0.2544642857142857]",
+   "held": false,
+   "id": "W|HEPG2|densenet121|HEPG2-09",
+   "value": 0.10349025974025974
+  },
+  {
+   "detail": "observed 0.1035; criterion < 0.32372147306816296",
+   "held": true,
+   "id": "B|HEPG2|densenet121|HEPG2-09",
+   "value": 0.10349025974025974
+  },
+  {
+   "detail": "observed 0.3263; criterion within [0.12094155844155845, 0.2544642857142857]",
+   "held": false,
+   "id": "W|HEPG2|densenet121|HEPG2-10",
+   "value": 0.3262987012987013
+  },
+  {
+   "detail": "observed 0.3263; criterion < 0.32372147306816296",
+   "held": false,
+   "id": "B|HEPG2|densenet121|HEPG2-10",
+   "value": 0.3262987012987013
+  },
+  {
+   "detail": "observed 0.3439; criterion within [0.12094155844155845, 0.2544642857142857]",
+   "held": false,
+   "id": "W|HEPG2|densenet121|HEPG2-11",
+   "value": 0.3439024390243902
+  },
+  {
+   "detail": "observed 0.3439; criterion < 0.32372147306816296",
+   "held": false,
+   "id": "B|HEPG2|densenet121|HEPG2-11",
+   "value": 0.3439024390243902
+  },
+  {
+   "detail": "observed 0.1872; criterion within [0.09090909090909091, 0.18790584415584416]",
+   "held": true,
+   "id": "W|HEPG2|resnet18|HEPG2-08",
+   "value": 0.18724614134849715
+  },
+  {
+   "detail": "observed 0.1872; criterion < 0.2641071617116913",
+   "held": true,
+   "id": "B|HEPG2|resnet18|HEPG2-08",
+   "value": 0.18724614134849715
+  },
+  {
+   "detail": "observed 0.0791; criterion within [0.09090909090909091, 0.18790584415584416]",
+   "held": false,
+   "id": "W|HEPG2|resnet18|HEPG2-09",
+   "value": 0.07913961038961038
+  },
+  {
+   "detail": "observed 0.0791; criterion < 0.2641071617116913",
+   "held": true,
+   "id": "B|HEPG2|resnet18|HEPG2-09",
+   "value": 0.07913961038961038
+  },
+  {
+   "detail": "observed 0.2549; criterion within [0.09090909090909091, 0.18790584415584416]",
+   "held": false,
+   "id": "W|HEPG2|resnet18|HEPG2-10",
+   "value": 0.25487012987012986
+  },
+  {
+   "detail": "observed 0.2549; criterion < 0.2641071617116913",
+   "held": true,
+   "id": "B|HEPG2|resnet18|HEPG2-10",
+   "value": 0.25487012987012986
+  },
+  {
+   "detail": "observed 0.2890; criterion within [0.09090909090909091, 0.18790584415584416]",
+   "held": false,
+   "id": "W|HEPG2|resnet18|HEPG2-11",
+   "value": 0.2890243902439024
+  },
+  {
+   "detail": "observed 0.2890; criterion < 0.2641071617116913",
+   "held": false,
+   "id": "B|HEPG2|resnet18|HEPG2-11",
+   "value": 0.2890243902439024
+  },
+  {
+   "detail": "observed 0.1872; criterion within [0.09131493506493507, 0.20008116883116883]",
+   "held": true,
+   "id": "W|HEPG2|resnet50|HEPG2-08",
+   "value": 0.18724614134849715
+  },
+  {
+   "detail": "observed 0.1872; criterion < 0.25482638731767654",
+   "held": true,
+   "id": "B|HEPG2|resnet50|HEPG2-08",
+   "value": 0.18724614134849715
+  },
+  {
+   "detail": "observed 0.1019; criterion within [0.09131493506493507, 0.20008116883116883]",
+   "held": true,
+   "id": "W|HEPG2|resnet50|HEPG2-09",
+   "value": 0.10186688311688312
+  },
+  {
+   "detail": "observed 0.1019; criterion < 0.25482638731767654",
+   "held": true,
+   "id": "B|HEPG2|resnet50|HEPG2-09",
+   "value": 0.10186688311688312
+  },
+  {
+   "detail": "observed 0.2524; criterion within [0.09131493506493507, 0.20008116883116883]",
+   "held": false,
+   "id": "W|HEPG2|resnet50|HEPG2-10",
+   "value": 0.25243506493506496
+  },
+  {
+   "detail": "observed 0.2524; criterion < 0.25482638731767654",
+   "held": true,
+   "id": "B|HEPG2|resnet50|HEPG2-10",
+   "value": 0.25243506493506496
+  },
+  {
+   "detail": "observed 0.2890; criterion within [0.09131493506493507, 0.20008116883116883]",
+   "held": false,
+   "id": "W|HEPG2|resnet50|HEPG2-11",
+   "value": 0.2890243902439024
+  },
+  {
+   "detail": "observed 0.2890; criterion < 0.25482638731767654",
+   "held": false,
+   "id": "B|HEPG2|resnet50|HEPG2-11",
+   "value": 0.2890243902439024
+  },
+  {
+   "detail": "observed 0.4444; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-17",
+   "value": 0.44439935064935066
+  },
+  {
+   "detail": "observed 0.4444; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-17",
+   "value": 0.44439935064935066
+  },
+  {
+   "detail": "observed 0.2782; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-18",
+   "value": 0.27822908204711616
+  },
+  {
+   "detail": "observed 0.2782; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-18",
+   "value": 0.27822908204711616
+  },
+  {
+   "detail": "observed 0.4858; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-19",
+   "value": 0.48579545454545453
+  },
+  {
+   "detail": "observed 0.4858; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-19",
+   "value": 0.48579545454545453
+  },
+  {
+   "detail": "observed 0.6006; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-20",
+   "value": 0.6006493506493507
+  },
+  {
+   "detail": "observed 0.6006; criterion < 0.5893088322834292",
+   "held": false,
+   "id": "B|HUVEC|densenet121|HUVEC-20",
+   "value": 0.6006493506493507
+  },
+  {
+   "detail": "observed 0.4087; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-21",
+   "value": 0.40868506493506496
+  },
+  {
+   "detail": "observed 0.4087; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-21",
+   "value": 0.40868506493506496
+  },
+  {
+   "detail": "observed 0.5187; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-22",
+   "value": 0.5186688311688312
+  },
+  {
+   "detail": "observed 0.5187; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-22",
+   "value": 0.5186688311688312
+  },
+  {
+   "detail": "observed 0.4590; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-23",
+   "value": 0.45897644191714054
+  },
+  {
+   "detail": "observed 0.4590; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-23",
+   "value": 0.45897644191714054
+  },
+  {
+   "detail": "observed 0.4968; criterion within [0.01176948051948052, 0.6351461038961039]",
+   "held": true,
+   "id": "W|HUVEC|densenet121|HUVEC-24",
+   "value": 0.4967532467532468
+  },
+  {
+   "detail": "observed 0.4968; criterion < 0.5893088322834292",
+   "held": true,
+   "id": "B|HUVEC|densenet121|HUVEC-24",
+   "value": 0.4967532467532468
+  },
+  {
+   "detail": "observed 0.3831; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-17",
+   "value": 0.38311688311688313
+  },
+  {
+   "detail": "observed 0.3831; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-17",
+   "value": 0.38311688311688313
+  },
+  {
+   "detail": "observed 0.2210; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-18",
+   "value": 0.22095857026807472
+  },
+  {
+   "detail": "observed 0.2210; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-18",
+   "value": 0.22095857026807472
+  },
+  {
+   "detail": "observed 0.4237; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-19",
+   "value": 0.4237012987012987
+  },
+  {
+   "detail": "observed 0.4237; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-19",
+   "value": 0.4237012987012987
+  },
+  {
+   "detail": "observed 0.5097; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-20",
+   "value": 0.5097402597402597
+  },
+  {
+   "detail": "observed 0.5097; criterion < 0.5029048519984759",
+   "held": false,
+   "id": "B|HUVEC|resnet18|HUVEC-20",
+   "value": 0.5097402597402597
+  },
+  {
+   "detail": "observed 0.3442; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-21",
+   "value": 0.34415584415584416
+  },
+  {
+   "detail": "observed 0.3442; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-21",
+   "value": 0.34415584415584416
+  },
+  {
+   "detail": "observed 0.4635; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-22",
+   "value": 0.463474025974026
+  },
+  {
+   "detail": "observed 0.4635; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-22",
+   "value": 0.463474025974026
+  },
+  {
+   "detail": "observed 0.4009; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-23",
+   "value": 0.40089358245329
+  },
+  {
+   "detail": "observed 0.4009; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-23",
+   "value": 0.40089358245329
+  },
+  {
+   "detail": "observed 0.4075; criterion within [0.010146103896103896, 0.5296266233766234]",
+   "held": true,
+   "id": "W|HUVEC|resnet18|HUVEC-24",
+   "value": 0.4074675324675325
+  },
+  {
+   "detail": "observed 0.4075; criterion < 0.5029048519984759",
+   "held": true,
+   "id": "B|HUVEC|resnet18|HUVEC-24",
+   "value": 0.4074675324675325
+  },
+  {
+   "detail": "observed 0.3896; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-17",
+   "value": 0.38961038961038963
+  },
+  {
+   "detail": "observed 0.3896; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-17",
+   "value": 0.38961038961038963
+  },
+  {
+   "detail": "observed 0.2388; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-18",
+   "value": 0.2388302193338749
+  },
+  {
+   "detail": "observed 0.2388; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-18",
+   "value": 0.2388302193338749
+  },
+  {
+   "detail": "observed 0.4428; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-19",
+   "value": 0.442775974025974
+  },
+  {
+   "detail": "observed 0.4428; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-19",
+   "value": 0.442775974025974
+  },
+  {
+   "detail": "observed 0.5459; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-20",
+   "value": 0.5458603896103896
+  },
+  {
+   "detail": "observed 0.5459; criterion < 0.5327834347387044",
+   "held": false,
+   "id": "B|HUVEC|resnet50|HUVEC-20",
+   "value": 0.5458603896103896
+  },
+  {
+   "detail": "observed 0.3681; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-21",
+   "value": 0.36810064935064934
+  },
+  {
+   "detail": "observed 0.3681; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-21",
+   "value": 0.36810064935064934
+  },
+  {
+   "detail": "observed 0.4700; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-22",
+   "value": 0.4699675324675325
+  },
+  {
+   "detail": "observed 0.4700; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-22",
+   "value": 0.4699675324675325
+  },
+  {
+   "detail": "observed 0.4155; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-23",
+   "value": 0.41551584077985376
+  },
+  {
+   "detail": "observed 0.4155; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-23",
+   "value": 0.41551584077985376
+  },
+  {
+   "detail": "observed 0.4631; criterion within [0.007305194805194805, 0.5665584415584416]",
+   "held": true,
+   "id": "W|HUVEC|resnet50|HUVEC-24",
+   "value": 0.4630681818181818
+  },
+  {
+   "detail": "observed 0.4631; criterion < 0.5327834347387044",
+   "held": true,
+   "id": "B|HUVEC|resnet50|HUVEC-24",
+   "value": 0.4630681818181818
+  },
+  {
+   "detail": "observed 0.1757; criterion within [0.11647727272727272, 0.2556818181818182]",
+   "held": true,
+   "id": "W|RPE|densenet121|RPE-08",
+   "value": 0.1757305194805195
+  },
+  {
+   "detail": "observed 0.1757; criterion < 0.29305480407952267",
+   "held": true,
+   "id": "B|RPE|densenet121|RPE-08",
+   "value": 0.1757305194805195
+  },
+  {
+   "detail": "observed 0.2331; criterion within [0.11647727272727272, 0.2556818181818182]",
+   "held": true,
+   "id": "W|RPE|densenet121|RPE-09",
+   "value": 0.2331437855402112
+  },
+  {
+   "detail": "observed 0.2331; criterion < 0.29305480407952267",
+   "held": true,
+   "id": "B|RPE|densenet121|RPE-09",
+   "value": 0.2331437855402112
+  },
+  {
+   "detail": "observed 0.2196; criterion within [0.11647727272727272, 0.2556818181818182]",
+   "held": true,
+   "id": "W|RPE|densenet121|RPE-10",
+   "value": 0.21956168831168832
+  },
+  {
+   "detail": "observed 0.2196; criterion < 0.29305480407952267",
+   "held": true,
+   "id": "B|RPE|densenet121|RPE-10",
+   "value": 0.21956168831168832
+  },
+  {
+   "detail": "observed 0.2334; criterion within [0.11647727272727272, 0.2556818181818182]",
+   "held": true,
+   "id": "W|RPE|densenet121|RPE-11",
+   "value": 0.23336072308956451
+  },
+  {
+   "detail": "observed 0.2334; criterion < 0.29305480407952267",
+   "held": true,
+   "id": "B|RPE|densenet121|RPE-11",
+   "value": 0.23336072308956451
+  },
+  {
+   "detail": "observed 0.1372; criterion within [0.10430194805194805, 0.2150974025974026]",
+   "held": true,
+   "id": "W|RPE|resnet18|RPE-08",
+   "value": 0.13717532467532467
+  },
+  {
+   "detail": "observed 0.1372; criterion < 0.2340253674027029",
+   "held": true,
+   "id": "B|RPE|resnet18|RPE-08",
+   "value": 0.13717532467532467
+  },
+  {
+   "detail": "observed 0.1747; criterion within [0.10430194805194805, 0.2150974025974026]",
+   "held": true,
+   "id": "W|RPE|resnet18|RPE-09",
+   "value": 0.17465475223395613
+  },
+  {
+   "detail": "observed 0.1747; criterion < 0.2340253674027029",
+   "held": true,
+   "id": "B|RPE|resnet18|RPE-09",
+   "value": 0.17465475223395613
+  },
+  {
+   "detail": "observed 0.1749; criterion within [0.10430194805194805, 0.2150974025974026]",
+   "held": true,
+   "id": "W|RPE|resnet18|RPE-10",
+   "value": 0.17491883116883117
+  },
+  {
+   "detail": "observed 0.1749; criterion < 0.2340253674027029",
+   "held": true,
+   "id": "B|RPE|resnet18|RPE-10",
+   "value": 0.17491883116883117
+  },
+  {
+   "detail": "observed 0.1861; criterion within [0.10430194805194805, 0.2150974025974026]",
+   "held": true,
+   "id": "W|RPE|resnet18|RPE-11",
+   "value": 0.18611339359079704
+  },
+  {
+   "detail": "observed 0.1861; criterion < 0.2340253674027029",
+   "held": true,
+   "id": "B|RPE|resnet18|RPE-11",
+   "value": 0.18611339359079704
+  },
+  {
+   "detail": "observed 0.1534; criterion within [0.11038961038961038, 0.2171266233766234]",
+   "held": true,
+   "id": "W|RPE|resnet50|RPE-08",
+   "value": 0.1534090909090909
+  },
+  {
+   "detail": "observed 0.1534; criterion < 0.24237397307346242",
+   "held": true,
+   "id": "B|RPE|resnet50|RPE-08",
+   "value": 0.1534090909090909
+  },
+  {
+   "detail": "observed 0.1937; criterion within [0.11038961038961038, 0.2171266233766234]",
+   "held": true,
+   "id": "W|RPE|resnet50|RPE-09",
+   "value": 0.19374492282696995
+  },
+  {
+   "detail": "observed 0.1937; criterion < 0.24237397307346242",
+   "held": true,
+   "id": "B|RPE|resnet50|RPE-09",
+   "value": 0.19374492282696995
+  },
+  {
+   "detail": "observed 0.1907; criterion within [0.11038961038961038, 0.2171266233766234]",
+   "held": true,
+   "id": "W|RPE|resnet50|RPE-10",
+   "value": 0.19074675324675325
+  },
+  {
+   "detail": "observed 0.1907; criterion < 0.24237397307346242",
+   "held": true,
+   "id": "B|RPE|resnet50|RPE-10",
+   "value": 0.19074675324675325
+  },
+  {
+   "detail": "observed 0.1865; criterion within [0.11038961038961038, 0.2171266233766234]",
+   "held": true,
+   "id": "W|RPE|resnet50|RPE-11",
+   "value": 0.1865242399342646
+  },
+  {
+   "detail": "observed 0.1865; criterion < 0.24237397307346242",
+   "held": true,
+   "id": "B|RPE|resnet50|RPE-11",
+   "value": 0.1865242399342646
+  }
+ ],
+ "previous_outcome": null,
+ "run": {
+  "command": "python score_new.py --config config.yaml --observed /root/autodl-tmp/rxrx1_repo/external_validation/rxrx1/results/new/observed.json",
+  "returncode": 0,
+  "stderr_tail": "",
+  "stdout_tail": "scored HEPG2/densenet121: 4 new batches\nscored HEPG2/resnet18: 4 new batches\nscored HEPG2/resnet50: 4 new batches\nscored HUVEC/densenet121: 8 new batches\nscored HUVEC/resnet18: 8 new batches\nscored HUVEC/resnet50: 8 new batches\nscored RPE/densenet121: 4 new batches\nscored RPE/resnet18: 4 new batches\nscored RPE/resnet50: 4 new batches\n"
+ },
+ "scored_utc": "2026-12-23T11:08:20+00:00",
+ "site": "rxrx1-new-batches",
+ "sitecast_version": "1.0.0",
+ "verified": {
+  "models": true,
+  "test_set": true
+ }
+}

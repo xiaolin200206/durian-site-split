@@ -1,0 +1,255 @@
+{
+ "detail": {
+  "HEPG2/densenet121/undecodable": [],
+  "HEPG2/resnet18/undecodable": [],
+  "HEPG2/resnet50/undecodable": [],
+  "HUVEC/densenet121/undecodable": [],
+  "HUVEC/resnet18/undecodable": [],
+  "HUVEC/resnet50/undecodable": [],
+  "RPE/densenet121/undecodable": [],
+  "RPE/resnet18/undecodable": [],
+  "RPE/resnet50/undecodable": [],
+  "densenet121/HEPG2-08": {
+   "accuracy": 0.22745735174654752,
+   "cell": "HEPG2",
+   "n_images": 2462
+  },
+  "densenet121/HEPG2-09": {
+   "accuracy": 0.10349025974025974,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "densenet121/HEPG2-10": {
+   "accuracy": 0.3262987012987013,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "densenet121/HEPG2-11": {
+   "accuracy": 0.3439024390243902,
+   "cell": "HEPG2",
+   "n_images": 2460
+  },
+  "densenet121/HUVEC-17": {
+   "accuracy": 0.44439935064935066,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/HUVEC-18": {
+   "accuracy": 0.27822908204711616,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "densenet121/HUVEC-19": {
+   "accuracy": 0.48579545454545453,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/HUVEC-20": {
+   "accuracy": 0.6006493506493507,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/HUVEC-21": {
+   "accuracy": 0.40868506493506496,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/HUVEC-22": {
+   "accuracy": 0.5186688311688312,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/HUVEC-23": {
+   "accuracy": 0.45897644191714054,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "densenet121/HUVEC-24": {
+   "accuracy": 0.4967532467532468,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "densenet121/RPE-08": {
+   "accuracy": 0.1757305194805195,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "densenet121/RPE-09": {
+   "accuracy": 0.2331437855402112,
+   "cell": "RPE",
+   "n_images": 2462
+  },
+  "densenet121/RPE-10": {
+   "accuracy": 0.21956168831168832,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "densenet121/RPE-11": {
+   "accuracy": 0.23336072308956451,
+   "cell": "RPE",
+   "n_images": 2434
+  },
+  "resnet18/HEPG2-08": {
+   "accuracy": 0.18724614134849715,
+   "cell": "HEPG2",
+   "n_images": 2462
+  },
+  "resnet18/HEPG2-09": {
+   "accuracy": 0.07913961038961038,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "resnet18/HEPG2-10": {
+   "accuracy": 0.25487012987012986,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "resnet18/HEPG2-11": {
+   "accuracy": 0.2890243902439024,
+   "cell": "HEPG2",
+   "n_images": 2460
+  },
+  "resnet18/HUVEC-17": {
+   "accuracy": 0.38311688311688313,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/HUVEC-18": {
+   "accuracy": 0.22095857026807472,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "resnet18/HUVEC-19": {
+   "accuracy": 0.4237012987012987,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/HUVEC-20": {
+   "accuracy": 0.5097402597402597,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/HUVEC-21": {
+   "accuracy": 0.34415584415584416,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/HUVEC-22": {
+   "accuracy": 0.463474025974026,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/HUVEC-23": {
+   "accuracy": 0.40089358245329,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "resnet18/HUVEC-24": {
+   "accuracy": 0.4074675324675325,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet18/RPE-08": {
+   "accuracy": 0.13717532467532467,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "resnet18/RPE-09": {
+   "accuracy": 0.17465475223395613,
+   "cell": "RPE",
+   "n_images": 2462
+  },
+  "resnet18/RPE-10": {
+   "accuracy": 0.17491883116883117,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "resnet18/RPE-11": {
+   "accuracy": 0.18611339359079704,
+   "cell": "RPE",
+   "n_images": 2434
+  },
+  "resnet50/HEPG2-08": {
+   "accuracy": 0.18724614134849715,
+   "cell": "HEPG2",
+   "n_images": 2462
+  },
+  "resnet50/HEPG2-09": {
+   "accuracy": 0.10186688311688312,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "resnet50/HEPG2-10": {
+   "accuracy": 0.25243506493506496,
+   "cell": "HEPG2",
+   "n_images": 2464
+  },
+  "resnet50/HEPG2-11": {
+   "accuracy": 0.2890243902439024,
+   "cell": "HEPG2",
+   "n_images": 2460
+  },
+  "resnet50/HUVEC-17": {
+   "accuracy": 0.38961038961038963,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/HUVEC-18": {
+   "accuracy": 0.2388302193338749,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "resnet50/HUVEC-19": {
+   "accuracy": 0.442775974025974,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/HUVEC-20": {
+   "accuracy": 0.5458603896103896,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/HUVEC-21": {
+   "accuracy": 0.36810064935064934,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/HUVEC-22": {
+   "accuracy": 0.4699675324675325,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/HUVEC-23": {
+   "accuracy": 0.41551584077985376,
+   "cell": "HUVEC",
+   "n_images": 2462
+  },
+  "resnet50/HUVEC-24": {
+   "accuracy": 0.4630681818181818,
+   "cell": "HUVEC",
+   "n_images": 2464
+  },
+  "resnet50/RPE-08": {
+   "accuracy": 0.1534090909090909,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "resnet50/RPE-09": {
+   "accuracy": 0.19374492282696995,
+   "cell": "RPE",
+   "n_images": 2462
+  },
+  "resnet50/RPE-10": {
+   "accuracy": 0.19074675324675325,
+   "cell": "RPE",
+   "n_images": 2464
+  },
+  "resnet50/RPE-11": {
+   "accuracy": 0.1865242399342646,
+   "cell": "RPE",
+   "n_images": 2434
+  }
+ },
+ "lock_digest": "3cfaaf4246f2895f3ad49b384ed386f8e3cede437467eac3b278e567a5f7ab9e",
+ "scored_utc": "2026-12-23T11:08:19Z"
+}

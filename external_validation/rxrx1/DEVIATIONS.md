@@ -38,3 +38,26 @@ Not a deviation, recorded for completeness: the batch counts found by `prepare.p
    any new batch was scored).** resnet18 also collapses on HUVEC-05 (0.0101; its other 12 completed batches lie
    between 0.3612 and 0.5296). A single extreme batch can inflate the batch share in R2, so the same variance
    decomposition is also reported without HUVEC-05. The decision on R2 uses all 16 batches as pre-registered.
+
+5. **Added prediction R5: which new batches are hard is shared across models (23 December 2026, after the
+   development results were seen and before any new batch was scored).** In the development results the three models
+   rank the batches almost identically: on a scale from 0 to 1, Kendall's W is 0.98 for the 16 HUVEC batches (0.97
+   without HUVEC-05), 0.98 for the 7 RPE batches and 0.98 for the 7 HepG2 batches. The pattern was found by looking
+   at the development data, so it is tested here on the sealed batches, for which no score exists yet.
+   - **Prediction R5:** over the 8 new HUVEC batches, Kendall's W between the accuracies of the three frozen models
+     is at least 0.80. *Supported* if W >= 0.80, *not supported* otherwise. For three unrelated rankings of eight
+     batches the probability of W >= 0.80 is 0.0013 (exact enumeration).
+   - **Descriptive only:** W for the 4 new RPE and the 4 new HepG2 batches.
+   - The same statistic had been computed on the later sites of the two retrospective sweeps before this prediction
+     was written (G2F 0.83, FLUXNET2015 0.86; three models each); those two values are exploratory.
+   - **Timing:** the message of the lock commit (0272e74) names R5, but its files were not in that commit. They were
+     pushed in the next one, after the lock and before any new batch was scored. The lock file does not contain R5.
+   - R5 is not part of the pre-registration of 21 December 2026. It is reported separately from R1-R4 whatever its
+     outcome, and the decisions on R1-R4 are unchanged.
+
+The calculations for entries 3, 4 and 5 are fixed in `extra/added_analyses.py`, committed before any new batch was
+scored. The file is in a subfolder so that the protocol hash (35efdc9a...) stays the same.
+
+Not deviations, recorded for completeness: all 99 runs finished (last one 23 December 2026, 09:52 UTC) and the lock
+was written at 10:34 UTC. One run (HUVEC, resnet50, HUVEC-01) was resumed once from its per-epoch checkpoint after its
+second epoch, as the protocol allows; its run file records this. No image was undecodable.

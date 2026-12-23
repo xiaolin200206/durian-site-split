@@ -1,0 +1,17 @@
+name: five fields
+
+# Recomputes the 35 registered predictions and every pooled number from the released scores, tests the statements
+# about them and redraws the figures. Fails if a statement is not supported by the scores.
+
+on: [push, pull_request]
+
+jobs:
+  five-fields:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python five_fields/run_all.py

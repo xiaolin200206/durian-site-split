@@ -1,49 +1,68 @@
-# durian-site-split: locked forecasts of model accuracy at new sites
+# durian-site-split: forecasts of machine-learning accuracy at unseen sites
 
-Code, result tables, lock files and preregistrations for a study by Lin Ding Shan that tests, prospectively,
-the accuracy machine-learning models report for sites absent from their training data. The current
-manuscript, supplementary materials and figures are in [`manuscript/`](manuscript/).
+Code, protocols, lock files and result tables of a study by Lin Ding Shan (SnapDurian, Kuala Lumpur).
 
-**The question.** A model trained at a few sites is used at others. Can its accuracy at a new site be
-forecast *before* that site is scored, and does the forecast hold?
+**The question.** A model trained at a few sites is used at others. Can its accuracy at a new site be stated *before*
+the model is used there, and does the statement hold?
 
-**The test.** Two forecasts were fixed from leave-one-site-out evaluation, the random-split figure that is
-usually reported and the range of held-out-site scores, and locked together with SHA-256 hashes of 200
-frozen models, test-set fingerprints and explicit predictions, before any new site was scored. Four of the
-five new durian farms were preregistered in this repository *before they were visited*.
+**The forecast.** Each training site is held out in turn and scored by a model trained on the others. The central range
+of these scores is the forecast for a new site, with a stated level that follows from order statistics.
 
-| | Forecast fixed before scoring | Outcome |
-|---|---|---|
-| Durian, 5 farms photographed after the lock | held-out-farm range 0.093–0.398 (YOLO11n) | 5 of 5 inside (0.298, 0.130, 0.154, 0.132, 0.147) |
-| Same farms | random-split figure 0.428 | above every new farm, by 0.11–0.30 |
-| Same farms, locked prediction P1 | closer to the held-out figure than to the random split (< 0.3255) | held at 5 of 5 |
-| CCT-20, 10 publisher-designated new camera locations (preregistered, blinded: never accessed before the lock) | leave-one-location-out range 0.511–0.926 | 8 of 10 inside; both misses above (0.937, 0.939) |
-| **All sites scored only after the lock** | nominal 78–82% | **13 of 15 inside; none below the lower end** (0 of 65 detector–site cases) |
-| Locked predictions that failed (reported) | | 3 of 20 durian, 1 of 6 replication |
+**The test.** Five fields and 418 new sites. In three tests the data, the predictions and the models (or the code and
+data that produce them) were sealed with cryptographic hashes and each new site was scored once. In two replays, every
+forecast was made only from sites that came earlier in time.
 
-Across six datasets the held-out site explains 68–97% of the variance in per-site scores and the model at
-most 3% (where all models trained normally). The procedure, and how each step maps onto the REFORMS
-checklist, is in [`docs/REFORMS_mapping.md`](docs/REFORMS_mapping.md).
+| Test | Folder | New sites | Inside the forecast | Expected | Reached the usual test accuracy |
+|---|---|---:|---:|---:|---:|
+| Durian farms, photographed after the models were frozen (sealed) | `prospective/` | 5 | 5 | 3.9 | 0 |
+| Camera-trap locations, CCT-20 (sealed) | `external_validation/` | 10 | 8 | 8.2 | 2 |
+| Cell-microscopy batches, RxRx1 (sealed) | `external_validation/rxrx1/` | 16 | 14 | 13.1 | 2 |
+| Maize trials, Genomes to Fields, 2017–2024 (replayed) | `sweep/` | 211 | 159 | 170.8 | 37 |
+| Flux towers, FLUXNET2015, 2000–2013 (replayed) | `sweep/` | 176 | 137 | 142.6 | 34 |
+| **All** | `five_fields/` | **418** | **323** | **338.5** | **75** |
 
-### Check every number and redraw every figure (CPU, under a minute, no images or weights)
+The usual test accuracy is the one measured on data held back at random from the training sites. Of 35 registered
+predictions 31 held; `five_fields/predictions.py` recomputes all of them.
+
+### Recompute every number and figure
 
 ```bash
 pip install -r requirements.txt
-python scripts/forecast/check_numbers.py   # recomputes every number quoted in the manuscript and supplementary materials (55 checks)
-python scripts/forecast/make_figures.py    # redraws Figures 1-5 and fig. S2 into manuscript/figures/
-python verify_applied.py --full            # the repository's full consistency check (199 checks)
+python five_fields/run_all.py          # one CPU, about a minute, no images or weights
 ```
 
-Where the lock files are: `prospective/*_prelock.json` (committed before each visit), `prospective/*_lock.json`
-(written before scoring), `external_validation/locks/` and `external_validation/prereg_external.md`.
-Every deviation from a lock is listed in `prospective/README.md`, `prospective/pahang_lock_erratum.md` and
-`external_validation/DEVIATIONS.md`. Note on wording: the early prelocks call YOLO11n the "deployed
-architecture"; it is the primary detector of the analysis (the product's detector is built mainly on
-YOLO11s), as corrected in `prospective/klang_prelock.json` on 5 Nov 2026 before any later farm was visited.
+### What was fixed when
+
+| Step | Commit | Committed (UTC) | Repository |
+|---|---|---|---|
+| Durian prelocks: predictions and 200 model hashes, before the visits | `9cbf011`, `1180d88` | 27 Oct 2026, 05:51 and 06:11 | public |
+| Cameras and roads: protocol, then locks, before training | `2216e2b`, `5a1b137`, `a4fb9d4` | 9 Nov 2026, 13:52 to 14:41 | private |
+| Microscopy: protocol, before download | `4c4626a` | 21 Dec 2026, 05:42 | private; public from 06:14 |
+| Microscopy: manifest and sealed fingerprint, before training | `abce701` | 21 Dec 2026, 07:04 | public |
+| Microscopy: lock, before scoring | `0272e74` | 23 Dec 2026, 10:41 | public |
+| Microscopy: added prediction R5, before scoring | `f93302e` | 23 Dec 2026, 10:47 | public |
+| Microscopy: outcome | `5b524f9` | 23 Dec 2026, 11:10 | public |
+| Replays: protocol, before download | `9614a06` | 22 Dec 2026, 12:49 | public |
+| Replays: results, maize and towers | `93d5439`, `fa114ce` | 22 Dec 2026, 15:33; 23 Dec 2026, 05:17 | public |
+
+Each durian lock (`prospective/*_lock.json`) was committed on the day of scoring together with the scores; that it was
+written first rests on the times recorded by the scripts. The repository was private from 3 November to 21 December 2026.
+Every deviation is listed in `prospective/README.md`, `prospective/pahang_lock_erratum.md`,
+`external_validation/DEVIATIONS.md`, `external_validation/rxrx1/DEVIATIONS.md` and `sweep/DEVIATIONS.md`.
+
+### Seal your own forecast
+
+[`software/sitecast`](software/sitecast) (Python, MIT licence) builds the forecast from held-out scores, writes the lock,
+verifies it and scores a new site once.
 
 ---
 
 ## Earlier versions of this repository
+
+`manuscript/` and `paper_nm/` hold earlier texts on the durian and camera tests, kept so that their numbers stay
+reproducible (`python scripts/forecast/check_numbers.py`, `python verify_applied.py --full`). The early prelocks call
+YOLO11n the "deployed architecture"; it is the primary detector of the analysis (the product's detector is built mainly
+on YOLO11s), as corrected in `prospective/klang_prelock.json` on 5 November 2026 before any later farm was visited.
 
 The material below documents the earlier applied durian analysis from which this work grew; it is kept so
 that every earlier number remains reproducible.
@@ -168,8 +187,8 @@ and checkpoint selection.
 Images and annotations: https://doi.org/10.5281/zenodo.22030623 (version 1.0.0, the
 version the paper cites; the concept DOI 10.5281/zenodo.22030622 resolves to the latest
 version), CC BY-NC 4.0, 640 × 640, location coordinates removed, with farm attribution and
-split manifests. The prospective test sets (Seremban, Bentong, Penang; images and labels) are not kept in
-git; they will be deposited with the next version of the Zenodo record, under the same licence.
+split manifests. The prospective test sets of the five new farms (images and labels) are not kept in
+git; they are at https://doi.org/10.5281/zenodo.24687166 under the same licence.
 
 ## The earlier manuscript
 

@@ -25,8 +25,9 @@ The usual test accuracy is the one measured on data held back at random from the
 trials only the season was new, because their locations had held trials before; among the other 214 sites 170 (79%) fell
 inside, against a stated level of 81%.
 
-Of 35 registered predictions (15 statements, some of them tested at five farms or in two datasets) 31 met their
-criteria; `five_fields/predictions.py` recomputes all of them. The microscopy lock also holds 96 statements on single
+Of 34 predictions registered at the outset (14 statements, some of them tested at five farms or in two datasets) 30 met
+their criteria. R5, added after the held-out microscopy results had been seen and before any sealed batch was scored,
+is counted separately; it met its criterion. `five_fields/predictions.py` recomputes all of them. The microscopy lock also holds 96 statements on single
 batches, of which 81 held.
 
 ### Recompute the results and figures

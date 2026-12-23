@@ -1,4 +1,4 @@
-"""The 35 registered predictions, each recomputed from the released score tables -> output/predictions.csv"""
+"""The 34 predictions registered at the outset and R5, added before scoring, each recomputed from the released score tables -> output/predictions.csv"""
 
 import json, numpy as np, pandas as pd
 from math import comb
@@ -110,9 +110,12 @@ for ds, name in (("G2F maize", "Maize trials"), ("FLUXNET2015", "Flux towers")):
     add("S2", name, f"{100*i:.1f}% against {100*l:.1f}%", abs(i - l) <= 0.10)
 R = pd.DataFrame(rows)
 DEV_W = kendall_w(dev.values)  # agreement among the held-out HUVEC batches, known before R5 was registered
+O_ = R[R.id != "R5"]  # R5 was added after the held-out results had been seen and is counted separately
 TALLY = dict(
-    registered=len(R),
-    held=int(R.held.sum()),
+    registered=len(O_),
+    held=int(O_.held.sum()),
+    total=len(R),
+    total_held=int(R.held.sum()),
     durian=[int(R[R.id.str[0] == "P"].held.sum()), 20],
     replication=[int(R[R.id.str[0] == "E"].held.sum()), 6],
     rx=[int(R[R.id.isin(["R1", "R2", "R3", "R4"])].held.sum()), 4],
@@ -122,4 +125,6 @@ TALLY = dict(
 if __name__ == "__main__":
     R.to_csv(OUTDIR / "predictions.csv", index=False)
     print(R.to_string(index=False))
-    print(f"{TALLY['held']} of {TALLY['registered']} predictions held")
+    print(
+        f"{TALLY['held']} of {TALLY['registered']} predictions registered at the outset met their criteria; R5, added before scoring, {'did' if TALLY['r5'][0] else 'did not'}"
+    )

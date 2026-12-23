@@ -7,13 +7,13 @@ pip install -r requirements.txt        # pandas, numpy, scipy, matplotlib
 python five_fields/run_all.py          # about one minute on one CPU
 ```
 
-Output goes to `five_fields/output/`: `numbers.json` (every number), `predictions.csv` (the 35 registered
-predictions and their outcomes), tidy tables, and the figures as PDF and PNG in `figures/`.
+Output goes to `five_fields/output/`: `numbers.json` (every number), `predictions.csv` (the 34
+registered predictions and R5, with their outcomes), tidy tables, and the figures as PDF and PNG in `figures/`.
 
 | File | Purpose |
 |---|---|
 | `table.py` | one table of every score at a new site, with its forecast, stated level and usual test accuracy |
-| `predictions.py` | recomputes the 35 registered predictions from the raw score tables |
+| `predictions.py` | recomputes the 34 registered predictions, and R5, from the raw score tables |
 | `compute_numbers.py` | pooled counts, intervals, agreement between models, clustering of misses, distance and land at towers |
 | `check_claims.py` | tests 46 statements about the results; fails if one is not supported by the scores |
 | `fig1.py` to `fig5.py`, `extended_data_figures.py` | figures |

@@ -159,7 +159,11 @@ ok(
     "levels: 8 -> 78%, 19 -> 90%, 39 -> 95%",
     round(100 * L(8)) == 78 and L(19) >= 0.9 > L(18) and L(39) >= 0.95 > L(38),
 )
-ok("31 of 35 predictions, four fail", N["pred"]["registered"] == 35 and N["pred"]["held"] == 31)
+ok(
+    "30 of 34 predictions registered at the outset met, four fail, R5 met",
+    (N["pred"]["registered"], N["pred"]["held"], N["pred"]["total"], N["pred"]["total_held"], N["pred"]["r5"][0])
+    == (34, 30, 35, 31, 1),
+)
 w = N["towers"]["class_forecast"]
 ok(
     "same land: better interval score for all three models",
